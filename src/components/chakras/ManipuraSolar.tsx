@@ -10,7 +10,7 @@ interface ChakraMandalaProps {
 }
 
 export default function ManipuraSolar({
-  size = 110,
+  size = 118,
   isHovered = false,
   isTransitioning = false,
 }: ChakraMandalaProps) {
@@ -23,22 +23,22 @@ export default function ManipuraSolar({
       }}
       transition={{ duration: 0.3, ease: 'easeOut' }}
     >
-      {/* Outer Solar Radiant Golden Fire Aura */}
+      {/* Outer Solar Gold Radiant Aura */}
       <motion.div
-        className="absolute inset-[-18px] rounded-full pointer-events-none"
+        className="absolute inset-[-20px] rounded-full pointer-events-none"
         animate={{
-          opacity: isHovered || isTransitioning ? 0.95 : 0.6,
-          scale: isHovered ? [1, 1.15, 1] : [1, 1.05, 1],
+          opacity: isHovered || isTransitioning ? 1 : 0.65,
+          scale: isHovered ? [1, 1.18, 1] : [1, 1.06, 1],
         }}
         transition={{
-          duration: isHovered ? 1.5 : 3,
+          duration: isHovered ? 1.5 : 3.2,
           repeat: Infinity,
           ease: 'easeInOut',
         }}
         style={{
           background:
-            'radial-gradient(circle, rgba(255, 210, 63, 0.5) 0%, rgba(255, 138, 61, 0.25) 45%, transparent 72%)',
-          filter: 'blur(12px)',
+            'radial-gradient(circle, rgba(255, 210, 63, 0.6) 0%, rgba(255, 140, 20, 0.25) 50%, transparent 72%)',
+          filter: 'blur(14px)',
         }}
       />
 
@@ -49,21 +49,22 @@ export default function ManipuraSolar({
         fill="none"
       >
         <defs>
-          <linearGradient id="solarGold" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#FFFFD6" />
-            <stop offset="35%" stopColor="#FFD23F" />
-            <stop offset="70%" stopColor="#FFA62B" />
-            <stop offset="100%" stopColor="#FF7A00" />
+          <linearGradient id="solarMetallic" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#FFFFFF" />
+            <stop offset="25%" stopColor="#FFFFB8" />
+            <stop offset="55%" stopColor="#FFD23F" />
+            <stop offset="85%" stopColor="#FF9900" />
+            <stop offset="100%" stopColor="#FF6B00" />
           </linearGradient>
 
-          <radialGradient id="solarInnerGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#FFD23F" stopOpacity="0.5" />
-            <stop offset="70%" stopColor="#FF8A3D" stopOpacity="0.2" />
-            <stop offset="100%" stopColor="#07060F" stopOpacity="0" />
-          </radialGradient>
+          <linearGradient id="solarFiligree" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#FFFFEA" />
+            <stop offset="50%" stopColor="#FFD23F" />
+            <stop offset="100%" stopColor="#B36B00" />
+          </linearGradient>
 
-          <filter id="solarFilter" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="1.5" result="blur" />
+          <filter id="solarGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="2" result="blur" />
             <feMerge>
               <feMergeNode in="blur" />
               <feMergeNode in="SourceGraphic" />
@@ -71,52 +72,49 @@ export default function ManipuraSolar({
           </filter>
         </defs>
 
-        {/* 10-Fold Outer Filigree Lotus Petals (36 deg spacing) */}
-        <g stroke="url(#solarGold)" strokeWidth="1.2" filter="url(#solarFilter)">
+        {/* 10-Fold Outer Filigree Petals (36 deg spacing) */}
+        <g stroke="url(#solarMetallic)" strokeWidth="1.3" filter="url(#solarGlow)">
           {[0, 36, 72, 108, 144, 180, 216, 252, 288, 324].map((angle) => (
             <g key={angle} transform={`rotate(${angle} 100 100)`}>
               <path
-                d="M 100 18 C 114 42, 120 64, 100 84 C 80 64, 86 42, 100 18 Z"
-                fill="rgba(255, 210, 63, 0.15)"
+                d="M 100 16 C 114 42, 120 64, 100 84 C 80 64, 86 42, 100 16 Z"
+                fill="rgba(255, 210, 63, 0.2)"
+                stroke="url(#solarFiligree)"
+                strokeWidth="1.2"
               />
-              <line x1="100" y1="22" x2="100" y2="80" strokeOpacity="0.75" strokeWidth="0.8" />
-              <path d="M 100 46 Q 110 56 114 68" strokeOpacity="0.5" strokeWidth="0.6" />
-              <path d="M 100 46 Q 90 56 86 68" strokeOpacity="0.5" strokeWidth="0.6" />
+              <path d="M 100 26 C 108 44, 112 58, 100 72 C 88 58, 92 44, 100 26 Z" strokeOpacity="0.75" strokeWidth="0.8" />
+              <line x1="100" y1="20" x2="100" y2="80" stroke="#FFFFFF" strokeWidth="1" strokeOpacity="0.85" />
             </g>
           ))}
         </g>
 
-        {/* Concentric Dials & Radial Notches */}
-        <circle cx="100" cy="100" r="75" stroke="url(#solarGold)" strokeWidth="1" strokeDasharray="2 4" opacity="0.6" />
-        <circle cx="100" cy="100" r="68" stroke="url(#solarGold)" strokeWidth="1.5" opacity="0.85" />
-        <circle cx="100" cy="100" r="56" fill="url(#solarInnerGlow)" stroke="url(#solarGold)" strokeWidth="1.2" />
+        {/* Concentric Astronomical Rings & Dials */}
+        <circle cx="100" cy="100" r="74" stroke="url(#solarMetallic)" strokeWidth="0.9" strokeDasharray="2 4" opacity="0.7" />
+        <circle cx="100" cy="100" r="66" stroke="url(#solarFiligree)" strokeWidth="1.6" opacity="0.9" />
+        <circle cx="100" cy="100" r="54" stroke="url(#solarMetallic)" strokeWidth="1.1" strokeDasharray="3 3" opacity="0.6" />
+        <circle cx="100" cy="100" r="46" fill="rgba(24, 16, 0, 0.85)" stroke="url(#solarFiligree)" strokeWidth="1.4" />
 
-        {/* Downward Pointing Agni / Fire Triangle (Manipura Fire Element) */}
+        {/* Downward Pointing Agni Fire Triangle (Manipura) */}
         <polygon
-          points="100,138 65,76 135,76"
-          stroke="url(#solarGold)"
+          points="100,132 68,78 132,78"
+          stroke="url(#solarMetallic)"
           strokeWidth="1.8"
-          fill="rgba(255, 210, 63, 0.22)"
-        />
-        <polygon
-          points="100,130 72,80 128,80"
-          stroke="url(#solarGold)"
-          strokeWidth="0.8"
-          strokeDasharray="2 2"
-          opacity="0.6"
+          fill="rgba(255, 210, 63, 0.25)"
         />
 
-        {/* Inner Mini Triangle Inversion */}
-        <polygon
-          points="100,84 86,112 114,112"
-          stroke="url(#solarGold)"
-          strokeWidth="1"
-          opacity="0.5"
-        />
-
-        {/* Central Solar Core Seed */}
-        <circle cx="100" cy="98" r="4.5" fill="#FFFFD6" />
-        <circle cx="100" cy="98" r="2" fill="#FFFFFF" />
+        {/* Central Sanskrit Sacred Seed Syllable रं (RAM) */}
+        <text
+          x="100"
+          y="106"
+          textAnchor="middle"
+          fontSize="22"
+          fontFamily="serif"
+          fontWeight="bold"
+          fill="#FFFFFF"
+          filter="drop-shadow(0 0 6px #FFD23F) drop-shadow(0 0 12px #FFA62B)"
+        >
+          रं
+        </text>
       </svg>
     </motion.div>
   );

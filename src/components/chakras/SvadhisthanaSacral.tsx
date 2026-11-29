@@ -10,7 +10,7 @@ interface ChakraMandalaProps {
 }
 
 export default function SvadhisthanaSacral({
-  size = 110,
+  size = 118,
   isHovered = false,
   isTransitioning = false,
 }: ChakraMandalaProps) {
@@ -23,22 +23,22 @@ export default function SvadhisthanaSacral({
       }}
       transition={{ duration: 0.3, ease: 'easeOut' }}
     >
-      {/* Outer Amber-Gold Radiant Aura */}
+      {/* Outer Fiery Amber Radiant Aura */}
       <motion.div
-        className="absolute inset-[-18px] rounded-full pointer-events-none"
+        className="absolute inset-[-20px] rounded-full pointer-events-none"
         animate={{
-          opacity: isHovered || isTransitioning ? 0.95 : 0.55,
-          scale: isHovered ? [1, 1.15, 1] : [1, 1.05, 1],
+          opacity: isHovered || isTransitioning ? 1 : 0.65,
+          scale: isHovered ? [1, 1.18, 1] : [1, 1.06, 1],
         }}
         transition={{
-          duration: isHovered ? 1.5 : 3,
+          duration: isHovered ? 1.5 : 3.2,
           repeat: Infinity,
           ease: 'easeInOut',
         }}
         style={{
           background:
-            'radial-gradient(circle, rgba(255, 138, 61, 0.45) 0%, rgba(255, 210, 63, 0.25) 45%, transparent 72%)',
-          filter: 'blur(12px)',
+            'radial-gradient(circle, rgba(255, 125, 30, 0.6) 0%, rgba(255, 190, 45, 0.25) 50%, transparent 72%)',
+          filter: 'blur(14px)',
         }}
       />
 
@@ -49,21 +49,22 @@ export default function SvadhisthanaSacral({
         fill="none"
       >
         <defs>
-          <linearGradient id="sacralGold" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#FFF4B8" />
-            <stop offset="35%" stopColor="#FFD23F" />
-            <stop offset="70%" stopColor="#FF8A3D" />
-            <stop offset="100%" stopColor="#FF5412" />
+          <linearGradient id="sacralMetallic" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#FFFFFF" />
+            <stop offset="25%" stopColor="#FFE08A" />
+            <stop offset="55%" stopColor="#FF8A3D" />
+            <stop offset="85%" stopColor="#E05000" />
+            <stop offset="100%" stopColor="#FFD23F" />
           </linearGradient>
 
-          <radialGradient id="sacralInnerGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#FF8A3D" stopOpacity="0.45" />
-            <stop offset="70%" stopColor="#FFD23F" stopOpacity="0.2" />
-            <stop offset="100%" stopColor="#07060F" stopOpacity="0" />
-          </radialGradient>
+          <linearGradient id="sacralFiligree" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#FFF7D6" />
+            <stop offset="50%" stopColor="#FFA24C" />
+            <stop offset="100%" stopColor="#943200" />
+          </linearGradient>
 
-          <filter id="sacralFilter" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="1.5" result="blur" />
+          <filter id="sacralGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="2" result="blur" />
             <feMerge>
               <feMergeNode in="blur" />
               <feMergeNode in="SourceGraphic" />
@@ -71,50 +72,60 @@ export default function SvadhisthanaSacral({
           </filter>
         </defs>
 
-        {/* 6-Fold Outer Filigree Lotus Petals */}
-        <g stroke="url(#sacralGold)" strokeWidth="1.2" filter="url(#sacralFilter)">
+        {/* 6-Fold Outer Filigree Petals (Primary & Staggered Secondary) */}
+        <g stroke="url(#sacralMetallic)" strokeWidth="1.3" filter="url(#sacralGlow)">
           {[0, 60, 120, 180, 240, 300].map((angle) => (
             <g key={angle} transform={`rotate(${angle} 100 100)`}>
-              {/* Primary Petal */}
               <path
-                d="M 100 16 C 122 45, 130 68, 100 86 C 70 68, 78 45, 100 16 Z"
-                fill="rgba(255, 138, 61, 0.15)"
+                d="M 100 14 C 122 42, 130 66, 100 86 C 70 66, 78 42, 100 14 Z"
+                fill="rgba(255, 125, 30, 0.22)"
+                stroke="url(#sacralFiligree)"
+                strokeWidth="1.2"
               />
-              {/* Petal Ribs */}
-              <line x1="100" y1="22" x2="100" y2="82" strokeOpacity="0.7" strokeWidth="0.8" />
-              <path d="M 100 48 Q 115 58 120 72" strokeOpacity="0.5" strokeWidth="0.6" />
-              <path d="M 100 48 Q 85 58 80 72" strokeOpacity="0.5" strokeWidth="0.6" />
+              <path d="M 100 24 C 112 44, 116 60, 100 74 C 84 60, 88 44, 100 24 Z" strokeOpacity="0.75" strokeWidth="0.8" />
+              <line x1="100" y1="18" x2="100" y2="82" stroke="#FFFFFF" strokeWidth="1" strokeOpacity="0.85" />
             </g>
           ))}
-          {/* Secondary Nested Inner Petals (offset by 30 deg) */}
+          {/* 6 Offset Intermediate Petals */}
           {[30, 90, 150, 210, 270, 330].map((angle) => (
             <path
               key={angle}
-              d="M 100 32 C 114 54, 118 70, 100 82 C 82 70, 86 54, 100 32 Z"
-              strokeOpacity="0.6"
-              strokeWidth="0.8"
-              fill="rgba(255, 210, 63, 0.1)"
+              d="M 100 28 C 114 48, 118 64, 100 78 C 82 64, 86 48, 100 28 Z"
+              stroke="url(#sacralFiligree)"
+              strokeWidth="0.9"
+              fill="rgba(255, 190, 45, 0.15)"
               transform={`rotate(${angle} 100 100)`}
             />
           ))}
         </g>
 
-        {/* Concentric Rings */}
-        <circle cx="100" cy="100" r="74" stroke="url(#sacralGold)" strokeWidth="1" strokeDasharray="3 3" opacity="0.6" />
-        <circle cx="100" cy="100" r="66" stroke="url(#sacralGold)" strokeWidth="1.5" opacity="0.85" />
-        <circle cx="100" cy="100" r="54" fill="url(#sacralInnerGlow)" stroke="url(#sacralGold)" strokeWidth="1.2" />
+        {/* Concentric Astronomical Rings & Dials */}
+        <circle cx="100" cy="100" r="74" stroke="url(#sacralMetallic)" strokeWidth="0.9" strokeDasharray="2 4" opacity="0.7" />
+        <circle cx="100" cy="100" r="66" stroke="url(#sacralFiligree)" strokeWidth="1.6" opacity="0.9" />
+        <circle cx="100" cy="100" r="54" stroke="url(#sacralMetallic)" strokeWidth="1.1" strokeDasharray="3 3" opacity="0.6" />
+        <circle cx="100" cy="100" r="46" fill="rgba(24, 8, 0, 0.85)" stroke="url(#sacralFiligree)" strokeWidth="1.4" />
 
-        {/* The Sacred Crescent Moon (Water Element of Svadhisthana) */}
+        {/* Crescent Moon (Water Element of Svadhisthana) */}
         <path
-          d="M 74 100 A 28 28 0 1 0 126 100 A 22 22 0 1 1 74 100 Z"
-          fill="rgba(255, 244, 184, 0.25)"
-          stroke="url(#sacralGold)"
+          d="M 76 100 A 24 24 0 1 0 124 100 A 18 18 0 1 1 76 100 Z"
+          fill="rgba(255, 240, 180, 0.25)"
+          stroke="url(#sacralMetallic)"
           strokeWidth="1.4"
         />
 
-        {/* Central Sanskrit Seed / Bindu */}
-        <circle cx="100" cy="100" r="7" stroke="url(#sacralGold)" strokeWidth="1" opacity="0.7" />
-        <circle cx="100" cy="100" r="3.5" fill="#FFF4B8" />
+        {/* Central Sanskrit Sacred Seed Syllable वं (VAM) */}
+        <text
+          x="100"
+          y="108"
+          textAnchor="middle"
+          fontSize="22"
+          fontFamily="serif"
+          fontWeight="bold"
+          fill="#FFFFFF"
+          filter="drop-shadow(0 0 6px #FF8A3D) drop-shadow(0 0 12px #FFD23F)"
+        >
+          वं
+        </text>
       </svg>
     </motion.div>
   );

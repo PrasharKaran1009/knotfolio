@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-cosmic: #07060F;
+  --text-primary: #F2EFFA;
+  --text-secondary: #A39FB8;
+  
+  /* Chakra Color Tokens */
+  --chakra-crown: #C77DFF;
+  --chakra-thirdeye: #7B6CFF;
+  --chakra-throat: #37B7FF;
+  --chakra-heart: #2EE59D;
+  --chakra-solar: #FFD23F;
+  --chakra-sacral: #FF8A3D;
+  --chakra-root: #FF3B4E;
+}
+
+body {
+  background-color: var(--bg-cosmic);
+  color: var(--text-primary);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+  user-select: none;
+}
+
+/* Subtle Film Grain Texture Overlay */
+.film-grain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Radial Glow Helper */
+.radial-glow {
+  background: radial-gradient(circle, var(--glow-color, rgba(199, 125, 255, 0.4)) 0%, transparent 70%);
+}
+
+/* View Transition Styles */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}

@@ -1,12 +1,24 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import StarfieldCanvas from '@/components/StarfieldCanvas';
-import TwoLanesHeader from '@/components/TwoLanesHeader';
+import StarfieldBackdrop from '@/components/StarfieldBackdrop';
+import SiteHeader from '@/components/SiteHeader';
+import RightChakraTabs from '@/components/RightChakraTabs';
+import { SITE_CONFIG, getSiteUrl } from '@/config/site';
 
 export const metadata: Metadata = {
-  title: 'Knotfolio — Karan (Knot) | Creative & Systems Engineer',
-  description:
-    'A universe of ideas, expressed through technology. Cosmic chakra journey and instantaneous engineering portfolio.',
+  metadataBase: getSiteUrl(),
+  title: {
+    default: SITE_CONFIG.title,
+    template: `%s | ${SITE_CONFIG.name}`,
+  },
+  description: SITE_CONFIG.description,
+  authors: [{ name: SITE_CONFIG.author }],
+  openGraph: {
+    type: 'website',
+    title: SITE_CONFIG.title,
+    description: SITE_CONFIG.description,
+    siteName: SITE_CONFIG.name,
+  },
 };
 
 export default function RootLayout({
@@ -23,20 +35,22 @@ export default function RootLayout({
           href="https://fonts.gstatic.com"
           crossOrigin="anonymous"
         />
+        {/* Runtime stylesheet preserves offline/sandboxed builds (see docs/DESIGN_DECISIONS.md DD-06) */}
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
           href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap"
           rel="stylesheet"
         />
       </head>
       <body className="bg-cosmic-bg text-cosmic-text min-h-screen relative antialiased selection:bg-chakra-crown/30 selection:text-white font-sans overflow-x-hidden">
-        {/* Film grain noise overlay */}
-        <div className="film-grain" />
+        {/* Lightweight Pure CSS Starfield Backdrop */}
+        <StarfieldBackdrop />
 
-        {/* 2D Canvas Starfield Backdrop */}
-        <StarfieldCanvas />
+        {/* Minimal Top Header (Brand + Ambient Audio) */}
+        <SiteHeader />
 
-        {/* Persistent Two Navigation Lanes Header */}
-        <TwoLanesHeader />
+        {/* Persistent Right-Side Vertical 7-Chakra Shortcut Tab Bar */}
+        <RightChakraTabs />
 
         {/* Main Content Area */}
         <main className="relative z-10">{children}</main>

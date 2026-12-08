@@ -1,99 +1,49 @@
 # Architecture Deep-Dive: Knotfolio v2.0
 
+*(Synced to implemented architecture on 2026-12-01; supersedes initial parametric-SVG/orbit draft.)*
+
 ## 1. End-to-End User Experience & Interaction Model
-Knotfolio operates on two deliberate interaction axes:
+Knotfolio operates on two complementary navigation lanes:
 
-### Axis 1: The Cosmic Journey (Experience Lane)
-1. **Initial Paint**: Viewport renders within 2.0s with zero blocking spinners. Meditating vector silhouette is centered with a 6-second breathing scale/opacity aura.
-2. **Orbital State**: 7 Sun particles revolve on an elliptical orbit path around the silhouette at ~55 seconds per revolution with asynchronous phase offsets.
-3. **Hover Engagement**: When the cursor enters the generous hit-area buffer enclosing the figure, orbit pauses. The 7 suns spring to their chakra spine positions (Crown to Root) via physics springs (`stiffness: 300, damping: 25`).
-4. **Sun Focus**: Hovering a specific sun elevates its glow, slightly scales its geometry, and renders a mono-spaced preview label.
-5. **Selection & Iris Reveal**:
-   - Accelerating spin (0–600ms).
-   - Radial expansion filling the screen with the chakra's hue (600–1100ms).
-   - Browser View Transitions API opens a circular `clip-path: circle(0% at [x]px [y]px)` to `circle(150% at [x]px [y]px)` revealing the target section.
+### Lane 1: The Cosmic Experience Lane (`/`)
+1. **Initial Boot**: `CosmicDeepSpaceCanvas.tsx` initializes a fullscreen raw WebGL fBm nebula shader immediately on mount (`#040308` fallback if WebGL is unavailable). GSAP fades in `sacred_geometry_transparent.png` and `silhouette.png` sequentially (`SacredHeroArt.tsx:16-31`).
+2. **Spatial Framing**: The `3671 × 1541` stage uses direct CSS viewport `cover` geometry (`width: max(100vw, 238.222vh)`, `height: max(100vh, 41.978vw)`) so all layers stay mathematically aligned with zero letterboxing on any aspect ratio (`ADR-002`).
+3. **Ambient Living State**:
+   - WebGL cosmic gas clouds drift continuously and parallax smoothly toward cursor position (`u_mouse` lerp `0.05`).
+   - GSAP applies subtle `±1.4°` 3D stage perspective tilt on `mousemove`.
+   - The 7 transparent chakra mandalas rotate continuously at alternating directions (`42s–54s` cycles) while the mist silhouette breathes over a `6s` cycle.
+4. **Hover & Click Dive**:
+   - Hovering any chakra scales it to `1.12×`, intensifies its color-matched aura glow, emits dual pulsing concentric rings, and opens a sacred glassmorphic tooltip.
+   - Clicking a chakra launches a 1.0s forward camera dive (`scale: 1 -> 18`, `rotate: 1080deg`) with expanding shockwaves and a radial color wash before routing to `/section/[chakra]`.
 
-### Axis 2: The Fast Lane (Hiring Manager / Reviewer Access)
-1. **Fixed Header**: Instant direct access to Resume (PDF), Projects, Contact, and GitHub.
-2. **Keyboard Traversal**: Direct `Tab` order traversing suns in spinal order; `Enter` selects; `Escape` immediately interrupts and skips transitions.
-3. **Semantic Deep Links**: All sections exist at real canonical URLs (`/projects`, `/resume`, `/skills`, `/about`, `/contact`).
-
----
-
-## 2. Color Science & Dynamic OKLCH Theming
-To ensure glows remain vibrant on dark backgrounds without causing eye strain or washed-out banding, Knotfolio defines its palette in **OKLCH**:
-
-```css
-:root {
-  --bg-cosmic: oklch(0.12 0.02 280);      /* #07060F deep indigo-black */
-  --text-primary: oklch(0.96 0.01 280);   /* #F2EFFA soft white */
-  --text-secondary: oklch(0.70 0.03 280); /* #A39FB8 muted lavender */
-  --surface-border: oklch(1 0 0 / 0.08);  /* 8% white hairline */
-}
-
-/* Section Chakra Injection */
-[data-chakra="root"] {
-  --chakra-hue: 25;       /* crimson */
-  --chakra-glow: oklch(0.65 0.25 var(--chakra-hue));
-  --chakra-tint: oklch(0.85 0.12 var(--chakra-hue));
-}
-
-[data-chakra="solar-plexus"] {
-  --chakra-hue: 90;       /* gold */
-  --chakra-glow: oklch(0.82 0.20 var(--chakra-hue));
-  --chakra-tint: oklch(0.92 0.10 var(--chakra-hue));
-}
-```
-All components bind to `--chakra-glow` and `--chakra-tint`, allowing sections to retheme automatically without duplicate CSS classes.
+### Lane 2: The Fast Lane (Persistent Header + Chakra Rail)
+1. **Fixed Header (`TwoLanesHeader.tsx`)**: Always accessible at `z-40` with Experience toggle, 432Hz Web Audio ambient toggle (`AudioToggle.tsx`), and Fast Lane dropdown (Resume PDF, Projects, GitHub, Direct Email).
+2. **Interior Spine Navigation (`src/app/section/[chakra]/page.tsx`)**: Fixed left-edge 7-node Chakra Rail lets visitors jump directly between any realm or click **Return to Orbit** (`/`).
 
 ---
 
-## 3. Hit-Area Buffer & Reliability Mechanics
-The most common failure in hover-align interactions is "cursor-drop flicker": when the suns move away from the cursor while interpolating towards the spine.
-Knotfolio solves this via a **Dual-Zone Hit Buffer**:
-1. An invisible SVG polygon wraps both the figure's bounding box and the full vertical column traversed by the suns.
-2. An exit-delay timer (600ms) prevents state reset if the user's cursor briefly leaves the hit area while tracking towards a sun.
-3. Once a sun is hovered, the alignment state is locked until either a click occurs or the cursor exits the outer bounding zone.
+## 2. Color Palette & Chakra Mapping
+Defined in `tailwind.config.ts` and `src/types/chakra.ts`:
+
+| Chakra | Sanskrit | Hex Accent | Route | Domain |
+|---|---|---|---|---|
+| **Crown** | Sahasrara | `#C77DFF` | `/section/crown` | Contact & Synthesis |
+| **Third Eye** | Ajna | `#7B6CFF` | `/section/thirdeye` | Resume & Credentials |
+| **Throat** | Vishuddha | `#37B7FF` | `/section/throat` | Achievements & Honors |
+| **Heart** | Anahata | `#2EE59D` | `/section/heart` | Experience & Journey |
+| **Solar Plexus** | Manipura | `#FFD23F` | `/section/solar` | The 4 Flagship Project Pillars |
+| **Sacral** | Svadhisthana | `#FF8A3D` | `/section/sacral` | Skills Constellation |
+| **Root** | Muladhara | `#FF3B4E` | `/section/root` | Identity & Philosophy |
 
 ---
 
-## 4. Content Architecture & Zod Registry Pipeline
-Projects are defined strictly in `content/projects/<slug>/`:
-```
-content/
-└── projects/
-    ├── prompt-shield/
-    │   ├── project.json
-    │   └── documentation.mdx
-    └── gotgit/
-        ├── project.json
-        └── documentation.mdx
-```
+## 3. Performance & Asset Pipeline Architecture
+- **Shader Efficiency**: `CosmicDeepSpaceCanvas.tsx` caps canvas DPR at `1.5` (`Math.min(window.devicePixelRatio || 1, 1.5)`) and runs a lightweight 4-octave fBm shader with zero external WebGL frameworks.
+- **Bundler Hygiene**: `next.config.ts` enables `experimental.optimizePackageImports: ['lucide-react', 'motion/react']` to prevent barrel-import compilation of 1,450+ unused icon modules.
+- **Planned Optimization (Stage 3)**: Convert active hero PNGs (~19.2 MB total across 9 files) to WebP/AVIF and remove ~17.3 MB of unused source PNGs from `public/assests/hero/`.
 
-### Build-Time Zod Schema
-```typescript
-import { z } from 'zod';
+---
 
-export const ProjectSchema = z.object({
-  id: z.string(),
-  slug: z.string(),
-  title: z.string(),
-  tagline: z.string(),
-  order: z.number(),
-  accent: z.string().optional(),
-  role: z.string(),
-  year: z.string(),
-  status: z.enum(['Completed', 'Active', 'Beta']),
-  highlights: z.array(z.string()).length(3),
-  technologies: z.array(z.string()),
-  links: z.object({
-    github: z.string().url().optional(),
-    live: z.string().url().optional(),
-    demo: z.string().url().optional(),
-  }),
-  featured: z.boolean().default(true),
-});
-
-export type Project = z.infer<typeof ProjectSchema>;
-```
-If any project is missing a highlight or link, the Next.js build fails immediately with a descriptive error rather than generating a broken production page.
+## 4. Content & Data Architecture (Stage 2 Target)
+For v1 (4 flagship projects: `Emagine`, `Ksquare`, `3D-Eval-Engine`, `prompt-shield` + resume credentials), portfolio data will live in a clean, strictly typed TypeScript data module (`src/data/portfolio.ts`) paired with `public/resume.pdf`.
+- **Scaling Trigger (Stage 4)**: Introduce file-based `content/projects/<slug>/documentation.mdx` + Zod build-time validation only if project count exceeds 8 or requires long-form technical articles.

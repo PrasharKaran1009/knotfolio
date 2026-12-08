@@ -1,35 +1,40 @@
-# Stage 1: The Cosmic Hero & Seven Suns
+# Stage 1: The Living Cosmic Hero & Seven Sacred Mandalas
+
+*(Synced to actual implementation on 2026-12-01; supersedes initial parametric-SVG draft — see `blueprints/decisions/ADR-001` and `ADR-002`.)*
 
 ## 1. Goal & Deliverables
-Build the signature interactive centerpiece: a centered meditating vector silhouette, a 2D canvas starfield, and seven orbiting chakra suns that spring into spinal alignment on figure hover with zero cursor-drop flicker.
+Build the signature interactive centerpiece on `/`: a full-bleed cosmic viewport stage combining a GPU WebGL deep-space nebula, clean transparent golden sacred geometry, an ethereal mist meditating silhouette, and 7 user-extracted transparent chakra mandala PNGs that gently rotate, bloom on hover, and execute a 3D spin-and-dive zoom transition on click.
 
-## 2. Technical Requirements
-- **Parametric Vector Artwork**:
-  - Meditating figure crafted as a clean SVG silhouette (`viewBox="0 0 800 800"`).
-  - Ambient breathing aura: subtle scale `[1.0, 1.03, 1.0]` and opacity pulse over 6.0 seconds.
-  - Symmetrical sacred-geometry/circuit line art background at low opacity (6–10%).
-  - Parallax responsiveness: SVG transforms gently on cursor position with low-pass damping.
-- **Starfield Canvas**:
-  - Lightweight 2D canvas backdrop rendering ~80–120 twinkling celestial particles.
-  - Zero Three.js or heavy WebGL overhead; uses `requestAnimationFrame` with delta time.
-- **The Seven Suns Orbit & Alignment Mechanics**:
-  - Orbit physics: Sun particles revolve around the figure in an elliptical trajectory (~50–60s per complete cycle).
-  - Phase offsets: Irregular angular distribution to feel organic rather than mechanical.
-  - Alignment spring: On hover over the figure, orbit pauses and suns transition to their vertical spinal positions:
-    1. Crown: Violet (`#C77DFF`)
-    2. Third Eye: Indigo (`#7B6CFF`)
-    3. Throat: Sky Blue (`#37B7FF`)
-    4. Heart: Emerald (`#2EE59D`)
-    5. Solar Plexus: Gold (`#FFD23F`)
-    6. Sacral: Amber-Orange (`#FF8A3D`)
-    7. Root: Crimson (`#FF3B4E`)
-  - Mono-spaced preview labels fade in beside each sun on hover.
-- **Hit-Area Buffer**:
-  - Invisible hit boundary encompassing the silhouette and spinal column.
-  - 600ms exit-delay buffer before reverting to orbit if the cursor grazes the edge.
+## 2. Implemented Architecture & Technical Requirements
+- **Layer 0 — GPU WebGL Deep-Space Nebula (`src/components/CosmicDeepSpaceCanvas.tsx`)**:
+  - Raw WebGL fragment shader running 4-octave Fractional Brownian Motion (fBm) noise in deep obsidian/midnight-indigo void tones (`#040308` base).
+  - Eased mouse parallax (`u_mouse` lerp factor `0.05`) and DPR capped at `1.5x` for sustained 60fps on laptop GPUs.
+- **Full-Bleed Cover Coordinate Stage (`src/components/SacredHeroArt.tsx`)**:
+  - Direct CSS viewport math: `width: max(100vw, 238.222vh)`, `height: max(100vh, 41.978vw)`, `aspectRatio: 3671 / 1541`.
+  - Guarantees zero letterboxing / zero black bars on 16:9, 16:10, and ultrawide screens while keeping all child percentage coordinates permanently synchronized.
+  - GSAP intro fade/scale boot sequence + subtle `±1.4°` 3D mouse perspective tilt (`perspective: 1400px`).
+- **Layer 1 — Clean Sacred Geometry (`public/assests/hero/sacred_geometry_transparent.png`)**:
+  - Isolated golden rings and floor lotus with heavy static purple side-clouds dissolved to transparency so the living WebGL nebula shows through.
+- **Layer 2 — Ethereal Mist Meditator (`public/assests/hero/silhouette.png`)**:
+  - Static positioning wrapper (`left-1/2 -translate-x-1/2 top-[12.85%]`, `width: 45.57%`) decoupled from Motion's inner 6-second breathing animation (`scale: [1, 1.015, 1]`).
+- **Layer 3 — 7 Interactive Chakra Mandalas (`src/components/ChakraInteractiveOverlay.tsx`)**:
+  - Exact percentage coordinates aligned to `3671 × 1541` background dial nodes:
+    1. Crown (`Sahasrara` · `#C77DFF`): `49.99%, 15.18%`
+    2. Third Eye (`Ajna` · `#7B6CFF`): `39.25%, 27.51%`
+    3. Throat (`Vishuddha` · `#37B7FF`): `60.56%, 27.51%`
+    4. Solar Plexus (`Manipura` · `#FFD23F`): `36.15%, 47.31%`
+    5. Heart (`Anahata` · `#2EE59D`): `65.13%, 47.31%`
+    6. Sacral (`Svadhisthana` · `#FF8A3D`): `41.60%, 66.45%`
+    7. Root (`Muladhara` · `#FF3B4E`): `58.35%, 66.45%`
+  - Hover: `1.12x` scale, intensified neon drop-shadow, dual concentric pulsing rings, and sacred glassmorphic tooltip.
+  - Click: `scale: 1 -> 18` forward camera dive, `1080deg` spin, radial color wash, and navigation to `/section/[chakra]`.
 
-## 3. Verification Criteria
-1. Frame rate maintains stable 60fps on laptop screens during continuous orbit.
-2. Figure hover cleanly triggers spring alignment with zero jitter.
-3. Rapidly moving the cursor across the figure border does not cause flickering.
-4. Mono preview labels show correct text for each chakra.
+## 3. Remaining Polish Items (Tracked in Stage 1.7)
+- Add keyboard `Enter`/`Space` handler on chakra nodes (`ChakraInteractiveOverlay.tsx:161`) and `Escape` transition skip.
+- Respect `prefers-reduced-motion` for WebGL motion, breathing, and GSAP tilt.
+- Decouple GSAP `rotationX`/`rotationY` tilt from `-translate-x-1/2 -translate-y-1/2` centering so window resizing never offsets the stage.
+
+## 4. Verification Criteria
+1. `npx tsc --noEmit` and `npm run build` exit with code 0.
+2. All 9 referenced hero image assets exist under `public/assests/hero/`.
+3. Manual browser confirmation at `http://localhost:3000`: zero black bars, centered silhouette, smooth WebGL clouds, aligned mandalas, and clean click-dive into `/section/[chakra]`.

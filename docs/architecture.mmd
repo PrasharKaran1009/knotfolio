@@ -1,0 +1,60 @@
+flowchart TB
+  User(["Visitor / Recruiter Browser<br/>Desktop & Mobile"])
+
+  subgraph Shell["Global App Router Shell (src/app/layout.tsx)"]
+    Stars["StarfieldBackdrop<br/>Pure CSS Twinkling Stars"]
+    Header["SiteHeader + AudioToggle<br/>Brand Link · 432Hz Web Audio"]
+    Tabs["RightChakraTabs<br/>1-Click Orbit + 7 Realms (Skips Animation)"]
+  end
+
+  subgraph HeroRoute["Route: / (src/app/page.tsx -> SacredHeroArt.tsx)"]
+    Nebula["Layer 0: CosmicNebulaBackdrop<br/>Pure CSS Multi-Plane Drifting Gradients"]
+    subgraph CoverStage["Full-Bleed Cover Stage [max(100vw, 238.222vh) x max(100vh, 41.978vw)] + GSAP 2D Parallax"]
+      Geo["Layer 1: sacred_geometry.webp"]
+      Sil["Layer 2: silhouette.webp (CSS Breathe)"]
+      Overlay["Layer 3: ChakraInteractiveOverlay<br/>7 Rotating WebP Mandalas · Tooltips · Click-Dive"]
+    end
+  end
+
+  subgraph SectionRoute["Route: /section/[chakra] (SSG Server + Client Dispatcher)"]
+    PageServer["section/[chakra]/page.tsx (Server)<br/>generateStaticParams · generateMetadata · notFound"]
+    Boundaries["error.tsx & not-found.tsx<br/>Recovery & 404 Boundaries"]
+    Dispatcher["SectionRealmView.tsx (Client)"]
+    subgraph Realms["7 Modular Chakra Realms (src/components/realms/)"]
+      R1["RootRealm<br/>Identity & Tenets"]
+      R2["SacralRealm<br/>Skills Constellation"]
+      R3["SolarRealm<br/>4 Project Pillars"]
+      R4["HeartRealm<br/>Experience Timeline"]
+      R5["ThroatRealm<br/>Achievements & Awards"]
+      R6["ThirdEyeRealm<br/>Inline Resume PDF"]
+      R7["CrownRealm<br/>Contacts & mailto"]
+    end
+  end
+
+  subgraph Core["Canonical Data, Config, Hooks & Assets"]
+    ChakraReg["src/types/chakra.ts<br/>Single CHAKRAS Registry"]
+    PortfolioData["src/data/portfolio.ts<br/>Profile · 4 Projects · Skills · Experience"]
+    ConfigHooks["src/config/site.ts & src/hooks/useClipboard.ts"]
+    PublicAssets["public/resume.pdf & public/assets/hero/opt/*.webp"]
+  end
+
+  subgraph External["External Targets"]
+    ExtLinks["Google Fonts · GitHub · Vercel Demos · LinkedIn · LeetCode · mailto"]
+  end
+
+  User --> Shell
+  Shell --> HeroRoute
+  Tabs -->|"1-Click Bypass"| PageServer
+  Overlay -->|"850ms Click-Dive / Esc Skip"| PageServer
+  PageServer -->|"Invalid Slug"| Boundaries
+  PageServer --> Dispatcher
+  Dispatcher --> Realms
+  R2 -->|"Proof Jump (?project=slug)"| R3
+
+  HeroRoute --> ChakraReg
+  HeroRoute --> PublicAssets
+  Tabs --> ChakraReg
+  Realms --> PortfolioData
+  Realms --> ConfigHooks
+  R6 --> PublicAssets
+  Realms -.-> ExtLinks

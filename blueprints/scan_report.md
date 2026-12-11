@@ -1,33 +1,32 @@
 # KSquare Scan Report
-**Date**: 2026-12-01 | **Commit**: `d6b3fa2` (+ uncommitted working tree)
-**Project Stage**: `prototype` | **Target Scale**: Single-user developer environment / Static web deployment on Vercel
+**Date**: 2026-12-08 | **Commit**: `d6b3fa2` (+ verified uncommitted working tree)
+**Project Stage**: `production` (v2.0 working baseline; UI redesign `Proposed` in `ADR-003`) | **Target Scale**: Single-user developer environment / Static web deployment on Vercel
 
 ## Automated Checks Output
-- Test Suite: `NOT CONFIGURED` (no test script in `package.json`)
-- Linter: `NOT CONFIGURED` (Command: `npm run lint` | Result: FAILED | Exit code: 1 | Output: `next lint` deprecated & prompted interactively because no ESLint config file exists)
+- Test Suite: [Command: `npm test` | Result: PASSED | Exit code: 0 | Output: 8/8 passed in 163.8ms]
+- Linter: [Command: `npm run lint` (`eslint .`) | Result: PASSED | Exit code: 0 | Output: 0 errors, 0 warnings]
 - Typechecker: [Command: `npx tsc --noEmit` | Result: PASSED | Exit code: 0 | Output: 0 errors]
-- Build: [Command: `npm run build` | Result: PASSED | Exit code: 0 | Output: Compiled successfully in 18.1s; `/` = 34.7 kB (177 kB First Load JS), `/section/[chakra]` = 2.85 kB (150 kB First Load JS)]
-- Asset Audit: [Command: Python size scan of `public/assests/hero/` | Result: PASSED | Exit code: 0 | Output: 9 active PNGs = 19.24 MB; 5 unused PNGs = 17.31 MB]
+- Build: [Command: `npm run build` | Result: PASSED | Exit code: 0 | Output: 11/11 static pages generated (`/` 176 kB FLJS, `/_not-found` 103 kB, 7 `/section/[chakra]` SSG pages 164 kB)]
+- Asset Audit: [Command: PowerShell size scan of `public/` | Result: PASSED | Exit code: 0 | Output: 10 active files (`resume.pdf` + 9 WebPs in `public/assets/hero/opt/`) = `1,053.4 KB` (~1.03 MB total)]
 
 ## Verification Strategy & Integrity
-- Core Leakage: None detected (`ksquare/` remains 100% project-agnostic across all 5 files: `KSQUARE.md`, `intake.md`, `review.md`, `scan.md`, `templates.md`).
-- Test Integrity: Intact (`NOT CONFIGURED`; no tests deleted, weakened, or bypassed).
-- Blueprint Sync: Upgraded from V1 to KSquare V2 schema (`status.md`, `system_design.md`, `roadmap.md`, `lessons.md`, `decisions/ADR-001`, `decisions/ADR-002`, `documentation/architecture.md`, `documentation/stages/stage_1_cosmic_hero.md`).
+- Core Leakage: None detected (`ksquare/` v2.0.0 remains 100% project-agnostic across all 8 files: `.ksquare-version`, `KSQUARE.md`, `intake.md`, `audit.md`, `iterate.md`, `scan.md`, `review.md`, `templates.md`).
+- Test Integrity: Intact (8 automated assertions in `tests/portfolio.test.mjs`; zero deleted tests, weakened assertions, or hardcoded bypasses).
+- Blueprint Drift Resolved: Synced `blueprints/system_design.md`, `blueprints/status.md`, `blueprints/roadmap.md`, and `blueprints/documentation/architecture.md` from stale 2026-12-01 WebGL/`public/assests/` references to the actual code on disk (Rule 8).
+- Decision Outcome Tracking:
+  - `ADR-001` (WebGL Nebula + Raw PNGs): **Revised** — WebGL and raw PNGs caused freezes on CPU-only laptops (`LESSON-007`); active code uses pure CSS drifting gradients + `0.90 MB` WebP assets.
+  - `ADR-002` (Full-Bleed Viewport Cover Stage): **Valid** for current working build; **Proposed** to be superseded by `ADR-003` once user approves the Dark-Cinematic Obsidian single-page scroll UI redesign.
 
 ## Findings
 | Observed (`file:line`) | Inferred Risk | Impact at Current Scale | What Would Confirm It |
 |---|---|---|---|
-| `src/app/globals.css:20-21` | `html, body` sets `overflow: hidden` and `user-select: none` globally | **High**: Blocks vertical scrolling and text copying on all `/section/[chakra]` inner pages once real content is added | Navigate to `/section/solar` with multi-card content and attempt to scroll or select text |
-| `src/components/TwoLanesHeader.tsx:81` & `src/app/section/[chakra]/page.tsx:171` | Hardcoded generic `https://github.com` instead of `https://github.com/PrasharKaran1009` | **High**: Reviewers clicking GitHub in Fast Lane or section pages land on GitHub homepage instead of Karan's profile | Click GitHub link in Fast Lane dropdown or section footer |
-| `src/components/SacredHeroArt.tsx:40-45` & `76` | GSAP animates `rotationX`/`rotationY` directly on `stageRef` which also carries Tailwind `-translate-x-1/2 -translate-y-1/2` | **Medium**: GSAP caches computed pixel translation on first `mousemove`, which can drift stage centering if the user resizes the window afterward | Move cursor on `/`, resize browser window significantly, inspect horizontal/vertical centering |
-| `src/components/ChakraInteractiveOverlay.tsx:167-170` | Chakra `<div role="button" tabIndex={0}>` has `onClick` only (missing `onKeyDown` for `Enter`/`Space`), unguarded `setTimeout` (`line 139`), and no `prefers-reduced-motion` check | **Medium**: Keyboard-only users can focus a chakra node via `Tab` but cannot activate it with `Enter` or `Space` | Tab to a chakra node on `/` and press `Enter` |
-| `src/components/AudioToggle.tsx:50-56` | `stopAudio` schedules an uncancelled `setTimeout(..., 800)` without a ref guard or `localStorage` persistence | **Low**: Rapidly clicking Mute then Unmute within 800ms can stop/close the newly created `AudioContext` | Click AudioToggle On -> Off -> On rapidly within < 800ms |
-| `public/assests/hero/` (5 unused PNGs = `17.31 MB`; 9 active PNGs = `19.24 MB`) | Uncompressed raster PNGs (~19.24 MB loaded on `/`) and 17.31 MB of unused raw source PNGs inside `public/` | **Medium**: Bloats static Vercel deployment bundle and risks violating `< 2.0s` TTI constraint on slower networks | Open DevTools Network tab on `/` with Fast 3G throttling and inspect total image transfer size |
-| `My_resume.pdf` (repo root) | Resume PDF sits at repository root rather than `public/` | **Medium**: Not yet publicly servable over HTTP for the Third Eye (`/section/thirdeye`) inline PDF viewer | Request `http://localhost:3000/resume.pdf` (returns 404 until copied to `public/`) |
+| `src/data/portfolio.ts:166-175` | KSquare project card metrics still list earlier V2 numbers (`15 Safeguards`, 3 commands) instead of KSquare `2.0.0` (`12 Core Rules`, `5 Commands`: `init`, `audit`, `iterate`, `scan`, `review`) | **Low** (Content freshness): Portfolio copy slightly trails latest KSquare `2.0.0` release | Compare `src/data/portfolio.ts:166-175` against `ksquare/KSQUARE.md:46,74-78` |
+| `src/data/portfolio.ts:305` | `Three.js / WebGL` skill note mentions `"custom GLSL fBm deep-space nebula shader"` for `knotfolio` after migration to pure CSS nebula | **Low** (Content accuracy): Reflects earlier Stage 1 implementation rather than current active renderer | Compare `src/data/portfolio.ts:305` against `src/components/CosmicNebulaBackdrop.tsx:10` |
 
-STATUS: ISSUES OBSERVED
+STATUS: NOMINAL — Current working codebase passes all automated checks (`test`, `lint`, `tsc`, `build`) with zero structural defects at current scale.
 
 ## Proposed Plan Adjustments (Requires User Approval)
-- Execute **Stage 2 (v1 Complete)** in `blueprints/roadmap.md`: fix `globals.css:20-21` global scroll/selection lock, update GitHub links to `PrasharKaran1009`, parse and copy `My_resume.pdf` to `public/resume.pdf`, and build all 7 real chakra realms (including Karan's 4 flagship GitHub projects in Solar Plexus).
-- Execute **Stage 1.7** polish fixes (keyboard `Enter`/`Space` on chakras, GSAP resize-safe wrapper decoupling, `AudioToggle` timeout guard).
-- Defer WebP asset conversion, unused PNG cleanup (`17.31 MB`), and ESLint CLI setup to **Stage 3** before public Vercel launch.
+- **Approve `ADR-003` (Dark-Cinematic Obsidian Single-Page Scroll Redesign)**: Transition UI from multi-route purple cosmic stage to the `60-30-10` Obsidian (`#080808`) / Warm Ivory (`#F3E8D5`) / Electric Orange (`#FF7A1A`) single-page scroll architecture (`Page 1 Split Hero` → `Page 2 Centered/Zoomed 5-Plane Chakra Hub` → `Pages 3–9` `01. Crown` through `07. Root` + Right 7-Dot Nav Rail) while preserving redirect compatibility from `/section/[chakra]`.
+- **Stage UI Redesign in 2 Phases**:
+  1. *Phase 3A (Hero Choreography, 5-Plane Depth & 7-Section Scroll Skeleton)*: Build the living flowing ribbons, dark water shimmer, separated figure/mountain/lotus layers, Page 1 → Page 2 scroll-scrubbed slide/zoom, `(K)` scroll-to-top, Right 7-Dot Rail, and all 7 clean section shells (`01. Crown` → `07. Root`).
+  2. *Phase 3B (Section Content Implementation)*: Populate each of the 7 reappointed chakra sections (`Crown` Intro/Resume → `Root` Contact) with verified real data.

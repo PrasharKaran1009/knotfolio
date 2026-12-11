@@ -1,107 +1,75 @@
-# System Design Specification: Knotfolio v2.0
+# System Design Specification: Knotfolio v2.0 (Active Baseline)
+
+*(Reflects verified actual codebase on disk as of 2026-12-08 per KSquare Rule 8. For the proposed Dark-Cinematic Obsidian Single-Page Scroll UI redesign awaiting implementation approval, see `blueprints/decisions/ADR-003-obsidian-single-page-scroll-architecture.md`.)*
 
 ## 1. Architecture Overview
-Knotfolio is a dual-lane Next.js 15 App Router web application combining a GPU-accelerated, asset-backed interactive hero with fast, direct reviewer access:
+Knotfolio is a static-first **Next.js 15.5.29 App Router** frontend application (`React 19.3`, `TypeScript 5.9` strict mode) with zero backend APIs, zero database dependencies, and zero runtime secrets:
 
-1. **The Cosmic Experience Lane (Interactive Client Stage — `/`)**:
-   - Full-bleed viewport `cover` stage locked to the `3671 × 1541` sacred geometry coordinate space.
-   - Stacked 4-layer visual pipeline:
-     - **Layer 0**: GPU WebGL GLSL fractional Brownian motion (fBm) deep-space nebula canvas (`CosmicDeepSpaceCanvas.tsx`).
-     - **Layer 1**: Isolated transparent golden sacred geometry & lotus floor (`public/assests/hero/sacred_geometry_transparent.png`).
-     - **Layer 2**: Centered ethereal mist meditating silhouette (`public/assests/hero/silhouette.png`) with Motion breathing cycle.
-     - **Layer 3**: 7 user-extracted transparent chakra mandala PNGs (`ChakraInteractiveOverlay.tsx`) with continuous idle rotation, hover aura/tooltips, and 3D forward camera-dive zoom (`scale: 1 -> 18`, `rotate: 1080deg`) transitioning into `/section/[chakra]`.
-   - GSAP handles the initial cinematic boot sequence and subtle 3D mouse perspective tilt (`rotationX`/`rotationY` up to `±1.4°`).
+1. **Persistent Root Layout (`src/app/layout.tsx` — Server Component)**:
+   - Resolves site metadata via `SITE_CONFIG` and `getSiteUrl()` (`src/config/site.ts`).
+   - Loads Google Fonts via runtime `<link>` with system fallbacks (`DD-06` / `LESSON-004`).
+   - Mounts `StarfieldBackdrop` (pure CSS twinkling stars), `SiteHeader` (brand link + 432Hz Web Audio `AudioToggle`), and `RightChakraTabs` (1-click vertical shortcut rail on desktop, bottom rail on mobile).
+2. **Cosmic Hero Route (`/` → `src/app/page.tsx` → `src/components/SacredHeroArt.tsx`)**:
+   - Full-bleed viewport `cover` stage (`max(100vw, 238.222vh)` × `max(100vh, 41.978vw)`, `aspectRatio: 3671 / 1541`).
+   - CPU-safe layered compositor pipeline: `CosmicNebulaBackdrop` (pure CSS drifting radial gradients), `sacred_geometry.webp`, breathing `silhouette.webp`, `gsap.quickTo` 2D mouse parallax, and `ChakraInteractiveOverlay` (7 rotating WebP mandalas with 850ms spin-dive routing).
+3. **Statically Pre-Rendered Chakra Realms (`/section/[chakra]` → `src/app/section/[chakra]/page.tsx`)**:
+   - Pre-renders all 7 valid slugs via `generateStaticParams()`, generates per-route metadata via `generateMetadata()`, and enforces HTTP 404 via `notFound()` (`src/app/not-found.tsx`, `src/app/error.tsx`).
+   - Dispatches to `SectionRealmView.tsx` → 7 modular realm views in `src/components/realms/*` backed by `src/types/chakra.ts` and `src/data/portfolio.ts`.
 
-2. **The Professional Fast Lane & Chakra Realms (Persistent Header + `/section/[chakra]`)**:
-   - Persistent `TwoLanesHeader` provides instant dropdown access to Resume (`/section/thirdeye`), Projects (`/section/solar`), GitHub, Direct Email (`/section/crown`), and a 432Hz Web Audio ambient toggle (`AudioToggle.tsx`).
-   - Dynamic route `src/app/section/[chakra]/page.tsx` renders each of the 7 themed realms (`crown`, `thirdeye`, `throat`, `heart`, `solar`, `sacral`, `root`) with a persistent left-edge Chakra Rail for rapid switching and a "Return to Orbit" action.
-
-```
-+-----------------------------------------------------------------------------------------+
-|                                    KNOTFOLIO SYSTEM                                     |
-+-----------------------------------------------------------------------------------------+
-|                                                                                         |
-|  [ RootLayout: src/app/layout.tsx ]                                                     |
-|   ├── Film Grain Overlay (.film-grain)                                                  |
-|   ├── StarfieldCanvas (2D Canvas twinkling stars, z-0)                                  |
-|   ├── TwoLanesHeader (Experience / Fast Lane Dropdown / 432Hz AudioToggle, z-40)        |
-|   └── <main>                                                                            |
-|        ├── Route "/" (HomePage -> SacredHeroArt.tsx)                                    |
-|        │    ├── Layer 0: CosmicDeepSpaceCanvas (WebGL fBm nebula + mouse parallax)      |
-|        │    └── Full-Bleed Cover Stage [max(100vw, 238.222vh) x max(100vh, 41.978vw)]   |
-|        │         ├── GSAP Boot Timeline + 3D Mouse Perspective Tilt (±1.4°)             |
-|        │         ├── Layer 1: sacred_geometry_transparent.png                           |
-|        │         ├── Layer 2: silhouette.png (centered at left:50%, top:12.85%)         |
-|        │         └── Layer 3: ChakraInteractiveOverlay (7 transparent PNG mandalas)     |
-|        │                      └── Click -> 3D Spin/Zoom + Radial Wash -> router.push    |
-|        │                                                                                |
-|        └── Route "/section/[chakra]" (ChakraSectionPage)                                |
-|             ├── Left Chakra Rail (7-node vertical spine switcher)                       |
-|             ├── Chakra-colored ambient radial backdrop                                  |
-|             └── Realm content (Root | Sacral | Solar | Heart | Throat | 3rdEye | Crown) |
-+-----------------------------------------------------------------------------------------+
+```text
+[Visitor Browser]
+   └── RootLayout (src/app/layout.tsx)
+        ├── StarfieldBackdrop (Server, Pure CSS)
+        ├── SiteHeader + AudioToggle (Client, Web Audio 216Hz/432Hz)
+        ├── RightChakraTabs (Client, 1-Click Orbit + 7 Realms)
+        └── <main>
+             ├── "/" (Server page.tsx -> Client SacredHeroArt.tsx)
+             │    ├── CosmicNebulaBackdrop (Pure CSS drifting gradients)
+             │    ├── sacred_geometry.webp + silhouette.webp (public/assets/hero/opt/)
+             │    └── ChakraInteractiveOverlay (7 rotating WebP mandalas -> 850ms dive)
+             └── "/section/[chakra]" (SSG Server page.tsx -> Client SectionRealmView.tsx)
+                  ├── Invalid slug -> notFound() -> not-found.tsx (HTTP 404)
+                  └── Valid slug -> Root | Sacral | Solar | Heart | Throat | ThirdEye | Crown
 ```
 
 ---
 
 ## 2. Component Boundaries & Modularity
-Active components in `src/components/` (all legacy procedural SVG components purged):
-
-- **`CosmicDeepSpaceCanvas.tsx`** (`src/components/CosmicDeepSpaceCanvas.tsx`):
-  - Self-contained raw WebGL (`webgl` / `experimental-webgl`) fullscreen quad renderer.
-  - Compiles vertex + fBm fragment shaders, caps DPR at `1.5x` for 60fps on laptop GPUs, applies eased mouse parallax, and cleans up WebGL buffers/programs/listeners on unmount.
-- **`SacredHeroArt.tsx`** (`src/components/SacredHeroArt.tsx`):
-  - Orchestrates the full-bleed `cover` coordinate stage (`3671 / 1541`), GSAP intro timeline + 3D perspective tilt, `sacred_geometry_transparent.png`, `silhouette.png`, and mounts `ChakraInteractiveOverlay`.
-- **`ChakraInteractiveOverlay.tsx`** (`src/components/ChakraInteractiveOverlay.tsx`):
-  - Holds `CHAKRA_NODES` coordinate registry (percentage `xPercent`, `yPercent` anchored to `3671 × 1541` nodes) and paths to the 7 transparent PNG mandalas in `public/assests/hero/chakras/`.
-  - Manages hover tooltips, concentric resonance rings, ambient glow, and click-to-route forward zoom transition.
-- **`TwoLanesHeader.tsx`** (`src/components/TwoLanesHeader.tsx`):
-  - Fixed top bar (`z-40`) with brand link, `AudioToggle`, Experience link, and Fast Lane popover dropdown.
-- **`AudioToggle.tsx`** (`src/components/AudioToggle.tsx`):
-  - Native Web Audio API dual-sine harmonic drone (`216Hz` + `432Hz`) with soft gain ramp and cleanup on unmount.
-- **`StarfieldCanvas.tsx`** (`src/components/StarfieldCanvas.tsx`):
-  - Lightweight 2D Canvas rendering 110 twinkling stars across all routes.
-- **`src/types/chakra.ts`**:
-  - Canonical `ChakraConfig` interface and `CHAKRAS` registry defining `id`, `name`, `sanskrit`, `color`, `glowColor`, `route`, `sectionTitle`, `tagline`, and `spineY`.
+- **`src/types/chakra.ts`**: Single canonical `CHAKRAS` registry (`ChakraId`, `ChakraConfig`, `ChakraRealmProps`, `getChakraById`, `isValidChakraId`).
+- **`src/data/portfolio.ts`**: Static typed data store (`PROFILE`, `PROJECTS`, `EXPERIENCES`, `SKILLS`, `ACHIEVEMENTS`).
+- **`src/config/site.ts`**: Centralized metadata constants and resilient `NEXT_PUBLIC_SITE_URL` URL parser (`getSiteUrl`).
+- **`src/hooks/useClipboard.ts`**: Reusable clipboard copy state machine (`idle` / `copied` / `error`) with `execCommand` fallback and unmount timer cleanup.
+- **`src/components/SacredHeroArt.tsx` & `ChakraInteractiveOverlay.tsx`**: Full-bleed cover viewport framing, GSAP boot/2D parallax, tooltips, keyboard triggers, and unmount-isolated navigation timer.
+- **`src/components/SectionRealmView.tsx` & `src/components/realms/*`**: Framed chakra section layout and 7 isolated domain views.
+- **`src/app/error.tsx` & `src/app/not-found.tsx`**: Digest-safe runtime recovery boundary and branded 404 screen.
 
 ---
 
 ## 3. Technology Stack & Key Libraries
-- **Language / Runtime**: TypeScript 5.7 / Node.js v24.13.0
-- **Framework**: Next.js 15.5.29 (App Router, React 19)
-- **Styling**: Tailwind CSS 3.4.16 + custom cosmic/chakra theme tokens (`tailwind.config.ts`)
-- **Animation & Graphics**:
-  - Raw WebGL GLSL shader (`CosmicDeepSpaceCanvas.tsx`) — zero Three.js bundle bloat
-  - `motion/react` v12.4.2 for reactive hover/breathing/exit transitions
-  - `gsap` v3.12.5 for boot choreography and 3D stage perspective tilt
-  - User-provided high-resolution transparent PNG assets (`public/assests/hero/`)
-- **Icons**: `lucide-react` v0.468.0 with `experimental.optimizePackageImports: ['lucide-react', 'motion/react']` in `next.config.ts`
-- **Audio**: Browser-native Web Audio API (zero external audio files or libraries)
-- **Planned (Stage 2+ / Content Layer)**: Structured TypeScript data modules (`src/data/`) for projects (`Emagine`, `Ksquare`, `3D-Eval-Engine`, `prompt-shield`), skills, experience, and resume metadata; optional Zod/MDX only when project count exceeds static data module scale.
+- **Language / Runtime**: TypeScript `5.9.3` (`strict: true`) / Node.js `v24.13.0`
+- **Framework**: Next.js `15.5.29` (App Router, Static Site Generation, React `19.3.1`)
+- **Styling**: Tailwind CSS `3.4.19` + PostCSS + CSS `@keyframes`
+- **Motion & Audio**: `motion/react` `12.43.0`, `gsap` `3.15.1`, Browser Web Audio API
+- **Icons**: `lucide-react` `0.468.0` (`experimental.optimizePackageImports` enabled)
+- **Assets**: Right-sized WebP assets (`public/assets/hero/opt/`, `918.4 KB`) + `public/resume.pdf` (`135.0 KB`) = `1,053.4 KB` total `public/` footprint
+- **Security Headers**: Configured in `next.config.ts` (`X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy`, `Permissions-Policy`)
 
 ---
 
-## 4. Concurrency, State & Error Budgets
-- **State Isolation**:
-  - Client-only React state (`hoveredId`, `activeChakra`, `fastLaneOpen`, `isPlaying`). No global mutable singletons or shared server state.
-  - WebGL and Web Audio contexts are created inside `useEffect` / user gesture handlers and explicitly released on unmount.
-- **Compositor & GPU Budget**:
-  - WebGL canvas caps `devicePixelRatio` at `1.5` to prevent thermal throttling on high-DPI laptop screens.
-  - DOM animations strictly target `transform` and `opacity`.
-- **Failure Recovery**:
-  - If WebGL is unavailable, `CosmicDeepSpaceCanvas` silently exits and `#040308` + `StarfieldCanvas` remain active.
-  - If Web Audio is blocked by browser autoplay policy, `AudioToggle` catches exceptions cleanly without breaking navigation.
-  - If Google Fonts CDN is unreachable, system typography fallbacks render cleanly.
+## 4. Concurrency & Error Budgets
+- **Isolation Strategy**: Pure static/client frontend with strictly local component state; zero shared mutable server state or database contention. All `setTimeout` and Web Audio resources (`navTimerRef`, `stopTimerRef`, `timerRef`, `AudioContext`) clean up deterministically on unmount.
+- **CPU / iGPU Budget**: Zero WebGL fragment shaders, zero `filter: drop-shadow()` on rotating images, zero animated `blur-xl`, and full `@media (prefers-reduced-motion: reduce)` coverage across all continuous CSS animations.
+- **Failure Recovery**: Blocked Web Audio surfaces `'unsupported'` UI state; blocked Clipboard surfaces `'error'` state; invalid URLs return HTTP 404; unexpected React errors render `error.tsx` without leaking stack traces.
 
 ---
 
 ## 5. Verification Strategy (Discovered Project Checks)
-*Verified directly against `package.json` and CLI execution on 2026-12-01:*
-- **Unit Test Suite**: `NOT CONFIGURED` (no test script or test framework in `package.json`).
+*All commands verified directly via CLI execution on 2026-12-08:*
+- **Unit & Integrity Test Suite**: `npm test` (`node --test tests/*.test.mjs` — `8/8` passing).
 - **Integration / E2E Test Suite**: `NOT CONFIGURED`.
-- **Linter**: `NOT CONFIGURED` (`npm run lint` invokes deprecated `next lint`, which has no ESLint config file and exits with code 1 after printing an interactive setup prompt).
-- **Typechecker**: `npx tsc --noEmit` (configured via `tsconfig.json` strict mode).
-- **Build / Packaging**: `npm run build` (`next build` — compiles TypeScript, validates routes, generates static/dynamic bundles).
-- **Runtime / Health Check**: `npm run dev` on `http://localhost:3000` (manual browser check required; sandboxed commands cannot expose persistent servers to the user's browser without unsandboxed execution).
-- **Visual Inspection**: Manual user browser inspection at `http://localhost:3000` and `/section/[chakra]` (mandatory for all UI/layout/shader changes; a passing build does NOT prove visual correctness).
-- **Domain-Specific Checks**: Asset path resolution check (verify all image `src` URLs exist on disk under `public/`).
+- **Linter**: `npm run lint` (`eslint .` via `eslint.config.mjs` — `0` errors, `0` warnings).
+- **Typechecker**: `npx tsc --noEmit` (`strict: true` — `0` errors).
+- **Build / Packaging**: `npm run build` (`next build` — `11/11` static pages generated cleanly).
+- **Runtime / Health Check**: `npm run start` probed over HTTP (`/` → `200` + 4 security headers, `/section/solar` → `200`, `/resume.pdf` → `200`, invalid `/section/*` → `404`).
+- **Visual Inspection**: Browser inspection at `http://localhost:3000` (mandatory for all visual/animation/layout tasks per KSquare Rule 5).
+- **Domain-Specific Checks**: Disk asset existence, skill-to-project slug cross-reference integrity, and markdown link resolution (`tests/portfolio.test.mjs`).

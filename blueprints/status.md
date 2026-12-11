@@ -1,42 +1,29 @@
 # Project Status & Working Memory
-**Last Updated**: 2026-12-07 | **Commit Reference**: `d6b3fa2` (+ uncommitted working tree: Full Engineering Audit, Refactoring, SSG, Tests & Docs)
-**Project Stage**: `production-candidate` (**v1.0 Audited, Refactored, Statically Pre-Rendered & Documented**)
-**Project Type**: Creative Engineering Portfolio (Laptop-First Interactive Next.js Web Application)
-**Primary Objective**: Deliver an immersive, CPU-safe cosmic chakra hero paired with a persistent right-side vertical 7-chakra shortcut bar and 7 statically pre-rendered (SSG) portfolio realms backed by real resume and GitHub project data.
+**Last Updated**: 2026-12-11 | **Commit Reference**: `d6b3fa2` (+ uncommitted working tree: Phase 3A Dark-Cinematic Obsidian 5-Plane Scroll Redesign)
+**Project Stage**: `phase-3a-complete` (**Obsidian 60-30-10 Scroll Hero + 7 Reappointed Chakra Section Shells**)
+**Project Type**: Creative Engineering Portfolio (Single-Page Dark-Cinematic Scroll Experience on Next.js 15)
+**Primary Objective**: Deliver the dark-cinematic Obsidian (`#080808`) / Warm Ivory (`#F3E8D5`) / Electric Orange (`#FF7A1A`) 5-plane scroll hero (`Page 1` split intro -> `Page 2` centered zoom hub with flowing ribbons, water shimmer, and 7 spinal chakra buttons) feeding 7 continuous scroll sections (`01. Crown` -> `07. Root`).
 **Target Scale**: Single-user developer environment / High-performance static web deployment on Vercel
-**Inspection Limits**: None — full repository audited and verified.
+**Inspection Limits**: Headless Chrome screenshot blocked inside Windows sandbox; live interactive scroll/visual verification at `http://localhost:3000` is pending user browser check.
 
 ## Operating Context & Constraints
-- **Existing Architecture**: Static-first Next.js 15 App Router monolith (React 19, SSG `/` and all 7 `/section/[chakra]` routes, pure CSS compositor hero + 7 modular realm views + persistent `SiteHeader`, `StarfieldBackdrop`, `RightChakraTabs`).
-- **Main Technologies**: TypeScript 5.9, Next.js 15.5.29, React 19.3, Tailwind CSS 3.4, Motion (`motion/react` 12.43), GSAP 3.15 (`quickTo` 2D parallax), native Web Audio API, `lucide-react` (with `optimizePackageImports`), Node built-in `node:test`.
+- **Existing Architecture**: Single-page static-first Next.js 15 App Router portfolio (`/` renders `BrandMark`, `RightDotRail`, `ObsidianScrollHero`, and 7 `ChakraSectionShell` targets `#crown` -> `#root`; legacy `/section/[chakra]` routes redirect to `/#<chakra>`).
+- **Main Technologies**: TypeScript 5.9, Next.js 15.5.29, React 19.3, Tailwind CSS 3.4, `Manrope` + `JetBrains Mono`, GSAP 3.15, Motion 12.43, `lucide-react` (`optimizePackageImports`), ESLint 9 flat config (`eslint.config.mjs`), Node built-in `node:test`.
 - **Known Constraints**:
-  - **No-GPU / CPU-Safe Rendering**: Zero WebGL shaders, zero `filter: drop-shadow()` on rotating images, zero animated `blur-xl`, zero `<feTurbulence>`, zero `preserve-3d` tilt (`LESSON-007`).
-  - **Right-Sized WebP Assets**: Active hero uses `public/assests/hero/opt/` (`0.90 MB` disk / `10.61 MB` VRAM).
-  - **Single Canonical Registry**: All 7 chakras live solely in `src/types/chakra.ts` (`CHAKRAS`, `getChakraById`, `isValidChakraId`).
-  - **Security Headers**: Configured in `next.config.ts` (`nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy`, `Permissions-Policy`).
-- **Non-Goals**: No backend API, database, fake email forms, or top-right Fast Lane dropdown.
-- **Unresolved Dependencies**: ESLint CLI flat config (`NOT CONFIGURED`).
-- **Known Limitations**:
-  - Live browser visual/FPS verification is pending user check at `http://localhost:3000`.
-  - ~36.1 MB of unused raw source PNGs remain in `public/assests/hero/` (outside `opt/`), root `My_resume.pdf` duplicates `public/resume.pdf`, and `clsx`/`tailwind-merge` remain unused in `package.json` pending user approval to prune before Vercel deploy.
-
-## Blueprint & Documentation Index
-- `blueprints/`: Working memory (`status.md`, `system_design.md`, `roadmap.md`, `scan_report.md`, `lessons.md`, `decisions/`).
-- `docs/`: Full engineering suite (`PROJECT_AUDIT.md`, `ARCHITECTURE.md`, `architecture.mmd`, `architecture.svg`, `DESIGN_DECISIONS.md`, `DEVELOPMENT_LOG.md`, `ROADMAP.md`, `FINAL_ENGINEERING_REPORT.md`).
-
----
+  - **No-GPU / CPU-Safe Rendering (`LESSON-007`)**: Zero WebGL shaders, zero `filter: drop-shadow()` on animated elements, `FlowingRibbonsCanvas` capped at DPR `1.5` and auto-paused offscreen via `IntersectionObserver`, all CSS keyframes gated by `prefers-reduced-motion`.
+  - **Lean Asset Budget**: Total `public/` is `~1.2 MB` (`meditator_core.webp` `138.4 KB`, `mountains_bg.webp` `40.0 KB`, `opt/chakras/*.webp`, `resume.pdf` `135 KB`).
+  - **Single Canonical Registry**: `src/types/chakra.ts` defines all 7 reappointed chakras (`01. Crown` -> `07. Root`) with exact measured `spineY` coordinates and `#crown`..`#root` anchors.
+- **Preserved for Phase 3B**: `src/data/portfolio.ts` and `src/components/realms/*` remain intact so real data can be migrated into the 7 Obsidian section shells cleanly.
 
 ## Active Tasks & Definition of Done (DoD)
 | Task | Specific Expected Outcome | Verification Method | Expected Observable Evidence | Status |
 |---|---|---|---|---|
-| Complete Audit, Refactoring & Docs | Produce audit, architecture docs + rendered SVG diagram, fix `ChakraInteractiveOverlay` timer-cancellation bug, enable SSG + 404/error boundaries, add reduced-motion/a11y/keyboard guards, `useClipboard`, security headers, automated tests, and full `docs/` + `Readme.md`. | `npm test`, `npx tsc --noEmit`, `npm run build`, live HTTP/header probe | `npm test` 8/8 pass, `tsc` exit 0, `next build` 11/11 static pages (exit 0), live probe `/` 200 + 4 headers, `/section/solar` 200, `/resume.pdf` 200, invalid slug 404, 0 broken doc links. | Code Verified / Visual Pending |
-| Pre-Deploy Asset & Lint Cleanup | Prune ~36.1 MB unused raw PNGs from `public/assests/hero/` + duplicate `My_resume.pdf`, remove unused `clsx`/`tailwind-merge`, configure ESLint flat config. | User approval + `npm run lint` + `npm run build` | Deployable `public/` < 1.5 MB, lint exit 0, build exit 0. | Awaiting User Approval |
-
----
+| Phase 3A: Obsidian 5-Plane Scroll Redesign | Implement `60-30-10` Obsidian/Ivory/Orange tokens (`Manrope` + `JetBrains Mono`), extract `meditator_core.webp` & `mountains_bg.webp` from `page 2.png`, build `ObsidianScrollHero` (Page 1 -> Page 2 slide/zoom + flowing ribbons + water ripples + 7 spinal chakra buttons), `BrandMark`, `RightDotRail`, and 7 styled section shells (`01. Crown` -> `07. Root`). | `npx tsc --noEmit`, `npm run lint`, `npm test`, `npm run build`, live HTTP probe, visual asset inspection | `tsc` exit 0, `eslint` 0 errors/warnings, `7/7` tests pass, `next build` 11/11 static pages (`/` `110 kB` FLJS), live probe `HOME_200=True HAS_7_ANCHORS=True ASSETS_OK=True`, extracted WebPs visually verified. | Code & Build Verified / Browser Scroll QA Pending |
+| Phase 3B: Inner Section Content Build | Populate `01. Crown` -> `07. Root` inner section content (including Pine Training Academy, schooling, certifications, and tabbed project docs) using the new Obsidian design system. | User content confirmation + `lint`/`tsc`/`test`/`build` + visual QA | All 7 sections populated with verified real data. | Next Stage |
 
 ## Recent Session Log (Context for New Chats)
 *Retaining only the last 3 meaningful session entries per KSquare V2.*
 
-- **2026-12-01 (Knotfolio v1 Complete — All 7 Realms)**: Parsed `My_resume.pdf` (`public/resume.pdf`), created `src/data/portfolio.ts` with Karan's real experience, achievements, skills, and 4 GitHub projects, and built all 7 realm views.
-- **2026-12-01 (No-GPU Performance Overhaul & Right Chakra Shortcut Tabs)**: Replaced WebGL/drop-shadow/blur-xl/feTurbulence/preserve-3d with pure CSS compositor animations + WebP hero assets (`0.90 MB` disk / `10.61 MB` VRAM). Replaced Fast Lane dropdown with persistent `RightChakraTabs.tsx`.
-- **2026-12-07 (Master Audit, Critical Bug Fix, Refactoring, SSG, Tests & Full Docs)**: Completed full codebase audit (`docs/PROJECT_AUDIT.md`), verified `docs/ARCHITECTURE.md` + `docs/architecture.mmd` + repaired `docs/architecture.svg`, fixed critical `ChakraInteractiveOverlay.tsx` navigation-timer cancellation bug, added `prefers-reduced-motion` starfield/ping guards, `SolarRealm` modifier-key guard, `AudioToggle` `ctx.resume()` + `aria-label`, `RightChakraTabs` `aria-current`, shared `ChakraRealmProps`, server-compatible pure-CSS backdrops, and full documentation (`DESIGN_DECISIONS.md`, `DEVELOPMENT_LOG.md`, `ROADMAP.md`, `FINAL_ENGINEERING_REPORT.md`, `Readme.md`). Verified `npm test` (8/8 pass), `npx tsc --noEmit` (exit 0), `npm run build` (11/11 static pages, exit 0), and live production HTTP/security-header probe (`/` 200 + 4 headers, `/section/solar` 200, `/resume.pdf` 200, `/section/does-not-exist` 404).
+- **2026-12-11 (Phase 3A — Obsidian 5-Plane Scroll Redesign)**: Adopted `KSquare v2.0.0` + `ADR-003` + `stage_3_obsidian_scroll_redesign.md`. Extracted `meditator_core.webp` (`138.4 KB`) & `mountains_bg.webp` (`40.0 KB`) from `page 2.png` with exact 7-chakra spine coords, switched to `60-30-10` Obsidian/Ivory/Orange + `Manrope`/`JetBrains Mono`, built `ObsidianScrollHero` (Page 1 -> Page 2 smooth slide/zoom, `FlowingRibbonsCanvas`, `WaterReflectionLayer`, `AstrolabeLotusSvg`, `SpinalChakraNodes`), `BrandMark`, `RightDotRail`, and 7 reappointed `ChakraSectionShell` anchors (`#crown` -> `#root`). Verified `tsc` exit 0, `eslint` 0 errors/warnings, `7/7` tests pass, `next build` exit 0 (`/` `110 kB` FLJS), and live `next start` probe (`HOME_200=True`, `HAS_7_ANCHORS=True`, `ASSETS_OK=True`).
+- **2026-12-07 (Asset Hygiene, ESLint Flat Config & Master Audit)**: Pruned 14 unused raw PNGs (~36.1 MB) & duplicate `My_resume.pdf`, renamed `public/assests/` -> `public/assets/` and `Readme.md` -> `README.md`, uninstalled `clsx`/`tailwind-merge`, configured `eslint.config.mjs`, and completed full `docs/` suite.
+- **2026-12-01 (Knotfolio v1 Complete — All 7 Realms)**: Parsed `My_resume.pdf` (`public/resume.pdf`), created `src/data/portfolio.ts` with Karan's real experience, achievements, skills, and 4 GitHub projects, and built all 7 realm views (preserved in `src/components/realms/*` for Phase 3B).

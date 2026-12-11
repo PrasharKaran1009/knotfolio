@@ -1,6 +1,6 @@
 # ADR-001: Transparent Raster Assets + GPU WebGL Nebula Over Procedural SVG Hero Art
 
-**Status**: Accepted
+**Status**: Revised (Raster asset rule retained; WebGL nebula superseded by CPU-safe CSS/WebP pipeline per `LESSON-007`; UI direction awaiting `ADR-003`)
 **Date**: 2026-11-30
 **Author**: Karan (Knot) & Antigravity
 **Reversibility**: Medium

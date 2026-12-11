@@ -1,49 +1,21 @@
-# Architecture Deep-Dive: Knotfolio v2.0
+# Architecture Deep-Dive: Knotfolio
 
-*(Synced to implemented architecture on 2026-12-01; supersedes initial parametric-SVG/orbit draft.)*
+*(Synced on 2026-12-08 per KSquare Rule 8 to match actual verified working codebase. For the proposed v3.0 Dark-Cinematic Obsidian Single-Page Scroll redesign, see `blueprints/decisions/ADR-003-obsidian-single-page-scroll-architecture.md`.)*
 
-## 1. End-to-End User Experience & Interaction Model
-Knotfolio operates on two complementary navigation lanes:
-
-### Lane 1: The Cosmic Experience Lane (`/`)
-1. **Initial Boot**: `CosmicDeepSpaceCanvas.tsx` initializes a fullscreen raw WebGL fBm nebula shader immediately on mount (`#040308` fallback if WebGL is unavailable). GSAP fades in `sacred_geometry_transparent.png` and `silhouette.png` sequentially (`SacredHeroArt.tsx:16-31`).
-2. **Spatial Framing**: The `3671 × 1541` stage uses direct CSS viewport `cover` geometry (`width: max(100vw, 238.222vh)`, `height: max(100vh, 41.978vw)`) so all layers stay mathematically aligned with zero letterboxing on any aspect ratio (`ADR-002`).
-3. **Ambient Living State**:
-   - WebGL cosmic gas clouds drift continuously and parallax smoothly toward cursor position (`u_mouse` lerp `0.05`).
-   - GSAP applies subtle `±1.4°` 3D stage perspective tilt on `mousemove`.
-   - The 7 transparent chakra mandalas rotate continuously at alternating directions (`42s–54s` cycles) while the mist silhouette breathes over a `6s` cycle.
-4. **Hover & Click Dive**:
-   - Hovering any chakra scales it to `1.12×`, intensifies its color-matched aura glow, emits dual pulsing concentric rings, and opens a sacred glassmorphic tooltip.
-   - Clicking a chakra launches a 1.0s forward camera dive (`scale: 1 -> 18`, `rotate: 1080deg`) with expanding shockwaves and a radial color wash before routing to `/section/[chakra]`.
-
-### Lane 2: The Fast Lane (Persistent Header + Chakra Rail)
-1. **Fixed Header (`TwoLanesHeader.tsx`)**: Always accessible at `z-40` with Experience toggle, 432Hz Web Audio ambient toggle (`AudioToggle.tsx`), and Fast Lane dropdown (Resume PDF, Projects, GitHub, Direct Email).
-2. **Interior Spine Navigation (`src/app/section/[chakra]/page.tsx`)**: Fixed left-edge 7-node Chakra Rail lets visitors jump directly between any realm or click **Return to Orbit** (`/`).
+## 1. Active Verified Architecture (v2.0 Baseline on Disk)
+- **Global App Shell (`src/app/layout.tsx`)**: Server layout loading Google Fonts via `<link>` (`DD-06`), mounting pure-CSS `StarfieldBackdrop`, minimal `SiteHeader` (`AudioToggle` 432Hz Web Audio synthesizer), and `RightChakraTabs` (1-click shortcut rail).
+- **Hero Stage (`/` → `SacredHeroArt.tsx`)**: Full-bleed `3671 × 1541` viewport `cover` container (`max(100vw, 238.222vh)` × `max(100vh, 41.978vw)`), pure-CSS drifting `CosmicNebulaBackdrop`, `gsap.quickTo` 2D parallax, right-sized WebP layers (`public/assets/hero/opt/`, `918.4 KB`), and `ChakraInteractiveOverlay` (7 rotating mandalas with unmount-safe 850ms spin-dive routing).
+- **SSG Chakra Realms (`/section/[chakra]`)**: Server route with `generateStaticParams()`, `generateMetadata()`, and `notFound()` (HTTP 404 via `not-found.tsx`), rendering `SectionRealmView.tsx` → 7 modular components in `src/components/realms/*`.
 
 ---
 
-## 2. Color Palette & Chakra Mapping
-Defined in `tailwind.config.ts` and `src/types/chakra.ts`:
-
-| Chakra | Sanskrit | Hex Accent | Route | Domain |
-|---|---|---|---|---|
-| **Crown** | Sahasrara | `#C77DFF` | `/section/crown` | Contact & Synthesis |
-| **Third Eye** | Ajna | `#7B6CFF` | `/section/thirdeye` | Resume & Credentials |
-| **Throat** | Vishuddha | `#37B7FF` | `/section/throat` | Achievements & Honors |
-| **Heart** | Anahata | `#2EE59D` | `/section/heart` | Experience & Journey |
-| **Solar Plexus** | Manipura | `#FFD23F` | `/section/solar` | The 4 Flagship Project Pillars |
-| **Sacral** | Svadhisthana | `#FF8A3D` | `/section/sacral` | Skills Constellation |
-| **Root** | Muladhara | `#FF3B4E` | `/section/root` | Identity & Philosophy |
-
----
-
-## 3. Performance & Asset Pipeline Architecture
-- **Shader Efficiency**: `CosmicDeepSpaceCanvas.tsx` caps canvas DPR at `1.5` (`Math.min(window.devicePixelRatio || 1, 1.5)`) and runs a lightweight 4-octave fBm shader with zero external WebGL frameworks.
-- **Bundler Hygiene**: `next.config.ts` enables `experimental.optimizePackageImports: ['lucide-react', 'motion/react']` to prevent barrel-import compilation of 1,450+ unused icon modules.
-- **Planned Optimization (Stage 3)**: Convert active hero PNGs (~19.2 MB total across 9 files) to WebP/AVIF and remove ~17.3 MB of unused source PNGs from `public/assests/hero/`.
-
----
-
-## 4. Content & Data Architecture (Stage 2 Target)
-For v1 (4 flagship projects: `Emagine`, `Ksquare`, `3D-Eval-Engine`, `prompt-shield` + resume credentials), portfolio data will live in a clean, strictly typed TypeScript data module (`src/data/portfolio.ts`) paired with `public/resume.pdf`.
-- **Scaling Trigger (Stage 4)**: Introduce file-based `content/projects/<slug>/documentation.mdx` + Zod build-time validation only if project count exceeds 8 or requires long-form technical articles.
+## 2. Proposed v3.0 Dark-Cinematic Scroll Target (`ADR-003` — Pending Approval)
+- **60–30–10 Color Hierarchy**: `#080808` Obsidian Black (`60%`), `#F3E8D5` Warm Ivory in `Manrope` + `JetBrains Mono` (`30%`), `#FF7A1A` Electric Orange primary UI accent (`10%`), and 7 chakra colors (`#B85CFF`, `#625BFF`, `#27B9FF`, `#31D879`, `#FFD52A`, `#FF8C24`, `#FF3030`) scoped strictly to spinal nodes and subtle section light washes.
+- **5-Plane Depth Stage (Screen 1 → Screen 2 Sticky Scroll Scrub)**:
+  1. *Plane 1 (Far)*: Crisp vector 8-petal wireframe lotus + orange astrolabe compass ring.
+  2. *Plane 2 (Mid-Far)*: Isolated distant obsidian volcanic mountain peaks WebP (slow parallax).
+  3. *Plane 3 (Focal)*: Isolated rim-lit meditating figure on pedestal WebP + 7 vertical spinal chakra buttons.
+  4. *Plane 4 (Base)*: Animated warm horizontal water-ripple reflection bands beneath pedestal.
+  5. *Plane 5 (Foreground)*: Lightweight 2D `<canvas>` multi-strand flowing orange contour ribbons (paused automatically via `IntersectionObserver` once scrolled past Screen 2).
+- **Reappointed Recruiter-First Section Flow (`#crown` → `#root`)**:
+  `01. Crown` (Intro & Resume) → `02. Third Eye` (Project Showcase) → `03. Throat` (Project Documentation) → `04. Heart` (Experience) → `05. Solar Plexus` (Achievements) → `06. Sacral` (Foundations & Education) → `07. Root` (Contact), tracked by the Right 7-Dot Nav Rail and `(K)` scroll-to-top emblem.

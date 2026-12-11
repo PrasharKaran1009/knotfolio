@@ -3,123 +3,71 @@
 @tailwind utilities;
 
 :root {
-  --bg-cosmic: #040308;
-  --text-primary: #F2EFFA;
-  --text-secondary: #A39FB8;
-  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  /* Primary 60-30-10 Identity */
+  --color-background: #080808;
+  --color-text-primary: #F3E8D5;
+  --color-accent: #FF6A00;
+
+  /* Surfaces */
+  --color-surface: #101010;
+  --color-surface-elevated: #181818;
+  --color-border: #303030;
+
+  /* Typography */
+  --color-text-secondary: #A6A6A6;
+  --color-text-muted: #777777;
+  --color-text-soft: #D0D0D0;
+
+  /* Accent variations */
+  --color-orange-glow: #FF851B;
+  --color-orange-deep: #C94400;
+
+  /* Typography variables */
+  --font-primary: "Manrope", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
 }
 
-html,
+/* Never set overflow-y: auto or overflow-x: hidden on html/body —
+   that creates a nested scroll container and breaks position: sticky + window.scrollTo */
+html {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-background);
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   padding: 0;
   width: 100%;
-  min-height: 100%;
-  background-color: var(--bg-cosmic);
-  color: var(--text-primary);
-  font-family: var(--font-sans), system-ui, sans-serif;
-  overflow-x: hidden;
-  overflow-y: auto;
-  scroll-behavior: smooth;
+  min-height: 100vh;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-primary);
+  overflow-x: clip;
 }
 
-/* Pure Compositor-Thread Animations (Zero JS loops, CPU/iGPU safe) */
-@keyframes chakra-spin-cw {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes chakra-spin-ccw {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(-360deg);
-  }
-}
-
-@keyframes silhouette-breathe {
+/* Pure Compositor-Thread Animations (CPU/iGPU Safe) */
+@keyframes scroll-cue-bob {
   0%,
   100% {
-    transform: scale(1);
-    opacity: 0.94;
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: scale(1.015);
-    opacity: 1;
+    transform: translate3d(0, 5px, 0);
   }
 }
 
-@keyframes nebula-drift-a {
-  0%,
-  100% {
-    transform: translate3d(-2%, -1%, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(2%, 1.5%, 0) scale(1.06);
-  }
-}
-
-@keyframes nebula-drift-b {
-  0%,
-  100% {
-    transform: translate3d(2%, 1%, 0) scale(1.04);
-  }
-  50% {
-    transform: translate3d(-2.5%, -1.5%, 0) scale(0.98);
-  }
-}
-
-@keyframes star-twinkle {
-  0%,
-  100% {
-    opacity: 0.25;
-  }
-  50% {
-    opacity: 0.85;
-  }
-}
-
-.animate-chakra-cw {
-  animation: chakra-spin-cw var(--spin-duration, 48s) linear infinite;
-  will-change: transform;
-}
-
-.animate-chakra-ccw {
-  animation: chakra-spin-ccw var(--spin-duration, 48s) linear infinite;
-  will-change: transform;
-}
-
-.animate-silhouette-breathe {
-  animation: silhouette-breathe 6s ease-in-out infinite;
-  will-change: transform, opacity;
-}
-
-.animate-nebula-a {
-  animation: nebula-drift-a 26s ease-in-out infinite;
-  will-change: transform;
-}
-
-.animate-nebula-b {
-  animation: nebula-drift-b 34s ease-in-out infinite;
-  will-change: transform;
-}
-
-.animate-star-twinkle {
-  animation: star-twinkle var(--twinkle-duration, 5s) ease-in-out var(--twinkle-delay, 0s) infinite;
+.animate-scroll-bob {
+  animation: scroll-cue-bob 2.2s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-chakra-cw,
-  .animate-chakra-ccw,
-  .animate-silhouette-breathe,
-  .animate-nebula-a,
-  .animate-nebula-b,
-  .animate-star-twinkle {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-scroll-bob {
     animation: none !important;
   }
 }

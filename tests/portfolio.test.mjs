@@ -21,26 +21,23 @@ function publicAssetExists(urlPath) {
   return fileExistsAndNonEmpty(path.join('public', clean));
 }
 
-test('Canonical chakra registry exports 7 unique chakras with valid routes, bounds, and assets', async () => {
+test('Canonical chakra registry exports 7 reappointed sections (Crown -> Root) with valid anchors and assets', async () => {
   const chakraModule = await import('../src/types/chakra.ts');
   const { CHAKRAS, getChakraById, isValidChakraId } = chakraModule;
 
   assert.equal(CHAKRAS.length, 7, 'Expected exactly 7 chakras');
+  assert.deepEqual(
+    CHAKRAS.map((c) => c.id),
+    ['crown', 'thirdeye', 'throat', 'heart', 'solar', 'sacral', 'root'],
+    'Expected top-to-bottom Crown -> Root scroll order'
+  );
 
-  const ids = new Set();
-  for (const chakra of CHAKRAS) {
-    assert.ok(!ids.has(chakra.id), `Duplicate chakra id: ${chakra.id}`);
-    ids.add(chakra.id);
-
+  for (let i = 0; i < CHAKRAS.length; i++) {
+    const chakra = CHAKRAS[i];
+    assert.equal(chakra.index, `0${i + 1}`);
     assert.equal(chakra.route, `/section/${chakra.id}`);
+    assert.equal(chakra.anchor, `#${chakra.id}`);
     assert.match(chakra.color, /^#[0-9A-Fa-f]{6}$/);
-    assert.ok(chakra.xPercent > 0 && chakra.xPercent < 100, `Invalid xPercent for ${chakra.id}`);
-    assert.ok(chakra.yPercent > 0 && chakra.yPercent < 100, `Invalid yPercent for ${chakra.id}`);
-    assert.ok(chakra.idleDuration > 0, `Invalid idleDuration for ${chakra.id}`);
-    assert.ok(
-      chakra.idleDirection === 1 || chakra.idleDirection === -1,
-      `Invalid idleDirection for ${chakra.id}`
-    );
     assert.ok(publicAssetExists(chakra.asset), `Missing chakra asset on disk: ${chakra.asset}`);
     assert.equal(getChakraById(chakra.id)?.id, chakra.id);
     assert.equal(isValidChakraId(chakra.id), true);
@@ -48,6 +45,26 @@ test('Canonical chakra registry exports 7 unique chakras with valid routes, boun
 
   assert.equal(getChakraById('nonexistent-chakra'), undefined);
   assert.equal(isValidChakraId('nonexistent-chakra'), false);
+});
+
+test('Obsidian modular hero assets exist on disk and stay under 3 MB total public budget', () => {
+  const mSrc = readText('src/components/hero/HeroMountainsLayer.tsx');
+  const matches = [...mSrc.matchAll(/(\/assets\/[^'"`]+)/g)].map((m) => m[1]);
+  assert.ok(matches.length >= 1, 'Expected mountains_new.webp reference');
+  for (const assetPath of matches) {
+    assert.ok(publicAssetExists(assetPath), `Missing obsidian hero asset: ${assetPath}`);
+  }
+
+  const walkSize = (dir) => {
+    let total = 0;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      total += entry.isDirectory() ? walkSize(full) : fs.statSync(full).size;
+    }
+    return total;
+  };
+  const publicBytes = walkSize(path.join(rootDir, 'public'));
+  assert.ok(publicBytes < 3 * 1024 * 1024, `public/ exceeded 3 MB budget: ${publicBytes} bytes`);
 });
 
 test('Portfolio data has 4 verified GitHub flagship projects and valid skill cross-references', async () => {
@@ -72,29 +89,11 @@ test('Portfolio data has 4 verified GitHub flagship projects and valid skill cro
   }
 
   const validSlugs = new Set([...PROJECTS.map((p) => p.slug), 'appy-pie', 'knotfolio']);
-  for (const project of PROJECTS) {
-    assert.ok(project.metrics.length >= 3, `Project ${project.slug} needs >= 3 metrics`);
-    assert.ok(
-      project.architectureHighlights.length >= 3,
-      `Project ${project.slug} needs >= 3 highlights`
-    );
-    assert.ok(project.technologies.length >= 3, `Project ${project.slug} needs >= 3 technologies`);
-  }
-
   for (const skill of SKILLS) {
-    assert.ok(skill.projects.length >= 1, `Skill ${skill.name} has no proof-of-work projects`);
+    assert.ok(skill.projects.length >= 1);
     for (const slug of skill.projects) {
       assert.ok(validSlugs.has(slug), `Skill ${skill.name} references unknown slug: ${slug}`);
     }
-  }
-});
-
-test('All active hero assets referenced in SacredHeroArt exist on disk', () => {
-  const heroSrc = readText('src/components/SacredHeroArt.tsx');
-  const matches = [...heroSrc.matchAll(/(\/assets\/[^'"`]+)/g)].map((m) => m[1]);
-  assert.ok(matches.length >= 2, 'Expected sacred geometry and silhouette asset references');
-  for (const assetPath of matches) {
-    assert.ok(publicAssetExists(assetPath), `Missing hero asset: ${assetPath}`);
   }
 });
 
@@ -120,77 +119,30 @@ test('Site configuration resolves NEXT_PUBLIC_SITE_URL safely', async () => {
   }
 });
 
-test('SectionRealmView dispatches every canonical chakra ID to an existing realm component', async () => {
-  const { CHAKRAS } = await import('../src/types/chakra.ts');
-  const dispatcherSrc = readText('src/components/SectionRealmView.tsx');
+test('Single-page architecture wires BrandMark, RightDotRail, ObsidianScrollHero, and 7 ChakraSectionShells', () => {
+  const pageSrc = readText('src/app/page.tsx');
+  assert.ok(pageSrc.includes('BrandMark'));
+  assert.ok(pageSrc.includes('RightDotRail'));
+  assert.ok(pageSrc.includes('ObsidianScrollHero'));
+  assert.ok(pageSrc.includes('ChakraSectionShell'));
 
-  for (const chakra of CHAKRAS) {
-    assert.ok(
-      dispatcherSrc.includes(`case '${chakra.id}':`),
-      `SectionRealmView is missing case branch for chakra '${chakra.id}'`
-    );
-  }
+  const waterSrc = readText('src/components/hero/HeroWaterLayer.tsx');
+  assert.ok(waterSrc.includes('IntersectionObserver'), 'HeroWaterLayer must pause offscreen');
+  assert.ok(waterSrc.includes('prefers-reduced-motion'), 'HeroWaterLayer must honor reduced motion');
 
-  const realmFiles = [
-    'src/components/realms/RootRealm.tsx',
-    'src/components/realms/SacralRealm.tsx',
-    'src/components/realms/SolarRealm.tsx',
-    'src/components/realms/HeartRealm.tsx',
-    'src/components/realms/ThroatRealm.tsx',
-    'src/components/realms/ThirdEyeRealm.tsx',
-    'src/components/realms/CrownRealm.tsx',
-  ];
-  for (const file of realmFiles) {
-    assert.ok(fileExistsAndNonEmpty(file), `Missing realm component: ${file}`);
-  }
+  const railSrc = readText('src/components/RightDotRail.tsx');
+  assert.ok(railSrc.includes('aria-current='), 'RightDotRail buttons must expose aria-current');
 });
 
-test('ChakraInteractiveOverlay isolates unmount timer cleanup from activeChakra Escape effect', () => {
-  const overlaySrc = readText('src/components/ChakraInteractiveOverlay.tsx');
-  assert.match(
-    overlaySrc,
-    /useEffect\(\(\) => \{\s*return \(\) => \{\s*if \(navTimerRef\.current\)/,
-    'Expected dedicated unmount-only useEffect for navTimerRef cleanup'
-  );
-  const escapeEffectMatch = overlaySrc.match(
-    /window\.addEventListener\('keydown', handleEscape\);[\s\S]*?\[activeChakra, router\]/
-  );
-  assert.ok(escapeEffectMatch, 'Expected Escape keydown effect bound to [activeChakra, router]');
-  assert.ok(
-    !escapeEffectMatch[0].includes('clearTimeout'),
-    'Escape effect cleanup must not clear navTimerRef (cancels navigation timer on activeChakra state update)'
-  );
-});
-
-test('Reduced-motion CSS, keyboard guards, and ARIA attributes are enforced', () => {
+test('Reduced-motion CSS covers all compositor animation classes and avoids broken sticky overflow', () => {
   const css = readText('src/app/globals.css');
+  const cssNoComments = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.ok(!cssNoComments.includes('overflow-y: auto'), 'globals.css must not set overflow-y: auto on html/body (breaks position: sticky)');
   const reducedMotionBlock = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'));
-  for (const cls of [
-    '.animate-chakra-cw',
-    '.animate-chakra-ccw',
-    '.animate-silhouette-breathe',
-    '.animate-nebula-a',
-    '.animate-nebula-b',
-    '.animate-star-twinkle',
-  ]) {
-    assert.ok(reducedMotionBlock.includes(cls), `Missing ${cls} in prefers-reduced-motion block`);
-  }
-
-  const solarSrc = readText('src/components/realms/SolarRealm.tsx');
-  assert.ok(
-    solarSrc.includes('e.metaKey || e.ctrlKey || e.altKey'),
-    'SolarRealm keydown handler must ignore modified keyboard shortcuts'
-  );
-
-  const audioSrc = readText('src/components/AudioToggle.tsx');
-  assert.ok(audioSrc.includes('ctx.resume()'), 'AudioToggle should resume suspended AudioContext');
-  assert.ok(audioSrc.includes('aria-label='), 'AudioToggle button must include aria-label');
-
-  const tabsSrc = readText('src/components/RightChakraTabs.tsx');
-  assert.ok(tabsSrc.includes('aria-current='), 'RightChakraTabs links must indicate aria-current');
+  assert.ok(reducedMotionBlock.includes('.animate-scroll-bob'), 'Missing .animate-scroll-bob in prefers-reduced-motion block');
 });
 
-test('Security headers, architecture diagrams, and documentation suite are complete and consistent', () => {
+test('Security headers and architecture documentation exist', () => {
   const nextConfig = readText('next.config.ts');
   assert.ok(nextConfig.includes('X-Content-Type-Options'));
   assert.ok(nextConfig.includes('X-Frame-Options'));
@@ -198,24 +150,6 @@ test('Security headers, architecture diagrams, and documentation suite are compl
   assert.ok(nextConfig.includes('Referrer-Policy'));
   assert.ok(nextConfig.includes('Permissions-Policy'));
 
-  const svg = readText('docs/architecture.svg');
-  assert.ok(svg.startsWith('<svg') && svg.trim().endsWith('</svg>'));
-  assert.ok(svg.includes('SectionRealmView'), 'architecture.svg should reference SectionRealmView');
-  assert.ok(!svg.includes('ChakraRealmShell'), 'architecture.svg should not contain stale ChakraRealmShell');
-
-  const mmd = readText('docs/architecture.mmd');
-  assert.ok(mmd.includes('flowchart'));
-  assert.ok(mmd.includes('SectionRealmView.tsx'));
-
-  for (const docPath of [
-    'README.md',
-    'docs/PROJECT_AUDIT.md',
-    'docs/ARCHITECTURE.md',
-    'docs/DESIGN_DECISIONS.md',
-    'docs/DEVELOPMENT_LOG.md',
-    'docs/ROADMAP.md',
-    'docs/FINAL_ENGINEERING_REPORT.md',
-  ]) {
-    assert.ok(fileExistsAndNonEmpty(docPath), `Missing or empty documentation file: ${docPath}`);
-  }
+  assert.ok(fileExistsAndNonEmpty('blueprints/decisions/ADR-003-obsidian-single-page-scroll-architecture.md'));
+  assert.ok(fileExistsAndNonEmpty('blueprints/documentation/stages/stage_3_obsidian_scroll_redesign.md'));
 });

@@ -1,8 +1,5 @@
-import React from 'react';
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { CHAKRAS, getChakraById } from '@/types/chakra';
-import SectionRealmView from '@/components/SectionRealmView';
 
 interface PageProps {
   params: Promise<{ chakra: string }>;
@@ -12,23 +9,11 @@ export function generateStaticParams() {
   return CHAKRAS.map((chakra) => ({ chakra: chakra.id }));
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { chakra: chakraId } = await params;
-  const chakra = getChakraById(chakraId);
-
-  if (!chakra) {
-    return {
-      title: 'Realm Not Found',
-    };
-  }
-
-  return {
-    title: `${chakra.name} — ${chakra.shortLabel}`,
-    description: `${chakra.sectionTitle}. ${chakra.tagline}`,
-  };
-}
-
-export default async function ChakraSectionPage({ params }: PageProps) {
+/**
+ * Preserves backward compatibility for legacy /section/[chakra] bookmarks by
+ * redirecting valid slugs directly to their corresponding single-page anchor.
+ */
+export default async function ChakraSectionRedirectPage({ params }: PageProps) {
   const { chakra: chakraId } = await params;
   const chakra = getChakraById(chakraId);
 
@@ -36,5 +21,5 @@ export default async function ChakraSectionPage({ params }: PageProps) {
     notFound();
   }
 
-  return <SectionRealmView chakra={chakra} />;
+  redirect(`/${chakra.anchor}`);
 }

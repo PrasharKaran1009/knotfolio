@@ -26,7 +26,6 @@ export interface ChakraConfig {
   sectionTitle: string;
   tagline: string;
   plannedScope: string;
-  asset: string;
 }
 
 export const CHAKRAS: readonly ChakraConfig[] = [
@@ -44,7 +43,6 @@ export const CHAKRAS: readonly ChakraConfig[] = [
     sectionTitle: 'Introduction & Resume',
     tagline: 'Professional introduction, personal profile, inline PDF viewer & download.',
     plannedScope: 'Profile narrative, core engineering stack, inline resume preview toggle, and one-click PDF download.',
-    asset: '/assets/hero/opt/chakras/crown.webp',
   },
   {
     id: 'thirdeye',
@@ -60,7 +58,6 @@ export const CHAKRAS: readonly ChakraConfig[] = [
     sectionTitle: 'Project Showcase',
     tagline: 'Project cards, previews, technology stack, GitHub repositories & live demos.',
     plannedScope: 'Flagship cards for 3D-Eval-Engine, Prompt Shield, Emagine, and KSquare with stack badges and direct repo/demo links.',
-    asset: '/assets/hero/opt/chakras/thirdeye.webp',
   },
   {
     id: 'throat',
@@ -76,7 +73,6 @@ export const CHAKRAS: readonly ChakraConfig[] = [
     sectionTitle: 'Project Documentation',
     tagline: 'Detailed architecture, engineering decisions, diagrams, implementation & outcomes.',
     plannedScope: 'Tabbed deep-dive technical specifications, system diagrams, trade-offs, and measurable engineering outcomes per project.',
-    asset: '/assets/hero/opt/chakras/throat.webp',
   },
   {
     id: 'heart',
@@ -92,7 +88,6 @@ export const CHAKRAS: readonly ChakraConfig[] = [
     sectionTitle: 'Experience',
     tagline: 'Internship, Pine Training Academy experience, responsibilities & contributions.',
     plannedScope: 'Outcome-driven work timeline covering Appy Pie LLP AI Research Internship and Pine Training Academy experience.',
-    asset: '/assets/hero/opt/chakras/heart.webp',
   },
   {
     id: 'solar',
@@ -108,7 +103,6 @@ export const CHAKRAS: readonly ChakraConfig[] = [
     sectionTitle: 'Achievements',
     tagline: 'Five hackathon wins, awards, certifications & recognitions.',
     plannedScope: '5× Hackathon podium finishes, LOGICX Hardware Design 3rd place, certifications, and competitive coding highlights.',
-    asset: '/assets/hero/opt/chakras/solar.webp',
   },
   {
     id: 'sacral',
@@ -124,7 +118,6 @@ export const CHAKRAS: readonly ChakraConfig[] = [
     sectionTitle: 'Foundations & Education',
     tagline: 'College, school, ECE background, academic journey & technical training.',
     plannedScope: 'BPIT B.Tech ECE record, schooling, core CS/hardware fundamentals, and technical training foundation.',
-    asset: '/assets/hero/opt/chakras/sacral.webp',
   },
   {
     id: 'root',
@@ -140,7 +133,6 @@ export const CHAKRAS: readonly ChakraConfig[] = [
     sectionTitle: 'Contact',
     tagline: 'Email, phone, GitHub, LinkedIn & direct contact form.',
     plannedScope: 'Copyable email/phone, verified social channels, availability beacon, and direct mailto transmission composer.',
-    asset: '/assets/hero/opt/chakras/root.webp',
   },
 ];
 

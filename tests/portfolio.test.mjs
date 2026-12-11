@@ -38,7 +38,6 @@ test('Canonical chakra registry exports 7 reappointed sections (Crown -> Root) w
     assert.equal(chakra.route, `/section/${chakra.id}`);
     assert.equal(chakra.anchor, `#${chakra.id}`);
     assert.match(chakra.color, /^#[0-9A-Fa-f]{6}$/);
-    assert.ok(publicAssetExists(chakra.asset), `Missing chakra asset on disk: ${chakra.asset}`);
     assert.equal(getChakraById(chakra.id)?.id, chakra.id);
     assert.equal(isValidChakraId(chakra.id), true);
   }

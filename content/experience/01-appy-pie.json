@@ -1,0 +1,21 @@
+{
+  "id": "appy-pie",
+  "company": "Appy Pie LLP",
+  "role": "AI Research Intern – Multimodal & Agentic Systems",
+  "period": "Jun 2026 – Aug 2026",
+  "location": "Noida, India",
+  "keyMetrics": [
+    { "label": "API Surface Built", "value": "40 REST Endpoints" },
+    { "label": "Database Schema", "value": "12 Tables" },
+    { "label": "Playlist Scale Fix", "value": "26 → 200+ Tracks" },
+    { "label": "Streaming Spec", "value": "RFC 7233 Range" }
+  ],
+  "highlights": [
+    "Designed the test-case suite and evaluation methodology for Pixazo's 3D model leaderboard so competing generators could be scored on identical prompts and reference assets.",
+    "Built VibeSnappy's audio-streaming module on Cloudflare Workers — 40 REST endpoints, 12 tables, an admin CMS, and a listener PWA.",
+    "Fixed a race condition that returned 500s under concurrent load, and removed a database limit that capped playlists at 26 tracks — scaling capacity to 200+ tracks.",
+    "Implemented RFC 7233 range-request streaming so listeners can seek cleanly inside long tracks, and locked unreleased audio behind signed, expiring links.",
+    "Executed QA and security testing on the generator's output, wrote automated tests for uploads and rate limiting, and traced recurring bugs back to the shared template."
+  ],
+  "technologies": ["Cloudflare Workers", "Hono", "Drizzle ORM", "TypeScript", "REST APIs", "Vitest", "SQL"]
+}

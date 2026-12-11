@@ -34,7 +34,7 @@ export default function ObsidianScrollHero() {
     <section
       id="hero-stage"
       aria-label="Knotfolio Introduction"
-      className="relative w-full h-screen overflow-hidden bg-obsidian-bg flex items-center justify-center"
+      className="relative w-full h-[100svh] min-h-[580px] overflow-hidden bg-obsidian-bg flex items-center justify-center"
     >
       {/* PLANE 0A (Far Sky): Live India (IST) Sun & Moon Arc behind mountains */}
       <div className="absolute inset-0 pointer-events-none z-[4]">

@@ -27,26 +27,21 @@ import {
   EyeOff,
   ArrowDownRight,
 } from 'lucide-react';
-import {
-  PROFILE,
-  PROJECTS,
-  EXPERIENCES,
-  SKILLS,
-  ACHIEVEMENTS,
-  SkillNode,
-} from '@/data/portfolio';
+import type { PortfolioContent, SkillNode } from '@/types/portfolio';
 import { ChakraId } from '@/types/chakra';
 import { useClipboard } from '@/hooks/useClipboard';
 
 interface SectionBodyProps {
   color: string;
   glowColor: string;
+  content: PortfolioContent;
 }
 
 /* -------------------------------------------------------------------------- */
 /* 01. INTRODUCTION & RESUME (#crown · Violet #B85CFF)                        */
 /* -------------------------------------------------------------------------- */
-function IntroResumeBody({ color, glowColor }: SectionBodyProps) {
+function IntroResumeBody({ color, glowColor, content }: SectionBodyProps) {
+  const { profile: PROFILE } = content;
   const { copy, status } = useClipboard();
   const [showPdf, setShowPdf] = useState(false);
 
@@ -150,7 +145,7 @@ function IntroResumeBody({ color, glowColor }: SectionBodyProps) {
                 Raw PDF →
               </a>
             </div>
-            <div className="w-full h-[74vh] min-h-[500px] max-h-[880px]">
+            <div className="w-full h-[58vh] sm:h-[74vh] min-h-[380px] max-h-[880px]">
               <iframe
                 src={`${PROFILE.resumePath}#view=FitH`}
                 title="Karan Prashar Resume PDF"
@@ -187,7 +182,8 @@ function IntroResumeBody({ color, glowColor }: SectionBodyProps) {
 /* -------------------------------------------------------------------------- */
 /* 02. PROJECT SHOWCASE (#thirdeye · Indigo #625BFF)                          */
 /* -------------------------------------------------------------------------- */
-function ProjectShowcaseBody({ color, glowColor }: SectionBodyProps) {
+function ProjectShowcaseBody({ color, glowColor, content }: SectionBodyProps) {
+  const { projects: PROJECTS } = content;
   const openProjectDocs = (slug: string) => {
     window.dispatchEvent(new CustomEvent('knotfolio:select-doc', { detail: slug }));
     const el = document.getElementById('throat');
@@ -223,7 +219,7 @@ function ProjectShowcaseBody({ color, glowColor }: SectionBodyProps) {
             </p>
 
             {/* Key Metrics */}
-            <div className="grid grid-cols-3 gap-2.5 my-5">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 my-5">
               {project.metrics.map((m) => (
                 <div
                   key={m.label}
@@ -297,8 +293,9 @@ function ProjectShowcaseBody({ color, glowColor }: SectionBodyProps) {
 /* -------------------------------------------------------------------------- */
 /* 03. PROJECT DOCUMENTATION (#throat · Cyan #27B9FF)                         */
 /* -------------------------------------------------------------------------- */
-function ProjectDocsBody({ color, glowColor }: SectionBodyProps) {
-  const [activeSlug, setActiveSlug] = useState(PROJECTS[0].slug);
+function ProjectDocsBody({ color, glowColor, content }: SectionBodyProps) {
+  const { projects: PROJECTS } = content;
+  const [activeSlug, setActiveSlug] = useState(PROJECTS[0]?.slug ?? '');
 
   useEffect(() => {
     const handler = (e: Event) => {
@@ -309,9 +306,10 @@ function ProjectDocsBody({ color, glowColor }: SectionBodyProps) {
     };
     window.addEventListener('knotfolio:select-doc', handler);
     return () => window.removeEventListener('knotfolio:select-doc', handler);
-  }, []);
+  }, [PROJECTS]);
 
   const active = PROJECTS.find((p) => p.slug === activeSlug) ?? PROJECTS[0];
+  if (!active) return null;
 
   return (
     <div className="space-y-5">
@@ -426,7 +424,8 @@ function ProjectDocsBody({ color, glowColor }: SectionBodyProps) {
 /* -------------------------------------------------------------------------- */
 /* 04. EXPERIENCE (#heart · Green #31D879)                                    */
 /* -------------------------------------------------------------------------- */
-function ExperienceBody({ color, glowColor }: SectionBodyProps) {
+function ExperienceBody({ color, glowColor, content }: SectionBodyProps) {
+  const { experiences: EXPERIENCES } = content;
   return (
     <div className="space-y-6">
       {EXPERIENCES.map((exp) => (
@@ -508,7 +507,8 @@ function ExperienceBody({ color, glowColor }: SectionBodyProps) {
 /* -------------------------------------------------------------------------- */
 /* 05. ACHIEVEMENTS (#solar · Yellow #FFD52A)                                 */
 /* -------------------------------------------------------------------------- */
-function AchievementsBody({ color, glowColor }: SectionBodyProps) {
+function AchievementsBody({ color, glowColor, content }: SectionBodyProps) {
+  const { achievements: ACHIEVEMENTS, profile: PROFILE } = content;
   const hackathons = ACHIEVEMENTS.filter((a) => a.category === 'Hackathon');
   const hardware = ACHIEVEMENTS.filter((a) => a.category === 'Hardware');
   const secondPlaceCount = ACHIEVEMENTS.filter((a) => a.placement.startsWith('2nd')).length;
@@ -660,7 +660,8 @@ const SKILL_CATEGORIES: Array<'All' | SkillNode['category']> = [
   'CS Fundamentals',
 ];
 
-function FoundationsBody({ color, glowColor }: SectionBodyProps) {
+function FoundationsBody({ color, glowColor, content }: SectionBodyProps) {
+  const { skills: SKILLS, profile: PROFILE } = content;
   const [activeCategory, setActiveCategory] = useState<'All' | SkillNode['category']>('All');
   const [selectedSkill, setSelectedSkill] = useState<SkillNode>(SKILLS[0]);
 
@@ -788,7 +789,8 @@ function FoundationsBody({ color, glowColor }: SectionBodyProps) {
 /* -------------------------------------------------------------------------- */
 /* 07. CONTACT (#root · Red #FF3030)                                          */
 /* -------------------------------------------------------------------------- */
-function ContactBody({ color, glowColor }: SectionBodyProps) {
+function ContactBody({ color, glowColor, content }: SectionBodyProps) {
+  const { profile: PROFILE } = content;
   const { copy, status, copiedKey } = useClipboard();
   const [senderName, setSenderName] = useState('');
   const [subject, setSubject] = useState('');
@@ -851,7 +853,7 @@ function ContactBody({ color, glowColor }: SectionBodyProps) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Direct Channels */}
         <div className="lg:col-span-5 space-y-4">
-          <div className="p-5 rounded-[20px] border border-obsidian-border bg-obsidian-surface flex items-center justify-between gap-3">
+          <div className="p-5 rounded-[20px] border border-obsidian-border bg-obsidian-surface flex flex-wrap items-center justify-between gap-3">
             <div className="min-w-0">
               <span className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-ink-muted">
                 <Mail className="w-3.5 h-3.5" style={{ color }} />
@@ -873,7 +875,7 @@ function ContactBody({ color, glowColor }: SectionBodyProps) {
             </button>
           </div>
 
-          <div className="p-5 rounded-[20px] border border-obsidian-border bg-obsidian-surface flex items-center justify-between gap-3">
+          <div className="p-5 rounded-[20px] border border-obsidian-border bg-obsidian-surface flex flex-wrap items-center justify-between gap-3">
             <div className="min-w-0">
               <span className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-ink-muted">
                 <Phone className="w-3.5 h-3.5" style={{ color }} />
@@ -1021,25 +1023,27 @@ export default function PortfolioSectionBody({
   sectionId,
   color,
   glowColor,
+  content,
 }: {
   sectionId: ChakraId;
   color: string;
   glowColor: string;
+  content: PortfolioContent;
 }) {
   switch (sectionId) {
     case 'crown':
-      return <IntroResumeBody color={color} glowColor={glowColor} />;
+      return <IntroResumeBody color={color} glowColor={glowColor} content={content} />;
     case 'thirdeye':
-      return <ProjectShowcaseBody color={color} glowColor={glowColor} />;
+      return <ProjectShowcaseBody color={color} glowColor={glowColor} content={content} />;
     case 'throat':
-      return <ProjectDocsBody color={color} glowColor={glowColor} />;
+      return <ProjectDocsBody color={color} glowColor={glowColor} content={content} />;
     case 'heart':
-      return <ExperienceBody color={color} glowColor={glowColor} />;
+      return <ExperienceBody color={color} glowColor={glowColor} content={content} />;
     case 'solar':
-      return <AchievementsBody color={color} glowColor={glowColor} />;
+      return <AchievementsBody color={color} glowColor={glowColor} content={content} />;
     case 'sacral':
-      return <FoundationsBody color={color} glowColor={glowColor} />;
+      return <FoundationsBody color={color} glowColor={glowColor} content={content} />;
     case 'root':
-      return <ContactBody color={color} glowColor={glowColor} />;
+      return <ContactBody color={color} glowColor={glowColor} content={content} />;
   }
 }

@@ -1,0 +1,20 @@
+{
+  "slug": "ksquare",
+  "title": "KSquare",
+  "subtitle": "Portable AI Agent Engineering Intelligence Engine (V2)",
+  "category": "Agentic Systems & Developer Tooling",
+  "year": "2026",
+  "githubUrl": "https://github.com/PrasharKaran1009/Ksquare",
+  "summary": "A project-agnostic engineering methodology framework that governs AI coding agents with blind-spot lenses, proportionality tiers, Stop-or-Ask boundaries, independent read-only reviews, and anti-reward-hacking gates.",
+  "metrics": [
+    { "label": "Engineering Lenses", "value": "7 Dimensions" },
+    { "label": "Core Operating Rules", "value": "12 Safeguards" },
+    { "label": "CLI Workflows", "value": "5 Commands" }
+  ],
+  "architectureHighlights": [
+    "Architected a portable governance engine (`KSquare: init`, `audit`, `iterate`, `scan`, `review`) maintaining an auditable `blueprints/` specification directory with zero project-specific core leakage.",
+    "Introduced Decision Intelligence & Process Proportionality (Low/Medium/High impact tiers + ADRs) alongside observable verification rules that reject 'exit code 0' as sole proof.",
+    "Built a closed-loop refinement ratchet (`iterate.md`), isolated read-only task review protocol (`review.md`), and surgical-change operating safeguards."
+  ],
+  "technologies": ["Agentic Systems", "Architecture Design", "Markdown Specs", "Git", "Developer Tooling"]
+}

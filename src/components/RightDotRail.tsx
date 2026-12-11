@@ -5,7 +5,7 @@ import { CHAKRAS, ChakraId } from '@/types/chakra';
 import { useActiveSectionTheme } from '@/hooks/useActiveSectionTheme';
 
 export default function RightDotRail() {
-  const { activeId, accentColor, accentGlow } = useActiveSectionTheme();
+  const { activeId, activeSection, accentColor, accentGlow } = useActiveSectionTheme();
 
   const scrollToSection = (id: ChakraId) => {
     const el = document.getElementById(id);
@@ -74,33 +74,48 @@ export default function RightDotRail() {
         </div>
       </nav>
 
-      {/* Mobile: Compact Bottom Pill Rail */}
+      {/* Mobile: Compact Touch-Friendly Bottom Pill Rail with Active Section Label */}
       <nav
         aria-label="Section Navigation (Mobile)"
-        className="fixed bottom-3 left-1/2 -translate-x-1/2 z-50 flex md:hidden items-center gap-2 px-3 py-2 rounded-full border border-obsidian-border bg-obsidian-bg/90 shadow-2xl"
+        className="fixed bottom-3.5 left-1/2 -translate-x-1/2 z-50 flex md:hidden flex-col items-center gap-1.5 max-w-[94vw]"
       >
-        {CHAKRAS.map((section) => {
-          const isActive = activeId === section.id;
-          return (
-            <button
-              key={section.id}
-              type="button"
-              onClick={() => scrollToSection(section.id)}
-              aria-label={`${section.index}. ${section.domain}`}
-              aria-current={isActive ? 'true' : undefined}
-              className="p-1.5 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-ivory"
-            >
-              <span
-                className="block w-2.5 h-2.5 rounded-full border transition-all duration-300"
-                style={{
-                  borderColor: accentColor,
-                  backgroundColor: isActive ? accentColor : 'transparent',
-                  transform: isActive ? 'scale(1.25)' : 'scale(1)',
-                }}
-              />
-            </button>
-          );
-        })}
+        {activeSection && (
+          <span
+            className="px-2.5 py-0.5 rounded-full border bg-obsidian-bg/90 text-[10px] font-mono tracking-wider text-ivory shadow-lg"
+            style={{ borderColor: `${accentColor}55` }}
+          >
+            <span style={{ color: accentColor }}>{activeSection.index}</span>
+            <span className="text-ink-muted mx-1">·</span>
+            <span>{activeSection.shortLabel}</span>
+          </span>
+        )}
+        <div
+          className="flex items-center gap-1 px-2.5 py-1.5 rounded-full border bg-obsidian-bg/92 backdrop-blur-md shadow-2xl"
+          style={{ borderColor: `${accentColor}40` }}
+        >
+          {CHAKRAS.map((section) => {
+            const isActive = activeId === section.id;
+            return (
+              <button
+                key={section.id}
+                type="button"
+                onClick={() => scrollToSection(section.id)}
+                aria-label={`${section.index}. ${section.domain}`}
+                aria-current={isActive ? 'true' : undefined}
+                className="w-8 h-8 flex items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-ivory"
+              >
+                <span
+                  className="block w-2.5 h-2.5 rounded-full border transition-all duration-300"
+                  style={{
+                    borderColor: accentColor,
+                    backgroundColor: isActive ? accentColor : 'transparent',
+                    transform: isActive ? 'scale(1.3)' : 'scale(1)',
+                  }}
+                />
+              </button>
+            );
+          })}
+        </div>
       </nav>
     </>
   );

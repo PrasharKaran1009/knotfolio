@@ -161,13 +161,11 @@ export function HeroCelestialSky({ state }: { state: IndiaCelestialState | null 
             }}
           />
           <div
-            className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-1000"
+            className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-1000 w-[48px] h-[48px] sm:w-[66px] sm:h-[66px]"
             style={{
               left: `${state.sun.xPercent.toFixed(2)}%`,
               top: `${state.sun.yPercent.toFixed(2)}%`,
               opacity: state.sun.opacity,
-              width: '66px',
-              height: '66px',
               background:
                 'radial-gradient(circle at 46% 42%, #FFF0D4 0%, #FFB14A 38%, #FF6A00 78%, #D94E00 100%)',
               boxShadow:
@@ -192,13 +190,11 @@ export function HeroCelestialSky({ state }: { state: IndiaCelestialState | null 
             }}
           />
           <div
-            className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-1000"
+            className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-1000 w-[40px] h-[40px] sm:w-[54px] sm:h-[54px]"
             style={{
               left: `${state.moon.xPercent.toFixed(2)}%`,
               top: `${state.moon.yPercent.toFixed(2)}%`,
               opacity: state.moon.opacity,
-              width: '54px',
-              height: '54px',
               background:
                 'radial-gradient(circle at 36% 36%, #FFFDF8 0%, #F3E8D5 48%, #C4BEB4 82%, #7D7A75 100%)',
               boxShadow:
@@ -239,6 +235,8 @@ function CelestialLensZone({ kind, body, state, onActiveChange }: CelestialLensZ
     });
   };
 
+  const clampedLeft = Math.max(24, Math.min(76, body.xPercent));
+
   return (
     <div
       ref={frameRef}
@@ -252,9 +250,17 @@ function CelestialLensZone({ kind, body, state, onActiveChange }: CelestialLensZ
         setIsInside(false);
         onActiveChange(false);
       }}
+      onClick={() => {
+        setMaskPos({ x: 105, y: 76 });
+        setIsInside((prev) => {
+          const next = !prev;
+          onActiveChange(next);
+          return next;
+        });
+      }}
       className="pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 w-[210px] h-[152px] rounded-2xl flex items-end justify-center p-3"
       style={{
-        left: `${body.xPercent.toFixed(2)}%`,
+        left: `${clampedLeft.toFixed(2)}%`,
         top: `${(body.yPercent + 4).toFixed(2)}%`,
       }}
     >

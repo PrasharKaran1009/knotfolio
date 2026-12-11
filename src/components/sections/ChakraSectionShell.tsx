@@ -1,24 +1,30 @@
 import React from 'react';
 import { ChakraConfig } from '@/types/chakra';
+import type { PortfolioContent } from '@/types/portfolio';
 import PortfolioSectionBody from './PortfolioSectionBody';
 
 interface ChakraSectionShellProps {
   chakra: ChakraConfig;
   nextColor?: string;
+  content: PortfolioContent;
 }
 
 /**
  * Seamless Obsidian Section Shell (01 -> 07):
  * - Zero hard dividing border: top ambient glow reflects this section's 10% accent color,
  *   while bottom reflects the next section's accent color for one continuous descent.
- * - Background remains clean #080808 so custom underwater layers can be dropped in effortlessly.
+ * - Mobile-safe bottom padding (pb-28 md:pb-32) clears the fixed phone bottom rail cleanly.
  */
-export default function ChakraSectionShell({ chakra, nextColor }: ChakraSectionShellProps) {
+export default function ChakraSectionShell({
+  chakra,
+  nextColor,
+  content,
+}: ChakraSectionShellProps) {
   return (
     <section
       id={chakra.id}
       aria-labelledby={`${chakra.id}-heading`}
-      className="relative min-h-screen w-full bg-obsidian-bg flex items-center py-24 sm:py-32 px-5 sm:px-8 lg:px-16 md:pr-24 overflow-hidden scroll-mt-0"
+      className="relative min-h-[100svh] w-full bg-obsidian-bg flex items-center pt-20 pb-28 sm:py-28 md:py-32 px-4 sm:px-8 lg:px-16 md:pr-24 overflow-hidden scroll-mt-0"
       style={{ '--section-accent': chakra.color } as React.CSSProperties}
     >
       {/* Seamless Top Ambient Glow */}
@@ -76,11 +82,12 @@ export default function ChakraSectionShell({ chakra, nextColor }: ChakraSectionS
           {chakra.tagline}
         </p>
 
-        {/* Real Portfolio & Resume Content */}
+        {/* Real Portfolio & Resume Content loaded from content/ punchcards */}
         <PortfolioSectionBody
           sectionId={chakra.id}
           color={chakra.color}
           glowColor={chakra.glowColor}
+          content={content}
         />
       </div>
     </section>

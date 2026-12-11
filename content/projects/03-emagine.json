@@ -1,0 +1,21 @@
+{
+  "slug": "emagine",
+  "title": "Emagine",
+  "subtitle": "C++ Steganography Engine & Adaptive Image Enhancement",
+  "category": "C++ & Python Systems Integration",
+  "year": "2026",
+  "githubUrl": "https://github.com/PrasharKaran1009/Emagine",
+  "liveUrl": "https://emagine-roan.vercel.app",
+  "summary": "A hybrid C++ and FastAPI imaging system pairing a dependency-free 2-layer LSB steganography core with content-adaptive denoising, sharpening, and graceful super-resolution fallbacks.",
+  "metrics": [
+    { "label": "Stego Engine", "value": "Dependency-Free C++" },
+    { "label": "IPC Contract", "value": "Raw-RGB Buffer" },
+    { "label": "Upscale Chain", "value": "ESRGAN → ESPCN → Bicubic" }
+  ],
+  "architectureHighlights": [
+    "Wrote a dependency-free C++ steganography engine (2-layer LSB with magic-byte watermark and length header) driven from FastAPI over a raw-RGB buffer contract.",
+    "Mapped native C++ exit codes and stderr streams directly into structured, typed HTTP errors for clean cross-language observability.",
+    "Built a content-adaptive enhancement pipeline measuring brightness, noise, and Laplacian-variance sharpness to select per-image denoise/sharpen strength, with graceful Real-ESRGAN → ESPCN → bicubic upscaling degradation."
+  ],
+  "technologies": ["C++", "Python", "FastAPI", "REST APIs", "React", "Tailwind CSS"]
+}

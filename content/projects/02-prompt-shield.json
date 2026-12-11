@@ -1,0 +1,21 @@
+{
+  "slug": "prompt-shield",
+  "title": "Prompt Shield",
+  "subtitle": "Local PII/PHI/PCI & Secret Masking Layer for LLMs",
+  "category": "Privacy & Security",
+  "year": "2026",
+  "githubUrl": "https://github.com/PrasharKaran1009/prompt-shield",
+  "liveUrl": "https://prompt-shield-yii6.vercel.app",
+  "summary": "A privacy firewall that intercepts sensitive identifiers and code credentials locally before prompts leave for external LLMs, then restores masked tokens seamlessly on return.",
+  "metrics": [
+    { "label": "PII / PHI / PCI Patterns", "value": "56 Rules" },
+    { "label": "Code Secret Formats", "value": "20+ Scanners" },
+    { "label": "Browser Runtime", "value": "Chrome Extension" }
+  ],
+  "architectureHighlights": [
+    "Built a masking layer with 56 PII/PHI/PCI patterns over Microsoft Presidio and spaCy NER, swapping sensitive values for placeholders before reaching external LLMs and restoring them locally.",
+    "Engineered a code-secret scanner detecting 20+ credential formats including AWS keys, Stripe tokens, GitHub tokens, JWTs, and PEM private key blocks.",
+    "Shipped a Chrome extension applying the exact same local redaction and restoration pipeline directly inside ChatGPT."
+  ],
+  "technologies": ["Python", "Presidio", "spaCy", "TypeScript", "Chrome Extension", "React"]
+}

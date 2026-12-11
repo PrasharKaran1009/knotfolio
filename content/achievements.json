@@ -1,0 +1,56 @@
+[
+  {
+    "id": "build-with-trae",
+    "title": "Build with TRAE",
+    "placement": "2nd Place",
+    "venue": "NIT Delhi",
+    "date": "Feb–Apr 2026",
+    "category": "Hackathon",
+    "description": "Podium finish competing against engineering teams at National Institute of Technology Delhi."
+  },
+  {
+    "id": "hackmsit",
+    "title": "HackMSIT 1.0",
+    "placement": "2nd Place",
+    "venue": "MSI (Maharaja Surajmal Institute)",
+    "date": "Feb–Apr 2026",
+    "category": "Hackathon",
+    "description": "2nd place overall for end-to-end engineering execution under tight hackathon constraints."
+  },
+  {
+    "id": "mind-installers",
+    "title": "Mind Installers 4.0",
+    "placement": "2nd Place",
+    "venue": "IIMT",
+    "date": "Feb–Apr 2026",
+    "category": "Hackathon",
+    "description": "Secured 2nd place podium finish in the 4th edition of Mind Installers."
+  },
+  {
+    "id": "hackverse",
+    "title": "Hackverse 2.0",
+    "placement": "3rd Place",
+    "venue": "IILM",
+    "date": "Feb–Apr 2026",
+    "category": "Hackathon",
+    "description": "3rd place podium finish in Hackverse 2.0."
+  },
+  {
+    "id": "ignite",
+    "title": "IGNITE 1.0",
+    "placement": "3rd Place",
+    "venue": "GTBIT",
+    "date": "Feb–Apr 2026",
+    "category": "Hackathon",
+    "description": "3rd place podium finish at Guru Tegh Bahadur Institute of Technology."
+  },
+  {
+    "id": "logicx",
+    "title": "LOGICX Hardware Design Competition",
+    "placement": "3rd Place · Team Lead",
+    "venue": "BPIT (Bhagwan Parshuram Institute of Technology)",
+    "date": "Nov 2024",
+    "category": "Hardware",
+    "description": "Led team to design and build an Arduino-based Morse code decoder using discrete digital logic circuits."
+  }
+]

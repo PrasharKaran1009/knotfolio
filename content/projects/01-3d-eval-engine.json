@@ -1,0 +1,20 @@
+{
+  "slug": "3d-eval-engine",
+  "title": "3D-Eval-Engine",
+  "subtitle": "AI Evaluation & 3D Generator Ranking Pipeline",
+  "category": "AI Evaluation · 3D Systems",
+  "year": "2026",
+  "githubUrl": "https://github.com/PrasharKaran1009/3D-Eval-Engine",
+  "summary": "An 8-stage multimodal evaluation pipeline that ranks text-to-3D and image-to-3D generators by fusing blind human preference voting with automated mesh-quality telemetry.",
+  "metrics": [
+    { "label": "Pipeline Architecture", "value": "8 Stages" },
+    { "label": "Complexity Reduction", "value": "O(n²) → O(n)" },
+    { "label": "Scoring Math", "value": "Bradley–Terry + MCDA" }
+  ],
+  "architectureHighlights": [
+    "Built an 8-stage pipeline ranking text-to-3D and image-to-3D generators, pairing blind human voting with automated mesh-quality analysis.",
+    "Fused Bradley–Terry / ELO rankings from blind votes with a non-compensatory geometric mean over mesh quality via MCDA to produce final scores.",
+    "Cut evaluation from O(n²) pairwise jobs to O(n) using lazy scheduling and prompt-hash caching; shipped a Dockerized Three.js voting application."
+  ],
+  "technologies": ["Python", "Three.js", "Docker", "Bradley–Terry/Elo", "MCDA", "TypeScript"]
+}

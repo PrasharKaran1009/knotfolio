@@ -66,9 +66,9 @@ test('Obsidian modular hero assets exist on disk and stay under 3 MB total publi
   assert.ok(publicBytes < 3 * 1024 * 1024, `public/ exceeded 3 MB budget: ${publicBytes} bytes`);
 });
 
-test('Portfolio data has 4 verified GitHub flagship projects and valid skill cross-references', async () => {
-  const portfolio = await import('../src/data/portfolio.ts');
-  const { PROFILE, PROJECTS, SKILLS, EXPERIENCES, ACHIEVEMENTS } = portfolio;
+test('Content punchcards load 4 verified GitHub projects, experience, skills, achievements, and resume PDF', async () => {
+  const { loadPortfolioContent } = await import('../src/lib/content.ts');
+  const { profile: PROFILE, projects: PROJECTS, skills: SKILLS, experiences: EXPERIENCES, achievements: ACHIEVEMENTS } = loadPortfolioContent();
 
   assert.equal(PROJECTS.length, 4, 'Expected 4 flagship projects');
   assert.ok(publicAssetExists(PROFILE.resumePath), `Missing resume PDF: ${PROFILE.resumePath}`);

@@ -1,0 +1,42 @@
+{
+  "name": "Karan Prashar",
+  "alias": "Knot",
+  "handle": "PrasharKaran1009",
+  "leetcodeHandle": "Knot1009",
+  "headline": "Software Engineer | AI Evaluation & Backend Systems",
+  "location": "New Delhi, India",
+  "email": "karanprashar.1009@gmail.com",
+  "phone": "+91 9891643932",
+  "resumePath": "/resume.pdf",
+  "availability": "Open for Software Engineering, Backend Systems & AI Evaluation Roles",
+  "links": {
+    "github": "https://github.com/PrasharKaran1009",
+    "linkedin": "https://www.linkedin.com/in/karan-prashar-3bba4a279",
+    "leetcode": "https://leetcode.com/Knot1009"
+  },
+  "education": {
+    "institution": "Bhagwan Parshuram Institute of Technology (BPIT)",
+    "degree": "Bachelor of Technology (B.Tech) in Electronics and Communication Engineering",
+    "period": "Aug 2023 – Jul 2027",
+    "cgpa": "6.88",
+    "location": "New Delhi, India"
+  },
+  "originStory": "I go by \"Knot\" because modern engineering rarely lives inside a single silo. From writing dependency-free C++ steganography engines and Cloudflare Workers audio pipelines to designing 8-stage 3D AI evaluation harnesses and autonomous agent methodologies, I tie backend rigor, evaluation science, and creative interfaces into one cohesive system.",
+  "principles": [
+    {
+      "number": "01",
+      "title": "Observable Evidence Over Exit Code 0",
+      "description": "A green compiler does not mean a system works. Whether benchmarking 3D generators with Bradley–Terry/MCDA, fixing concurrent race conditions under load, or verifying rendered pixels, proof must be measurable."
+    },
+    {
+      "number": "02",
+      "title": "Systems-First Boundary Rigor",
+      "description": "Clean contracts prevent cascading failures. Native C++ exit codes map cleanly to typed FastAPI HTTP errors; PII masking intercepts secrets locally before a single token touches an external LLM."
+    },
+    {
+      "number": "03",
+      "title": "Zero-Slop Craftsmanship",
+      "description": "Never settle for fragile shortcuts or generic templates. Cut O(n²) evaluation bottlenecks down to O(n), eliminate database caps, and build interfaces with deliberate technical and visual intent."
+    }
+  ]
+}

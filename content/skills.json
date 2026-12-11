@@ -1,0 +1,140 @@
+[
+  {
+    "name": "Python",
+    "category": "Languages",
+    "projects": ["3d-eval-engine", "prompt-shield", "emagine"],
+    "proofNote": "Core runtime for 3D-Eval-Engine, Prompt Shield (Presidio/spaCy), and Emagine FastAPI orchestrator."
+  },
+  {
+    "name": "TypeScript",
+    "category": "Languages",
+    "projects": ["3d-eval-engine", "prompt-shield", "appy-pie", "knotfolio"],
+    "proofNote": "Strict typed backends on Cloudflare Workers, Chrome extension masking, Three.js app, and Knotfolio."
+  },
+  {
+    "name": "C++",
+    "category": "Languages",
+    "projects": ["emagine"],
+    "proofNote": "Dependency-free 2-layer LSB steganography binary communicating over raw-RGB buffers."
+  },
+  {
+    "name": "SQL",
+    "category": "Languages",
+    "projects": ["appy-pie"],
+    "proofNote": "Designed and tuned 12-table relational schema powering VibeSnappy audio streaming."
+  },
+  {
+    "name": "Cloudflare Workers",
+    "category": "Backend & Cloud",
+    "projects": ["appy-pie"],
+    "proofNote": "Shipped 40 REST endpoints with RFC 7233 range-request streaming and signed expiring audio links."
+  },
+  {
+    "name": "FastAPI",
+    "category": "Backend & Cloud",
+    "projects": ["emagine", "prompt-shield"],
+    "proofNote": "Orchestrated native C++ imaging engine with typed HTTP error mapping over raw RGB buffers."
+  },
+  {
+    "name": "Hono",
+    "category": "Backend & Cloud",
+    "projects": ["appy-pie"],
+    "proofNote": "Edge HTTP routing and middleware for VibeSnappy APIs and rate-limiting paths."
+  },
+  {
+    "name": "REST APIs",
+    "category": "Backend & Cloud",
+    "projects": ["appy-pie", "emagine", "prompt-shield"],
+    "proofNote": "Designed 40+ production endpoints with upload validation, rate limiting, and RFC 7233 seeking."
+  },
+  {
+    "name": "Drizzle ORM",
+    "category": "Backend & Cloud",
+    "projects": ["appy-pie"],
+    "proofNote": "Type-safe database layer where playlist limits were lifted from 26 tracks to 200+."
+  },
+  {
+    "name": "spaCy",
+    "category": "AI & Evaluation",
+    "projects": ["prompt-shield"],
+    "proofNote": "Local Named Entity Recognition backbone powering Prompt Shield PII redaction."
+  },
+  {
+    "name": "Presidio",
+    "category": "AI & Evaluation",
+    "projects": ["prompt-shield"],
+    "proofNote": "56 PII/PHI/PCI detection and reversible placeholder masking rules before LLM calls."
+  },
+  {
+    "name": "MCDA",
+    "category": "AI & Evaluation",
+    "projects": ["3d-eval-engine"],
+    "proofNote": "Multi-Criteria Decision Analysis combining non-compensatory geometric mesh quality with human votes."
+  },
+  {
+    "name": "Bradley–Terry / Elo",
+    "category": "AI & Evaluation",
+    "projects": ["3d-eval-engine", "appy-pie"],
+    "proofNote": "Statistical pairwise ranking engine for Pixazo 3D leaderboard and 3D-Eval-Engine."
+  },
+  {
+    "name": "React / Next.js",
+    "category": "Frontend & Tools",
+    "projects": ["emagine", "prompt-shield", "knotfolio"],
+    "proofNote": "Interactive dashboards, Chrome extension UI, and Knotfolio static-first App Router architecture."
+  },
+  {
+    "name": "Tailwind CSS",
+    "category": "Frontend & Tools",
+    "projects": ["emagine", "prompt-shield", "knotfolio"],
+    "proofNote": "Design system styling with custom obsidian 60-30-10 tokens and responsive layouts."
+  },
+  {
+    "name": "Three.js / WebGL",
+    "category": "Frontend & Tools",
+    "projects": ["3d-eval-engine", "knotfolio"],
+    "proofNote": "Dockerized Three.js blind 3D voting app and real-time browser canvas/graphics engineering."
+  },
+  {
+    "name": "Docker",
+    "category": "Frontend & Tools",
+    "projects": ["3d-eval-engine"],
+    "proofNote": "Containerized reproducible deployment for the 3D-Eval-Engine pipeline and voting UI."
+  },
+  {
+    "name": "Vitest",
+    "category": "Frontend & Tools",
+    "projects": ["appy-pie"],
+    "proofNote": "Automated test suites verifying upload handling, concurrency, and rate-limiting safety."
+  },
+  {
+    "name": "Git & Linux",
+    "category": "Frontend & Tools",
+    "projects": ["ksquare", "3d-eval-engine", "emagine", "prompt-shield"],
+    "proofNote": "Daily workflow, KSquare repository governance, native C++ builds, and container tooling."
+  },
+  {
+    "name": "Data Structures & Algorithms",
+    "category": "CS Fundamentals",
+    "projects": ["3d-eval-engine"],
+    "proofNote": "Reduced pairwise 3D generator evaluation from O(n²) to O(n) via lazy scheduling & prompt-hash caching."
+  },
+  {
+    "name": "Operating Systems & Concurrency",
+    "category": "CS Fundamentals",
+    "projects": ["appy-pie", "emagine"],
+    "proofNote": "Resolved concurrent 500 race conditions in Workers and managed C++ subprocess raw-RGB IPC."
+  },
+  {
+    "name": "DBMS",
+    "category": "CS Fundamentals",
+    "projects": ["appy-pie"],
+    "proofNote": "12-table relational schema design and elimination of 26-track query/storage ceiling."
+  },
+  {
+    "name": "OOP & System Design",
+    "category": "CS Fundamentals",
+    "projects": ["ksquare", "3d-eval-engine", "emagine"],
+    "proofNote": "Decoupled architecture boundaries and portable governance rules codified in KSquare V2."
+  }
+]

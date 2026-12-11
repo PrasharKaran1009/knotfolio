@@ -17,9 +17,13 @@ export default function HomePage() {
       {/* Pages 1 & 2: Sticky 220vh 5-Plane Depth Hero (Split -> Center Zoom Hub) */}
       <ObsidianScrollHero />
 
-      {/* Pages 3–9: Continuous Top-Down 7-Chakra Scroll Journey (01. Crown -> 07. Root) */}
-      {CHAKRAS.map((chakra) => (
-        <ChakraSectionShell key={chakra.id} chakra={chakra} />
+      {/* Continuous Top-Down 7-Section Descent (01 -> 07) with Seamless Next-Color Bleed */}
+      {CHAKRAS.map((chakra, idx) => (
+        <ChakraSectionShell
+          key={chakra.id}
+          chakra={chakra}
+          nextColor={CHAKRAS[idx + 1]?.color}
+        />
       ))}
     </div>
   );

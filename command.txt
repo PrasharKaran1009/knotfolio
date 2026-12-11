@@ -1,24 +1,24 @@
-# Knotfolio — Run, Check & Commit Commands (PowerShell)
+# Knotfolio — Run, Verify & Commit Commands (PowerShell)
 
-## 1. Run Dev Server (Live Preview at http://localhost:3000)
+## 1. Run Local Dev Server (http://localhost:3000)
 npm run dev
 
-## 2. Run Production Build & Preview Locally (http://localhost:3000)
-npm run build
-npm run start
-
-## 3. Run All Quality Checks (Typecheck + Lint + Tests)
+## 2. Run Full Quality Checks (Typecheck + Lint + Tests)
 npx tsc --noEmit
 npm run lint
 npm test
 
+## 3. Production Build & Local Production Preview
+# (Stop `npm run dev` first so `.next` is not locked)
+npm run build
+npm run start
+
 ## 4. Check Git Status Before Committing
 git status
 
-## 5. Stage & Commit Locally (Does NOT push)
-# Optional on Windows if Git still tracks Readme.md with lowercase casing:
-# git mv Readme.md README_tmp.md
-# git mv README_tmp.md README.md
-
+## 5. Stage & Commit Locally (Does NOT push — push when ready for Vercel)
 git add -A
-git commit -m "feat(redesign): implement obsidian 5-plane scroll hero and 7 chakra section shells"
+git commit -m "feat(portfolio): launch dark-cinematic obsidian surface hero and 7-section descent"
+
+## 6. Push to GitHub (Triggers Vercel Deploy)
+git push origin main

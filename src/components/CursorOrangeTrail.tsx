@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
+import { useActiveSectionTheme } from '@/hooks/useActiveSectionTheme';
 
 interface TrailPoint {
   x: number;
@@ -8,15 +9,28 @@ interface TrailPoint {
   life: number;
 }
 
+function hexToRgb(hex: string): [number, number, number] {
+  const clean = hex.replace('#', '');
+  const n = parseInt(clean, 16);
+  if (Number.isNaN(n)) return [255, 106, 0];
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
 /**
- * Subtle, non-flashy trailing orange cursor glow.
- * - Moves smoothly with slight spring lag behind the cursor.
- * - On fast mouse sweeps, draws a soft fading warm-orange ribbon along the exact path
- *   and gracefully catches up & fades when stationary.
- * - Sleeps its rAF loop completely when idle (0% CPU at rest) and disables on touch/reduced-motion.
+ * Theme-synced, non-flashy trailing cursor glow.
+ * - Smoothly morphs color to match the active section's 10% accent (Orange -> Violet -> Indigo -> ... -> Red).
+ * - Draws a smooth tapered spline wake when moving fast (zero stepped bead circles) and sleeps at 0% CPU at rest.
  */
 export default function CursorOrangeTrail() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const { accentColor } = useActiveSectionTheme();
+  const targetRgbRef = useRef<[number, number, number]>(hexToRgb(accentColor));
+  const wakeRef = useRef<(() => void) | null>(null);
+
+  useEffect(() => {
+    targetRgbRef.current = hexToRgb(accentColor);
+    wakeRef.current?.();
+  }, [accentColor]);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -36,6 +50,7 @@ export default function CursorOrangeTrail() {
 
     const target = { x: -200, y: -200 };
     const head = { x: -200, y: -200 };
+    const curRgb: [number, number, number] = [...targetRgbRef.current];
     const trail: TrailPoint[] = [];
 
     const resize = () => {
@@ -53,62 +68,78 @@ export default function CursorOrangeTrail() {
     const tick = () => {
       ctx.clearRect(0, 0, w, h);
 
-      // Smooth spring catch-up toward real pointer
+      // Smoothly lerp RGB toward active section accent
+      const tr = targetRgbRef.current;
+      curRgb[0] += (tr[0] - curRgb[0]) * 0.1;
+      curRgb[1] += (tr[1] - curRgb[1]) * 0.1;
+      curRgb[2] += (tr[2] - curRgb[2]) * 0.1;
+      const colorDiff =
+        Math.abs(tr[0] - curRgb[0]) +
+        Math.abs(tr[1] - curRgb[1]) +
+        Math.abs(tr[2] - curRgb[2]);
+
+      const r = Math.round(curRgb[0]);
+      const g = Math.round(curRgb[1]);
+      const b = Math.round(curRgb[2]);
+
       const dx = target.x - head.x;
       const dy = target.y - head.y;
       const dist = Math.hypot(dx, dy);
 
-      head.x += dx * 0.16;
-      head.y += dy * 0.16;
+      head.x += dx * 0.18;
+      head.y += dy * 0.18;
 
-      if (dist > 0.6) {
+      if (dist > 0.7) {
         trail.push({ x: head.x, y: head.y, life: 1.0 });
-        if (trail.length > 26) trail.shift();
+        if (trail.length > 24) trail.shift();
       }
 
-      // Decay trail points smoothly
       for (let i = trail.length - 1; i >= 0; i--) {
-        trail[i].life -= 0.055;
-        if (trail[i].life <= 0) {
-          trail.splice(i, 1);
-        }
+        trail[i].life -= 0.06;
+        if (trail[i].life <= 0) trail.splice(i, 1);
       }
 
-      // Draw faint soft path trail when cursor moves fast enough to leave a wake
+      // Smooth continuous tapered ribbon (single path with linear fade — zero bead circles)
       if (trail.length > 2) {
-        for (let i = 1; i < trail.length; i++) {
-          const p0 = trail[i - 1];
-          const p1 = trail[i];
-          const ratio = i / trail.length;
-          const alpha = p1.life * ratio * 0.18;
-          if (alpha <= 0.004) continue;
+        const tail = trail[0];
+        const tip = trail[trail.length - 1];
+        const grad = ctx.createLinearGradient(tail.x, tail.y, tip.x, tip.y);
+        grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0)`);
+        grad.addColorStop(0.55, `rgba(${r}, ${g}, ${b}, 0.11)`);
+        grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0.24)`);
 
-          ctx.beginPath();
-          ctx.moveTo(p0.x, p0.y);
-          ctx.lineTo(p1.x, p1.y);
-          ctx.strokeStyle = `rgba(255, 122, 26, ${alpha.toFixed(3)})`;
-          ctx.lineWidth = 10 + ratio * 22;
-          ctx.lineCap = 'round';
-          ctx.lineJoin = 'round';
-          ctx.stroke();
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(trail[0].x, trail[0].y);
+        for (let i = 1; i < trail.length - 1; i++) {
+          const midX = (trail[i].x + trail[i + 1].x) * 0.5;
+          const midY = (trail[i].y + trail[i + 1].y) * 0.5;
+          ctx.quadraticCurveTo(trail[i].x, trail[i].y, midX, midY);
         }
+        ctx.lineTo(tip.x, tip.y);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = Math.min(20, 8 + dist * 0.16);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.filter = 'blur(6px)';
+        ctx.stroke();
+        ctx.restore();
       }
 
-      // Draw faint radial ambient cursor aura at lagged head
+      // Faint radial ambient cursor aura at lagged head
       if (hasMoved) {
-        const radius = Math.min(72, 46 + dist * 0.18);
+        const radius = Math.min(72, 46 + dist * 0.16);
         const aura = ctx.createRadialGradient(head.x, head.y, 0, head.x, head.y, radius);
-        aura.addColorStop(0, 'rgba(255, 138, 50, 0.16)');
-        aura.addColorStop(0.45, 'rgba(255, 122, 26, 0.06)');
-        aura.addColorStop(1, 'rgba(255, 122, 26, 0)');
+        aura.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0.17)`);
+        aura.addColorStop(0.45, `rgba(${r}, ${g}, ${b}, 0.06)`);
+        aura.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
         ctx.fillStyle = aura;
         ctx.beginPath();
         ctx.arc(head.x, head.y, radius, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Sleep loop automatically once caught up and trail faded
-      if (dist < 0.35 && trail.length === 0) {
+      if (dist < 0.35 && trail.length === 0 && colorDiff < 1.5) {
         active = false;
         rafId = 0;
         return;
@@ -123,6 +154,7 @@ export default function CursorOrangeTrail() {
         rafId = window.requestAnimationFrame(tick);
       }
     };
+    wakeRef.current = wake;
 
     const onMouseMove = (e: MouseEvent) => {
       if (!hasMoved) {
@@ -144,6 +176,7 @@ export default function CursorOrangeTrail() {
     document.addEventListener('mouseleave', onMouseLeave);
 
     return () => {
+      wakeRef.current = null;
       if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', onMouseMove);

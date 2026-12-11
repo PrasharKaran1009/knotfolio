@@ -1,45 +1,29 @@
 # Knotfolio — Karan Prashar (Knot)
 
-> **A universe of ideas, expressed through technology.**  
-> Creative & systems engineering portfolio showcasing AI evaluation pipelines, backend systems, privacy tooling, and agentic engineering frameworks.
+> **Engineering Systems with Purpose.**  
+> Dark-cinematic personal engineering portfolio built around a **60–30–10 Obsidian Black (`#080808`) · Warm Ivory (`#F3E8D5`) · Dynamic 10% Accent** visual system.
 
 ---
 
 ## Overview
 
-**Knotfolio** solves a common portfolio trade-off: memorable visual experiences often slow down hiring managers who just want to inspect projects and a resume in 30 seconds, while plain template sites fail to demonstrate engineering craft.
+**Knotfolio** is a fast, static-first **Next.js 15 App Router** portfolio designed to feel unmistakably crafted while staying effortless for recruiters and hiring managers to scan:
 
-Knotfolio combines two complementary ways to navigate:
-1. **The Cosmic Hero (`/`)**: A full-bleed deep-space stage with a centered ethereal mist silhouette and **7 rotating interactive chakra mandalas**. Clicking any chakra triggers a forward spin-dive transition into its dedicated realm.
-2. **The Right-Side Vertical Shortcut Bar**: Always pinned to the right edge on desktop (and a slim bottom bar on mobile), giving instant 1-click access to **Orbit** and all **7 realms** with zero animation delay.
-
----
-
-## Key Features
-
-- **CPU-Safe, No-GPU Friendly Hero**: Runs smoothly at 60fps even on machines without dedicated GPUs using pure CSS `@keyframes`, multi-plane drifting CSS radial-gradient space clouds, `gsap.quickTo` 2D parallax, and right-sized WebP assets (`0.90 MB` total active hero payload).
-- **7 Statically Pre-Rendered (SSG) Chakra Realms**:
-  | Chakra | Sanskrit | Route | Content |
-  | :--- | :--- | :--- | :--- |
-  | **Crown** | *Sahasrara* | `/section/crown` | Availability beacon, copyable email/phone, GitHub/LinkedIn/LeetCode links, direct `mailto:` composer |
-  | **Third Eye** | *Ajna* | `/section/thirdeye` | Inline PDF resume viewer (`/resume.pdf`), one-click Download PDF, Open Full Tab, and credentials summary |
-  | **Throat** | *Vishuddha* | `/section/throat` | 5× Hackathon podium wall (Feb–Apr 2026), LOGICX Hardware Design 3rd place, LeetCode & open-source links |
-  | **Heart** | *Anahata* | `/section/heart` | Outcome-driven experience timeline (**Appy Pie LLP** AI Research Intern) & B.Tech ECE education |
-  | **Solar Plexus** | *Manipura* | `/section/solar` | **4 Flagship Project Pillars**: `3D-Eval-Engine`, `Prompt Shield`, `Emagine`, and `KSquare` |
-  | **Sacral** | *Svadhisthana* | `/section/sacral` | Interactive **Skills Constellation** — filter by domain and click any skill to jump directly to proof-of-work projects |
-  | **Root** | *Muladhara* | `/section/root` | Origin story (*The Knot of Skills*), 3 engineering tenets, and academic foundation |
-- **432Hz Ambient Soundscape**: Native browser Web Audio API harmonic drone (`216Hz` + `432Hz`) with explicit unsupported/blocked fallback feedback.
-- **Production Hardening**: Baseline HTTP security headers (`next.config.ts`), explicit `notFound()` + branded `404` & React Error Boundary pages, keyboard `Enter`/`Space`/`Escape` navigation, and `prefers-reduced-motion` support.
-
----
-
-## Architecture Diagram
-
-![Knotfolio System Architecture](./docs/architecture.svg)
-
-*Source Mermaid definition: [`docs/architecture.mmd`](./docs/architecture.mmd) · Detailed architecture walkthrough: [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md).*
-
-**Summary**: Knotfolio is a static-first **Next.js 15 App Router** frontend with zero backend APIs or database dependencies. `src/app/layout.tsx` mounts the persistent chrome (`StarfieldBackdrop`, `SiteHeader`, `RightChakraTabs`). The `/` hero renders a layered full-bleed cover stage powered by optimized WebP assets and the canonical `CHAKRAS` registry in `src/types/chakra.ts`. All 7 `/section/[chakra]` routes are statically pre-rendered at build time (`generateStaticParams`) and read verified portfolio records from `src/data/portfolio.ts`.
+1. **The Surface (`100vh` Obsidian Hero)**:
+   - Sky-masked monochrome volcanic mountain horizon (`44.8 KB` WebP) with a **live India Standard Time (`Asia/Kolkata`, UTC+05:30) 24-hour Sun & Moon arc** (including simultaneous Dawn & Dusk overlap) rising and setting behind the peaks.
+   - **Circular Cursor Mask Reveal Lenses**: Hovering over the centered hero headline reveals Knot's alter-ego copy inside a circular Electric Orange (`#FF6A00`) portal; moving near the live Sun or Moon opens a matching circular reveal showing live ticking time, day, date, phase, and timezone.
+   - **Living Atmosphere**: Drifting sharp-orange clouds, occasional distant flapping birds by day / twinkling stars by night, sun/moon-tracked organic water reflections, and interactive elliptical water ripples when sweeping your cursor across the water.
+2. **Seamless 7-Section Vertical Descent (`01 → 07`)**:
+   - Zero hard borders between sections—each section's bottom ambient glow seamlessly reflects the **next section's 10% accent color**, while the top-left **`(K)`** badge, **right-side 7-dot navigation rail**, and **smooth trailing cursor glow** morph their color in real time as you scroll:
+   | # | Anchor | Accent Color | Content |
+   | :--- | :--- | :--- | :--- |
+   | **01** | `#crown` | Violet `#B85CFF` | **Introduction & Resume** — Identity, 3 engineering tenets, Download PDF, collapsible inline `/resume.pdf` preview, Copy Email |
+   | **02** | `#thirdeye` | Indigo `#625BFF` | **Project Showcase** — 4 flagship cards (`3D-Eval-Engine`, `Prompt Shield`, `Emagine`, `KSquare`) with metrics, demos & GitHub links |
+   | **03** | `#throat` | Cyan `#27B9FF` | **Project Documentation** — Tabbed architecture deep-dives synced with Section 02 |
+   | **04** | `#heart` | Green `#31D879` | **Experience** — Appy Pie LLP AI Research Intern outcomes, metrics & stack |
+   | **05** | `#solar` | Yellow `#FFD52A` | **Achievements** — 5× Hackathon podium finishes, LOGICX Hardware Design 3rd place, LeetCode & open source |
+   | **06** | `#sacral` | Orange `#FF8C24` | **Foundations & Education** — BPIT B.Tech ECE record + category-filtered skills & CS fundamentals inspector |
+   | **07** | `#root` | Red `#FF3030` | **Contact** — Availability status, copyable email/phone, GitHub/LinkedIn/LeetCode, and direct `mailto:` composer |
 
 ---
 
@@ -47,38 +31,39 @@ Knotfolio combines two complementary ways to navigate:
 
 - **Framework**: Next.js `15.5.29` (App Router, Static Site Generation)
 - **UI**: React `19.3`, TypeScript `5.9` (`strict: true`), Tailwind CSS `3.4`
-- **Motion & Interaction**: `motion/react` `12.43`, `gsap` `3.15`, CSS `@keyframes`
-- **Icons**: `lucide-react` (`0.468`, barrel-optimized via `experimental.optimizePackageImports`)
-- **Audio**: Native Browser Web Audio API
-- **Testing**: Node.js built-in test runner (`node --test`, zero extra dependencies)
+- **Typography**: `Manrope` (`400–800`) + `JetBrains Mono` (`400–700`) via offline-safe runtime stylesheet
+- **Animation & Canvas**: Native 2D Canvas (auto-paused offscreen via `IntersectionObserver`, DPR ≤ 1.5), CSS `@keyframes` (`prefers-reduced-motion` guarded), `lucide-react` (`optimizePackageImports`)
+- **Linting & Testing**: ESLint 9 flat config (`eslint.config.mjs`) + Node.js built-in test runner (`node --test`, zero extra test dependencies)
+- **Total `public/` Payload**: `179.8 KB` (`public/resume.pdf` `135 KB` + `public/assets/obsidian/mountains_new.webp` `44.8 KB`)
+- **Backend / Database / Secrets**: None required (100% static-first frontend)
 
 ---
 
 ## Repository Structure
 
 ```text
-├── docs/                           # Audit, architecture, diagrams, design decisions & reports
-│   ├── ARCHITECTURE.md
-│   ├── DESIGN_DECISIONS.md
-│   ├── DEVELOPMENT_LOG.md
-│   ├── FINAL_ENGINEERING_REPORT.md
-│   ├── PROJECT_AUDIT.md
-│   ├── ROADMAP.md
-│   ├── architecture.mmd
-│   └── architecture.svg
+├── blueprints/                     # KSquare v2.0.0 working memory, ADRs, roadmap & stage specs
+├── docs/                           # Audit, architecture diagrams, design decisions & reports
 ├── public/
-│   ├── resume.pdf                  # Served inline on /section/thirdeye
-│   └── assests/hero/opt/           # Active optimized WebP assets (0.90 MB total)
+│   ├── resume.pdf                  # Official CV served inline & downloadable in Section 01
+│   └── assets/obsidian/
+│       └── mountains_new.webp      # Sky-masked volcanic mountain horizon (44.8 KB)
 ├── src/
-│   ├── app/                        # Next.js App Router pages, layout, 404 & error boundaries
-│   ├── components/                 # Hero stage, backdrops, header, right shortcut tabs & 7 realms/
-│   ├── config/site.ts              # Centralized site metadata & URL resolver
-│   ├── data/portfolio.ts           # Canonical typed portfolio, project & skill records
-│   ├── hooks/useClipboard.ts       # Reusable clipboard copy hook with error fallback
-│   └── types/chakra.ts             # Single canonical CHAKRAS registry & lookup helpers
-├── tests/portfolio.test.mjs        # Automated integrity & asset verification tests
-├── .env.example                    # Optional public URL configuration (zero secrets required)
-├── next.config.ts                  # Package import optimization & HTTP security headers
+│   ├── app/                        # Next.js App Router (layout, page, error, not-found, legacy redirect)
+│   ├── components/
+│   │   ├── BrandMark.tsx           # Fixed top-left (K) scroll-to-top synced to active accent
+│   │   ├── CursorOrangeTrail.tsx   # Idle-sleeping theme-synced smooth cursor trail canvas
+│   │   ├── RightDotRail.tsx        # Right-edge 7-dot navigation rail synced to active accent
+│   │   ├── hero/                   # ObsidianScrollHero, HeroIntroReveal, HeroIndiaSunLayer,
+│   │   │                           # HeroCloudsLayer, HeroSkyLifeLayer, HeroMountainsLayer, HeroWaterLayer
+│   │   └── sections/               # ChakraSectionShell + PortfolioSectionBody (01 -> 07)
+│   ├── config/site.ts              # Centralized site metadata & NEXT_PUBLIC_SITE_URL resolver
+│   ├── data/portfolio.ts           # Canonical typed portfolio, project, skill & achievement records
+│   ├── hooks/                      # useActiveSectionTheme, useClipboard
+│   └── types/chakra.ts             # Canonical 7-section registry, anchors & accent hexes
+├── tests/portfolio.test.mjs        # Automated integrity, asset budget & reduced-motion tests
+├── eslint.config.mjs               # ESLint 9 flat config (next/core-web-vitals + typescript)
+├── next.config.ts                  # optimizePackageImports & HTTP security headers
 └── package.json
 ```
 
@@ -90,49 +75,31 @@ Knotfolio combines two complementary ways to navigate:
 - **Node.js** `20+` (verified on `v24.13.0`)
 - **npm** `10+` (verified on `11.6.2`)
 
-### Installation
+### Installation & Development
 ```bash
 git clone https://github.com/PrasharKaran1009/Knotfolio.git
 cd Knotfolio
 npm install
-```
-
-### Environment Configuration
-No secrets, API keys, or databases are required. To set a canonical production URL for OpenGraph metadata, copy `.env.example` to `.env.local`:
-```bash
-cp .env.example .env.local
-```
-
-### Development
-```bash
 npm run dev
 ```
 Open [http://localhost:3000](http://localhost:3000).
 
-### Verification, Type Checking & Production Build
+### Verification & Production Build
 ```bash
-npm test              # Runs automated integrity, route & asset tests (node --test)
 npx tsc --noEmit      # Strict TypeScript check
-npm run build         # Production Next.js build (SSG for / and all 7 /section/* routes)
-npm run start         # Serve production build locally
+npm run lint          # ESLint 9 flat config check (0 errors, 0 warnings)
+npm test              # Automated integrity & asset budget tests (node --test)
+npm run build         # Production Next.js build (stop npm run dev first)
+npm run start         # Preview production build locally
 ```
 
 ---
 
-## Deployment
+## Deploying to Vercel
 
-Knotfolio is ready for static/Node deployment on **Vercel**:
-1. Import the repository in Vercel.
-2. Optionally set `NEXT_PUBLIC_SITE_URL` to your deployed origin (e.g., `https://knotfolio.vercel.app`).
-3. Build command: `npm run build` (default).
+Knotfolio is a **100% static-first frontend** with zero backend services or databases—**Vercel alone is all you need** (no Render or separate backend server required):
 
----
-
-## Known Limitations & Future Improvements
-
-- **ESLint CLI**: `npm run lint` currently invokes deprecated `next lint` without an ESLint config file; migrating to `eslint.config.mjs` is tracked in [`docs/ROADMAP.md`](./docs/ROADMAP.md).
-- **Raw Source PNGs & Duplicate Resume**: 14 unused unoptimized PNGs (~36.1 MB) remain under `public/assests/hero/` alongside `opt/` WebPs (`0.90 MB`), and root `My_resume.pdf` duplicates `public/resume.pdf`; both should be moved outside `public/` / cleaned up before public production deployment.
-- **Directory Typo**: `public/assests/` retains its existing path to avoid disrupting tracked binary files until a coordinated rename.
-- **Unused Dependencies**: `clsx` and `tailwind-merge` remain in `package.json` pending manual cleanup.
-
-See [`docs/PROJECT_AUDIT.md`](./docs/PROJECT_AUDIT.md) and [`docs/FINAL_ENGINEERING_REPORT.md`](./docs/FINAL_ENGINEERING_REPORT.md) for the complete engineering assessment.
+1. Push your latest commit to GitHub.
+2. Import the repository in [Vercel](https://vercel.com/new) (Framework Preset: **Next.js**, default `npm run build`).
+3. *(Optional)* Add environment variable `NEXT_PUBLIC_SITE_URL` = `https://<your-project>.vercel.app` for canonical OpenGraph metadata.
+4. Click **Deploy** — Vercel serves all static pages, `mountains_new.webp`, `/resume.pdf`, and HTTP security headers from `next.config.ts` globally on its edge network.

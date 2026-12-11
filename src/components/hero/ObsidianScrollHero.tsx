@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { ArrowDown } from 'lucide-react';
 import {
   useIndiaCelestial,
   HeroCelestialSky,
@@ -94,15 +93,15 @@ export default function ObsidianScrollHero() {
       {/* FOREGROUND SUN/MOON CIRCULAR MASK REVEAL LENS (z-[46]) */}
       <HeroCelestialLens state={celestialState} onActiveChange={setFastTick} />
 
-      {/* BOTTOM-CENTER (↓) SCROLL CUE PILL INTO 01. CROWN */}
-      <button
-        type="button"
-        onClick={() => scrollToTarget('crown')}
-        aria-label="Scroll down to 01. Crown — Introduction and Resume"
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-40 w-8 h-12 rounded-full border-[1.5px] border-accent/75 bg-obsidian-bg/65 hover:bg-accent/15 text-accent flex items-center justify-center transition-all duration-200 hover:shadow-[0_0_20px_rgba(255,106,0,0.3)] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-      >
-        <ArrowDown className="w-3.5 h-3.5 animate-scroll-bob" />
-      </button>
+      {/* SEAMLESS BOTTOM REFLECTION BLEED INTO SECTION 01 (VIOLET #B85CFF) */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 h-44 pointer-events-none z-30"
+        style={{
+          background:
+            'radial-gradient(ellipse 72% 95% at 50% 100%, rgba(184, 92, 255, 0.16) 0%, rgba(184, 92, 255, 0.05) 48%, transparent 78%)',
+        }}
+      />
     </section>
   );
 }

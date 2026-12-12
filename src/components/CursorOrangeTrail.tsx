@@ -23,14 +23,14 @@ function hexToRgb(hex: string): [number, number, number] {
  */
 export default function CursorOrangeTrail() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const { accentColor } = useActiveSectionTheme();
-  const targetRgbRef = useRef<[number, number, number]>(hexToRgb(accentColor));
+  const { accentHex } = useActiveSectionTheme();
+  const targetRgbRef = useRef<[number, number, number]>(hexToRgb(accentHex));
   const wakeRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
-    targetRgbRef.current = hexToRgb(accentColor);
+    targetRgbRef.current = hexToRgb(accentHex);
     wakeRef.current?.();
-  }, [accentColor]);
+  }, [accentHex]);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

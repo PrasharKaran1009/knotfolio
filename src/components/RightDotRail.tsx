@@ -26,7 +26,7 @@ export default function RightDotRail() {
           aria-hidden="true"
           className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-px pointer-events-none transition-all duration-300"
           style={{
-            background: `linear-gradient(to bottom, transparent 0%, ${accentColor}70 15%, ${accentColor}70 85%, transparent 100%)`,
+            background: `linear-gradient(to bottom, transparent 0%, color-mix(in srgb, ${accentColor} 44%, transparent) 15%, color-mix(in srgb, ${accentColor} 44%, transparent) 85%, transparent 100%)`,
           }}
         />
 
@@ -82,7 +82,7 @@ export default function RightDotRail() {
         {activeSection && (
           <span
             className="px-2.5 py-0.5 rounded-full border bg-obsidian-bg/90 text-[10px] font-mono tracking-wider text-ivory shadow-lg"
-            style={{ borderColor: `${accentColor}55` }}
+            style={{ borderColor: `color-mix(in srgb, ${accentColor} 34%, transparent)` }}
           >
             <span style={{ color: accentColor }}>{activeSection.index}</span>
             <span className="text-ink-muted mx-1">·</span>
@@ -91,7 +91,7 @@ export default function RightDotRail() {
         )}
         <div
           className="flex items-center gap-1 px-2.5 py-1.5 rounded-full border bg-obsidian-bg/92 backdrop-blur-md shadow-2xl"
-          style={{ borderColor: `${accentColor}40` }}
+          style={{ borderColor: `color-mix(in srgb, ${accentColor} 26%, transparent)` }}
         >
           {CHAKRAS.map((section) => {
             const isActive = activeId === section.id;

@@ -1,40 +1,51 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import {
+  DEFAULT_TIMEZONE,
+  getActiveTimeZone,
+  isNightInTimeZone,
+  setActiveTimeZone,
+  subscribeTimeZone,
+  syncHeroModeAttribute,
+} from '@/lib/timezone';
 
 /**
- * Pure helper matching HeroIndiaSunLayer's solar window (05:30 -> 19:00 IST).
- * Returns true during India nighttime (19:00 -> 05:30 IST).
+ * Hydration-safe hook for the active hero timezone (defaults to India / Asia/Kolkata).
  */
-export function isIndiaNightNow(now: Date = new Date()): boolean {
-  const parts = new Intl.DateTimeFormat('en-IN', {
-    timeZone: 'Asia/Kolkata',
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-  }).formatToParts(now);
+export function useActiveTimeZone(): {
+  timeZone: string;
+  setTimeZone: (tz: string) => void;
+} {
+  const [timeZone, setTimeZoneState] = useState<string>(DEFAULT_TIMEZONE);
 
-  const hour = Number(parts.find((p) => p.type === 'hour')?.value ?? '10');
-  const minute = Number(parts.find((p) => p.type === 'minute')?.value ?? '0');
-  const h = hour + minute / 60;
+  useEffect(() => {
+    const sync = () => setTimeZoneState(getActiveTimeZone());
+    sync();
+    return subscribeTimeZone(sync);
+  }, []);
 
-  return h < 5.5 || h >= 19.0;
+  return { timeZone, setTimeZone: setActiveTimeZone };
 }
 
 /**
- * Hydration-safe hook that tracks whether it is currently nighttime in India (IST).
- * Defaults to false during SSR, then syncs on mount and every 30s.
+ * Hydration-safe hook that tracks whether it is currently nighttime in the active timezone.
+ * Also keeps html[data-hero-mode] synchronized for zero-flash CSS variables.
  */
 export function useIsIndiaNight(): boolean {
+  const { timeZone } = useActiveTimeZone();
   const [isNight, setIsNight] = useState(false);
 
   useEffect(() => {
-    const sync = () => setIsNight(isIndiaNightNow(new Date()));
+    const sync = () => {
+      const night = isNightInTimeZone(timeZone, new Date());
+      setIsNight(night);
+      syncHeroModeAttribute(timeZone);
+    };
     sync();
     const id = window.setInterval(sync, 30_000);
     return () => window.clearInterval(id);
-  }, []);
+  }, [timeZone]);
 
   return isNight;
 }
-

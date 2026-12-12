@@ -23,7 +23,6 @@ import HeroIntroReveal from './HeroIntroReveal';
  */
 export default function ObsidianScrollHero() {
   const { state: celestialState, setFastTick } = useIndiaCelestial();
-  const isNight = Boolean(celestialState && !celestialState.sun.visible);
 
   const scrollToTarget = (id: string) => {
     const el = document.getElementById(id);
@@ -108,7 +107,7 @@ export default function ObsidianScrollHero() {
       </div>
 
       {/* CENTERED HERO COPY (Upside-Down Circular Mask Reveal on Hover) -> links to Section 01 */}
-      <HeroIntroReveal isNight={isNight} onExploreClick={() => scrollToTarget('crown')} />
+      <HeroIntroReveal onExploreClick={() => scrollToTarget('crown')} />
 
       {/* FOREGROUND SUN/MOON CIRCULAR MASK REVEAL LENS (z-[46]) */}
       <HeroCelestialLens state={celestialState} onActiveChange={setFastTick} />

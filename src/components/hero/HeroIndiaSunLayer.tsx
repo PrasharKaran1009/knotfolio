@@ -1,6 +1,14 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ChevronDown, Search, X } from 'lucide-react';
+import {
+  DEFAULT_TIMEZONE,
+  formatTimeZoneSummary,
+  searchTimeZones,
+  setActiveTimeZone,
+} from '@/lib/timezone';
+import { useActiveTimeZone } from '@/hooks/useIndiaNight';
 
 interface CelestialBody {
   visible: boolean;
@@ -12,6 +20,7 @@ interface CelestialBody {
 export interface IndiaCelestialState {
   sun: CelestialBody;
   moon: CelestialBody;
+  timeZone: string;
   timeShort: string;
   timeFull: string;
   dayName: string;
@@ -29,21 +38,19 @@ function computeArc(progress: number): { xPercent: number; yPercent: number; opa
   return { xPercent, yPercent, opacity: Math.max(0.15, edgeFade) };
 }
 
-function computeIndiaCelestialState(now: Date): IndiaCelestialState {
-  const tz = 'Asia/Kolkata';
-
-  const parts = new Intl.DateTimeFormat('en-IN', {
+function computeCelestialState(now: Date, tz: string): IndiaCelestialState {
+  const parts = new Intl.DateTimeFormat('en-GB', {
     timeZone: tz,
     hour: '2-digit',
     minute: '2-digit',
     hour12: false,
   }).formatToParts(now);
 
-  const hour = Number(parts.find((p) => p.type === 'hour')?.value ?? '10');
+  const hour = Number(parts.find((p) => p.type === 'hour')?.value ?? '10') % 24;
   const minute = Number(parts.find((p) => p.type === 'minute')?.value ?? '0');
   const h = hour + minute / 60;
 
-  const timeShort = `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')} IST`;
+  const timeShort = `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
   const timeFull = new Intl.DateTimeFormat('en-IN', {
     timeZone: tz,
     hour: '2-digit',
@@ -64,9 +71,9 @@ function computeIndiaCelestialState(now: Date): IndiaCelestialState {
     year: 'numeric',
   }).format(now);
 
-  const timezoneLabel = 'IST · Asia/Kolkata (UTC+05:30)';
+  const timezoneLabel = formatTimeZoneSummary(tz, now);
 
-  // Sun window: 05:30 -> 19:00 IST
+  // Sun window: 05:30 -> 19:00 local time
   const sunStart = 5.5;
   const sunEnd = 19.0;
   const sunVisible = h >= sunStart && h <= sunEnd;
@@ -74,7 +81,7 @@ function computeIndiaCelestialState(now: Date): IndiaCelestialState {
     ? computeArc((h - sunStart) / (sunEnd - sunStart))
     : { xPercent: 50, yPercent: 74, opacity: 0 };
 
-  // Moon window: 17:45 -> 06:45 IST (overlaps Sun during Dawn 05:30–06:45 & Dusk 17:45–19:00)
+  // Moon window: 17:45 -> 06:45 local time (overlaps Sun during Dawn 05:30–06:45 & Dusk 17:45–19:00)
   const moonStart = 17.75;
   const moonEnd = 6.75;
   const moonVisible = h >= moonStart || h <= moonEnd;
@@ -101,6 +108,7 @@ function computeIndiaCelestialState(now: Date): IndiaCelestialState {
   return {
     sun: { visible: sunVisible, ...sunArc },
     moon: { visible: moonVisible, ...moonArc },
+    timeZone: tz,
     timeShort,
     timeFull,
     dayName,
@@ -111,27 +119,27 @@ function computeIndiaCelestialState(now: Date): IndiaCelestialState {
 }
 
 export function useIndiaCelestial() {
+  const { timeZone } = useActiveTimeZone();
   const [state, setState] = useState<IndiaCelestialState | null>(null);
   const [fastTick, setFastTick] = useState(false);
 
   useEffect(() => {
-    const sync = () => setState(computeIndiaCelestialState(new Date()));
+    const sync = () => setState(computeCelestialState(new Date(), timeZone));
     sync();
     const id = window.setInterval(sync, fastTick ? 1000 : 30_000);
     return () => window.clearInterval(id);
-  }, [fastTick]);
+  }, [fastTick, timeZone]);
 
   return { state, setFastTick };
 }
 
 /**
  * Sky Layer (z-[4] — behind transparent-sky mountains):
- * Renders the live Sun and Moon along India's real-time 24h circular arc (including dawn/dusk).
+ * Renders the live Sun and Moon along the active timezone's 24h circular arc (including dawn/dusk).
  */
 export function HeroCelestialSky({ state }: { state: IndiaCelestialState | null }) {
   return (
     <div aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden">
-
       {state?.sun.visible && (
         <>
           <div
@@ -201,24 +209,70 @@ interface CelestialLensZoneProps {
 }
 
 /**
- * Circular clip-path mask reveal frame positioned right around the Sun or Moon
- * (same signature reveal language as HeroIntroReveal). Invisible until cursor approaches
- * the frame around the Sun/Moon, then smoothly opens a circular reveal showing live time/date/TZ.
+ * Circular clip-path mask reveal frame positioned right around the Sun or Moon.
+ * Clicking the timezone footer opens a compact inline search right inside the frame
+ * (zero background clutter) so visitors can switch to any city/country timezone.
  */
 function CelestialLensZone({ kind, body, state, onActiveChange }: CelestialLensZoneProps) {
   const frameRef = useRef<HTMLDivElement | null>(null);
-  const [maskPos, setMaskPos] = useState({ x: 140, y: 110 });
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  const [maskPos, setMaskPos] = useState({ x: 112, y: 80 });
   const [isInside, setIsInside] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [query, setQuery] = useState('');
 
   const isMoon = kind === 'moon';
+  const isRevealed = isInside || isSearchOpen;
+
+  const matches = useMemo(() => searchTimeZones(query, 3), [query]);
+
+  // Close inline search if clicking outside the frame or pressing Escape
+  useEffect(() => {
+    if (!isSearchOpen) return;
+
+    const handleOutside = (e: MouseEvent) => {
+      if (frameRef.current && !frameRef.current.contains(e.target as Node)) {
+        setIsSearchOpen(false);
+        setQuery('');
+        setIsInside(false);
+        onActiveChange(false);
+      }
+    };
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsSearchOpen(false);
+        setQuery('');
+      }
+    };
+
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleKey);
+    };
+  }, [isSearchOpen, onActiveChange]);
+
+  useEffect(() => {
+    if (isSearchOpen) {
+      window.setTimeout(() => inputRef.current?.focus(), 40);
+    }
+  }, [isSearchOpen]);
 
   const updateMask = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (isSearchOpen) return;
     const rect = frameRef.current?.getBoundingClientRect();
     if (!rect) return;
     setMaskPos({
       x: e.clientX - rect.left,
       y: e.clientY - rect.top,
     });
+  };
+
+  const handleSelectZone = (iana: string) => {
+    setActiveTimeZone(iana);
+    setQuery('');
+    setIsSearchOpen(false);
   };
 
   const clampedLeft = Math.max(24, Math.min(76, body.xPercent));
@@ -233,58 +287,152 @@ function CelestialLensZone({ kind, body, state, onActiveChange }: CelestialLensZ
       }}
       onMouseMove={updateMask}
       onMouseLeave={() => {
+        if (isSearchOpen) return;
         setIsInside(false);
         onActiveChange(false);
       }}
       onClick={() => {
-        setMaskPos({ x: 105, y: 76 });
+        if (isSearchOpen) return;
+        setMaskPos({ x: 116, y: 82 });
         setIsInside((prev) => {
           const next = !prev;
           onActiveChange(next);
           return next;
         });
       }}
-      className="pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 w-[210px] h-[152px] rounded-2xl flex items-end justify-center p-3"
+      className="pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 w-[232px] min-h-[158px] rounded-2xl flex items-end justify-center p-3"
       style={{
         left: `${clampedLeft.toFixed(2)}%`,
         top: `${(body.yPercent + 4).toFixed(2)}%`,
       }}
     >
-      {/* Compact Circular Mask Reveal Layer (opens like the HeroIntroReveal orange circle!) */}
+      {/* Compact Circular Mask Reveal Layer (opens fully when searching timezone) */}
       <div
-        aria-hidden={!isInside}
-        className={`pointer-events-none absolute inset-0 rounded-2xl p-3.5 flex flex-col justify-end select-none ${
-          isMoon ? 'bg-[#EAEFF5] text-obsidian-bg' : 'bg-accent text-obsidian-bg'
-        }`}
+        aria-hidden={!isRevealed}
+        className={`absolute inset-0 rounded-2xl p-3.5 flex flex-col justify-end select-none ${
+          isRevealed ? 'pointer-events-auto' : 'pointer-events-none'
+        } ${isMoon ? 'bg-[#EAEFF5] text-obsidian-bg' : 'bg-accent text-obsidian-bg'}`}
         style={{
-          clipPath: `circle(${isInside ? 115 : 0}px at ${maskPos.x}px ${maskPos.y}px)`,
+          clipPath: isSearchOpen
+            ? 'circle(240px at 50% 50%)'
+            : `circle(${isInside ? 128 : 0}px at ${maskPos.x}px ${maskPos.y}px)`,
           transition: 'clip-path 0.16s ease-out',
         }}
       >
-        <div className="flex items-center justify-between gap-2 text-[9px] font-mono font-semibold uppercase tracking-wider text-obsidian-bg/75">
-          <span>{isMoon ? 'Lunar' : 'Solar'}</span>
-          <span>{state.phaseLabel}</span>
-        </div>
+        {isSearchOpen ? (
+          <div
+            className="flex flex-col gap-2 w-full"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between text-[9px] font-mono font-semibold uppercase tracking-wider text-obsidian-bg/75">
+              <span>Switch Location</span>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsSearchOpen(false);
+                  setQuery('');
+                }}
+                aria-label="Close timezone search"
+                className="p-0.5 rounded hover:bg-obsidian-bg/10 transition-colors"
+              >
+                <X className="w-3 h-3" />
+              </button>
+            </div>
 
-        <p className="mt-0.5 font-display font-extrabold text-[19px] leading-tight text-obsidian-bg tracking-tight">
-          {state.timeFull}
-        </p>
+            <div className="relative flex items-center">
+              <Search className="w-3 h-3 absolute left-2 text-obsidian-bg/55 pointer-events-none" />
+              <input
+                ref={inputRef}
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && matches.length > 0) {
+                    e.preventDefault();
+                    handleSelectZone(matches[0].iana);
+                  }
+                }}
+                placeholder="City or country..."
+                aria-label="Search city or country timezone"
+                className="w-full pl-6 pr-2 py-1 rounded-lg bg-obsidian-bg/10 border border-obsidian-bg/20 text-[11px] font-mono text-obsidian-bg placeholder:text-obsidian-bg/45 focus:outline-none focus:border-obsidian-bg/55"
+              />
+            </div>
 
-        <p className="text-[11px] font-sans font-semibold text-obsidian-bg/85 mt-0.5">
-          {state.dayName} · {state.dateLabel}
-        </p>
+            {query.trim().length > 0 ? (
+              <div className="flex flex-col gap-0.5">
+                {matches.length > 0 ? (
+                  matches.map((opt) => (
+                    <button
+                      key={opt.iana}
+                      type="button"
+                      onClick={() => handleSelectZone(opt.iana)}
+                      className="w-full text-left px-2 py-1 rounded-md text-[10px] font-mono font-medium text-obsidian-bg hover:bg-obsidian-bg hover:text-[#EAEFF5] transition-colors truncate"
+                    >
+                      {opt.label}
+                    </button>
+                  ))
+                ) : (
+                  <p className="text-[10px] font-mono text-obsidian-bg/60 px-1 py-0.5">
+                    No matching timezone
+                  </p>
+                )}
+              </div>
+            ) : (
+              <div className="flex items-center justify-between gap-2 text-[9px] font-mono text-obsidian-bg/65">
+                <span>Type e.g. Tokyo, London, NY</span>
+                {state.timeZone !== DEFAULT_TIMEZONE && (
+                  <button
+                    type="button"
+                    onClick={() => handleSelectZone(DEFAULT_TIMEZONE)}
+                    className="underline font-semibold text-obsidian-bg hover:opacity-75 shrink-0"
+                  >
+                    India
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+        ) : (
+          <>
+            <div className="flex items-center justify-between gap-2 text-[9px] font-mono font-semibold uppercase tracking-wider text-obsidian-bg/75">
+              <span>{isMoon ? 'Lunar' : 'Solar'}</span>
+              <span>{state.phaseLabel}</span>
+            </div>
 
-        <div className="mt-1.5 pt-1.5 border-t border-obsidian-bg/20 flex items-center gap-1 text-[9px] font-mono font-medium text-obsidian-bg/80">
-          <span className="w-1.5 h-1.5 rounded-full bg-obsidian-bg shrink-0" />
-          <span className="truncate">{state.timezoneLabel}</span>
-        </div>
+            <p className="mt-0.5 font-display font-extrabold text-[19px] leading-tight text-obsidian-bg tracking-tight">
+              {state.timeFull}
+            </p>
+
+            <p className="text-[11px] font-sans font-semibold text-obsidian-bg/85 mt-0.5">
+              {state.dayName} · {state.dateLabel}
+            </p>
+
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setIsSearchOpen(true);
+                onActiveChange(true);
+              }}
+              aria-label="Change timezone"
+              title="Click to search another city or timezone"
+              className="mt-1.5 pt-1.5 w-full border-t border-obsidian-bg/20 flex items-center justify-between gap-1.5 text-[9px] font-mono font-medium text-obsidian-bg/85 hover:text-obsidian-bg transition-colors text-left"
+            >
+              <span className="flex items-center gap-1 min-w-0">
+                <span className="w-1.5 h-1.5 rounded-full bg-obsidian-bg shrink-0" />
+                <span className="truncate">{state.timezoneLabel}</span>
+              </span>
+              <ChevronDown className="w-3 h-3 shrink-0 opacity-75" />
+            </button>
+          </>
+        )}
       </div>
     </div>
   );
 }
 
 /**
- * Foreground Lens Overlay (z-[46] — always cleanly ABOVE hero text on both Page 1 & Page 2).
+ * Foreground Lens Overlay (z-[46] — always cleanly ABOVE hero text).
  */
 export function HeroCelestialLens({
   state,

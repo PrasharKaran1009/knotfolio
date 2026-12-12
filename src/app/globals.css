@@ -22,9 +22,22 @@
   --color-orange-glow: #FF851B;
   --color-orange-deep: #C94400;
 
+  /* Page 1 Dynamic Day/Night Hero Tokens (switched pre-paint via html[data-hero-mode]) */
+  --hero-accent: #FF6A00;
+  --hero-accent-hover: #FF851B;
+  --hero-glow: rgba(255, 106, 0, 0.45);
+  --hero-btn-glow: rgba(255, 106, 0, 0.28);
+
   /* Typography variables */
   --font-primary: "Manrope", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", monospace;
+}
+
+html[data-hero-mode="night"] {
+  --hero-accent: #EAEFF5;
+  --hero-accent-hover: #E2E6EB;
+  --hero-glow: rgba(201, 211, 223, 0.45);
+  --hero-btn-glow: rgba(201, 211, 223, 0.32);
 }
 
 /* Never set overflow-y: auto or overflow-x: hidden on html/body —

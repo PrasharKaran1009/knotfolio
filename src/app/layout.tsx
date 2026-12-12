@@ -19,14 +19,17 @@ export const metadata: Metadata = {
   },
 };
 
+const HERO_THEME_BOOT_SCRIPT = `(function(){try{var tz=localStorage.getItem('knotfolio_tz')||'Asia/Kolkata';var p=new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());var hr=Number((p.find(function(x){return x.type==='hour';})||{}).value||10)%24;var mn=Number((p.find(function(x){return x.type==='minute';})||{}).value||0);var h=hr+mn/60;document.documentElement.dataset.heroMode=(h<5.5||h>=19.0)?'night':'day';}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="bg-[#080808]">
+    <html lang="en" className="bg-[#080808]" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: HERO_THEME_BOOT_SCRIPT }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"

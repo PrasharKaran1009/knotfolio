@@ -4,21 +4,22 @@ import { useEffect, useState } from 'react';
 import { CHAKRAS, ChakraConfig, ChakraId } from '@/types/chakra';
 import { useIsIndiaNight } from '@/hooks/useIndiaNight';
 
-const SURFACE_DAY_ACCENT = '#FF6A00';
-const SURFACE_DAY_GLOW = 'rgba(255, 106, 0, 0.45)';
-const SURFACE_NIGHT_ACCENT = '#EAEFF5'; // Moonlit Pearl
-const SURFACE_NIGHT_GLOW = 'rgba(201, 211, 223, 0.45)'; // Lunar Mist
+const SURFACE_CSS_ACCENT = 'var(--hero-accent)';
+const SURFACE_CSS_GLOW = 'var(--hero-glow)';
+const SURFACE_DAY_HEX = '#FF6A00';
+const SURFACE_NIGHT_HEX = '#EAEFF5'; // Moonlit Pearl
 
 /**
  * Tracks which depth section (01 -> 07) is currently active in the viewport and returns
- * its 10% accent color. On Page 1 (Hero), automatically switches between Electric Orange
- * (#FF6A00) by day and Moonlit Pearl (#EAEFF5) at night (IST).
+ * its 10% accent color. On Page 1 (Hero), uses pre-paint CSS variables (--hero-accent / --hero-glow)
+ * so there is zero orange flash on first paint at night.
  */
 export function useActiveSectionTheme(): {
   activeId: ChakraId | null;
   activeSection: ChakraConfig | null;
   accentColor: string;
   accentGlow: string;
+  accentHex: string;
   isHeroNight: boolean;
 } {
   const [activeId, setActiveId] = useState<ChakraId | null>(null);
@@ -65,14 +66,12 @@ export function useActiveSectionTheme(): {
     ? (CHAKRAS.find((c) => c.id === activeId) ?? null)
     : null;
 
-  const surfaceAccent = isNight ? SURFACE_NIGHT_ACCENT : SURFACE_DAY_ACCENT;
-  const surfaceGlow = isNight ? SURFACE_NIGHT_GLOW : SURFACE_DAY_GLOW;
-
   return {
     activeId,
     activeSection,
-    accentColor: activeSection?.color ?? surfaceAccent,
-    accentGlow: activeSection?.glowColor ?? surfaceGlow,
+    accentColor: activeSection?.color ?? SURFACE_CSS_ACCENT,
+    accentGlow: activeSection?.glowColor ?? SURFACE_CSS_GLOW,
+    accentHex: activeSection?.color ?? (isNight ? SURFACE_NIGHT_HEX : SURFACE_DAY_HEX),
     isHeroNight: !activeSection && isNight,
   };
 }

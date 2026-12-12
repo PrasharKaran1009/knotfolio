@@ -50,7 +50,12 @@ export default function CursorOrangeTrail() {
 
     const target = { x: -200, y: -200 };
     const head = { x: -200, y: -200 };
-    const curRgb: [number, number, number] = [...targetRgbRef.current];
+    const initialBootRgb: [number, number, number] =
+      document.documentElement.dataset.heroMode === 'night'
+        ? [234, 239, 245]
+        : [...targetRgbRef.current];
+    const curRgb: [number, number, number] = [...initialBootRgb];
+    targetRgbRef.current = [...initialBootRgb];
     const trail: TrailPoint[] = [];
 
     const resize = () => {

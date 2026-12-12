@@ -324,7 +324,7 @@ function CelestialLensZone({ kind, body, state, onActiveChange }: CelestialLensZ
             className="flex flex-col gap-2 w-full"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between text-[9px] font-mono font-semibold uppercase tracking-wider text-obsidian-bg/75">
+            <div className="flex items-center justify-between text-[10px] font-mono font-bold uppercase tracking-wider text-obsidian-bg">
               <span>Switch Location</span>
               <button
                 type="button"
@@ -333,14 +333,14 @@ function CelestialLensZone({ kind, body, state, onActiveChange }: CelestialLensZ
                   setQuery('');
                 }}
                 aria-label="Close timezone search"
-                className="p-0.5 rounded hover:bg-obsidian-bg/10 transition-colors"
+                className="p-0.5 rounded text-obsidian-bg hover:bg-obsidian-bg/15 transition-colors"
               >
-                <X className="w-3 h-3" />
+                <X className="w-3.5 h-3.5 stroke-[2.5]" />
               </button>
             </div>
 
             <div className="relative flex items-center">
-              <Search className="w-3 h-3 absolute left-2 text-obsidian-bg/55 pointer-events-none" />
+              <Search className="w-3 h-3 absolute left-2.5 text-obsidian-bg pointer-events-none stroke-[2.4]" />
               <input
                 ref={inputRef}
                 type="text"
@@ -354,7 +354,7 @@ function CelestialLensZone({ kind, body, state, onActiveChange }: CelestialLensZ
                 }}
                 placeholder="City or country..."
                 aria-label="Search city or country timezone"
-                className="w-full pl-6 pr-2 py-1 rounded-lg bg-obsidian-bg/10 border border-obsidian-bg/20 text-[11px] font-mono text-obsidian-bg placeholder:text-obsidian-bg/45 focus:outline-none focus:border-obsidian-bg/55"
+                className="w-full pl-7 pr-2.5 py-1.5 rounded-lg bg-obsidian-bg/10 border border-obsidian-bg/50 text-[11px] font-mono font-semibold text-obsidian-bg placeholder:text-obsidian-bg/75 focus:outline-none focus:border-obsidian-bg"
               />
             </div>
 
@@ -366,25 +366,25 @@ function CelestialLensZone({ kind, body, state, onActiveChange }: CelestialLensZ
                       key={opt.iana}
                       type="button"
                       onClick={() => handleSelectZone(opt.iana)}
-                      className="w-full text-left px-2 py-1 rounded-md text-[10px] font-mono font-medium text-obsidian-bg hover:bg-obsidian-bg hover:text-[#EAEFF5] transition-colors truncate"
+                      className="w-full text-left px-2 py-1 rounded-md text-[11px] font-mono font-semibold text-obsidian-bg hover:bg-obsidian-bg hover:text-ivory transition-colors truncate"
                     >
                       {opt.label}
                     </button>
                   ))
                 ) : (
-                  <p className="text-[10px] font-mono text-obsidian-bg/60 px-1 py-0.5">
+                  <p className="text-[10px] font-mono font-semibold text-obsidian-bg px-1 py-0.5">
                     No matching timezone
                   </p>
                 )}
               </div>
             ) : (
-              <div className="flex items-center justify-between gap-2 text-[9px] font-mono text-obsidian-bg/65">
-                <span>Type e.g. Tokyo, London, NY</span>
+              <div className="flex items-center justify-between gap-2 text-[10px] font-mono font-semibold text-obsidian-bg">
+                <span>e.g. Tokyo, London, NY</span>
                 {state.timeZone !== DEFAULT_TIMEZONE && (
                   <button
                     type="button"
                     onClick={() => handleSelectZone(DEFAULT_TIMEZONE)}
-                    className="underline font-semibold text-obsidian-bg hover:opacity-75 shrink-0"
+                    className="underline font-bold text-obsidian-bg hover:opacity-75 shrink-0"
                   >
                     India
                   </button>

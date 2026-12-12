@@ -1,34 +1,101 @@
 export const DEFAULT_TIMEZONE = 'Asia/Kolkata';
-export const TIMEZONE_STORAGE_KEY = 'knotfolio_tz';
 
 export interface TimeZoneOption {
   iana: string;
   label: string;
+  offset: string;
   keywords: string;
 }
 
-const CURATED_ALIASES: TimeZoneOption[] = [
-  { iana: 'Asia/Kolkata', label: 'India · Kolkata', keywords: 'india ist delhi mumbai bangalore bengaluru chennai hyderabad pune jaipur kolkata' },
-  { iana: 'America/New_York', label: 'US East · New York', keywords: 'usa us america est edt new york boston washington miami atlanta' },
-  { iana: 'America/Chicago', label: 'US Central · Chicago', keywords: 'usa us america cst cdt chicago dallas houston austin' },
-  { iana: 'America/Los_Angeles', label: 'US West · Los Angeles', keywords: 'usa us america pst pdt california san francisco bay area silicon valley seattle los angeles' },
-  { iana: 'Europe/London', label: 'UK · London', keywords: 'uk united kingdom britain england gmt bst london manchester' },
-  { iana: 'Europe/Berlin', label: 'Germany · Berlin', keywords: 'germany cet cest berlin munich frankfurt europe' },
-  { iana: 'Europe/Paris', label: 'France · Paris', keywords: 'france cet cest paris europe' },
-  { iana: 'Asia/Dubai', label: 'UAE · Dubai', keywords: 'uae dubai abu dhabi gulf gst' },
-  { iana: 'Asia/Singapore', label: 'Singapore', keywords: 'singapore sgt' },
-  { iana: 'Asia/Tokyo', label: 'Japan · Tokyo', keywords: 'japan jst tokyo osaka kyoto' },
-  { iana: 'Asia/Seoul', label: 'South Korea · Seoul', keywords: 'korea south korea kst seoul' },
-  { iana: 'Asia/Shanghai', label: 'China · Shanghai', keywords: 'china beijing shanghai shenzhen cst' },
-  { iana: 'Australia/Sydney', label: 'Australia · Sydney', keywords: 'australia sydney melbourne aest aedt' },
-  { iana: 'America/Toronto', label: 'Canada · Toronto', keywords: 'canada toronto montreal ottawa est' },
-  { iana: 'America/Vancouver', label: 'Canada · Vancouver', keywords: 'canada vancouver pst' },
-  { iana: 'America/Sao_Paulo', label: 'Brazil · Sao Paulo', keywords: 'brazil sao paulo rio brt' },
-  { iana: 'Asia/Kathmandu', label: 'Nepal · Kathmandu', keywords: 'nepal kathmandu npt' },
-  { iana: 'Asia/Karachi', label: 'Pakistan · Karachi', keywords: 'pakistan karachi lahore islamabad pkt' },
-  { iana: 'Asia/Colombo', label: 'Sri Lanka · Colombo', keywords: 'sri lanka colombo' },
-  { iana: 'Pacific/Auckland', label: 'New Zealand · Auckland', keywords: 'new zealand auckland nzst' },
-];
+/**
+ * Country & common city/region aliases layered on top of browser-native
+ * `Intl.supportedValuesOf('timeZone')` (~400+ official IANA zones) so visitors can
+ * search by country name (e.g. "Italy", "Thailand", "Egypt"), city, or IANA ID.
+ */
+const COUNTRY_ALIASES: Record<string, { country: string; extra?: string }> = {
+  // Asia
+  'Asia/Kolkata': { country: 'India', extra: 'ist delhi mumbai bangalore bengaluru chennai hyderabad pune jaipur' },
+  'Asia/Tokyo': { country: 'Japan', extra: 'jst osaka kyoto' },
+  'Asia/Seoul': { country: 'South Korea', extra: 'kst korea busan' },
+  'Asia/Shanghai': { country: 'China', extra: 'beijing shenzhen guangzhou' },
+  'Asia/Hong_Kong': { country: 'Hong Kong', extra: 'hkt' },
+  'Asia/Taipei': { country: 'Taiwan', extra: 'taiwan' },
+  'Asia/Singapore': { country: 'Singapore', extra: 'sgt' },
+  'Asia/Dubai': { country: 'UAE', extra: 'united arab emirates abu dhabi gulf gst' },
+  'Asia/Riyadh': { country: 'Saudi Arabia', extra: 'ksa jeddah mecca' },
+  'Asia/Qatar': { country: 'Qatar', extra: 'doha' },
+  'Asia/Kuwait': { country: 'Kuwait' },
+  'Asia/Jerusalem': { country: 'Israel', extra: 'tel aviv' },
+  'Asia/Bangkok': { country: 'Thailand', extra: 'phuket chiang mai' },
+  'Asia/Jakarta': { country: 'Indonesia', extra: 'bali surabaya' },
+  'Asia/Makassar': { country: 'Indonesia', extra: 'bali' },
+  'Asia/Manila': { country: 'Philippines', extra: 'cebu' },
+  'Asia/Kuala_Lumpur': { country: 'Malaysia', extra: 'kl penang' },
+  'Asia/Ho_Chi_Minh': { country: 'Vietnam', extra: 'saigon hanoi' },
+  'Asia/Dhaka': { country: 'Bangladesh', extra: 'bst' },
+  'Asia/Kathmandu': { country: 'Nepal', extra: 'npt' },
+  'Asia/Karachi': { country: 'Pakistan', extra: 'lahore islamabad pkt' },
+  'Asia/Colombo': { country: 'Sri Lanka' },
+  'Asia/Tashkent': { country: 'Uzbekistan' },
+  'Asia/Almaty': { country: 'Kazakhstan' },
+  'Asia/Tehran': { country: 'Iran' },
+  'Asia/Baghdad': { country: 'Iraq' },
+  'Asia/Kabul': { country: 'Afghanistan' },
+  // Europe
+  'Europe/London': { country: 'UK', extra: 'united kingdom britain england scotland gmt bst manchester' },
+  'Europe/Dublin': { country: 'Ireland' },
+  'Europe/Paris': { country: 'France', extra: 'lyon marseille cet cest' },
+  'Europe/Berlin': { country: 'Germany', extra: 'munich frankfurt hamburg cet cest' },
+  'Europe/Rome': { country: 'Italy', extra: 'milan venice florence' },
+  'Europe/Madrid': { country: 'Spain', extra: 'barcelona valencia' },
+  'Europe/Lisbon': { country: 'Portugal', extra: 'porto' },
+  'Europe/Amsterdam': { country: 'Netherlands', extra: 'holland rotterdam' },
+  'Europe/Brussels': { country: 'Belgium' },
+  'Europe/Zurich': { country: 'Switzerland', extra: 'geneva' },
+  'Europe/Vienna': { country: 'Austria' },
+  'Europe/Stockholm': { country: 'Sweden' },
+  'Europe/Oslo': { country: 'Norway' },
+  'Europe/Copenhagen': { country: 'Denmark' },
+  'Europe/Helsinki': { country: 'Finland' },
+  'Europe/Warsaw': { country: 'Poland' },
+  'Europe/Prague': { country: 'Czechia', extra: 'czech republic' },
+  'Europe/Athens': { country: 'Greece' },
+  'Europe/Istanbul': { country: 'Turkey', extra: 'ankara' },
+  'Europe/Moscow': { country: 'Russia', extra: 'saint petersburg msk' },
+  'Europe/Kyiv': { country: 'Ukraine', extra: 'kiev' },
+  // Americas
+  'America/New_York': { country: 'USA', extra: 'us america east est edt boston washington miami atlanta ny nyc' },
+  'America/Chicago': { country: 'USA', extra: 'us america central cst cdt dallas houston austin' },
+  'America/Denver': { country: 'USA', extra: 'us america mountain mst mdt colorado utah' },
+  'America/Phoenix': { country: 'USA', extra: 'us america arizona mst' },
+  'America/Los_Angeles': { country: 'USA', extra: 'us america west pst pdt california san francisco bay area silicon valley seattle la' },
+  'America/Anchorage': { country: 'USA', extra: 'us america alaska akst' },
+  'Pacific/Honolulu': { country: 'USA', extra: 'us america hawaii hst' },
+  'America/Toronto': { country: 'Canada', extra: 'montreal ottawa est' },
+  'America/Vancouver': { country: 'Canada', extra: 'pst' },
+  'America/Halifax': { country: 'Canada', extra: 'atlantic ast' },
+  'America/Edmonton': { country: 'Canada', extra: 'calgary' },
+  'America/Mexico_City': { country: 'Mexico', extra: 'guadalajara monterrey' },
+  'America/Sao_Paulo': { country: 'Brazil', extra: 'rio de janeiro brt' },
+  'America/Argentina/Buenos_Aires': { country: 'Argentina', extra: 'buenos aires' },
+  'America/Bogota': { country: 'Colombia' },
+  'America/Lima': { country: 'Peru' },
+  'America/Santiago': { country: 'Chile' },
+  // Africa
+  'Africa/Cairo': { country: 'Egypt', extra: 'alexandria' },
+  'Africa/Johannesburg': { country: 'South Africa', extra: 'cape town sast' },
+  'Africa/Nairobi': { country: 'Kenya', extra: 'eat' },
+  'Africa/Lagos': { country: 'Nigeria', extra: 'wat' },
+  'Africa/Casablanca': { country: 'Morocco' },
+  'Africa/Addis_Ababa': { country: 'Ethiopia' },
+  // Oceania / Pacific
+  'Australia/Sydney': { country: 'Australia', extra: 'canberra aest aedt' },
+  'Australia/Melbourne': { country: 'Australia', extra: 'aest aedt' },
+  'Australia/Brisbane': { country: 'Australia' },
+  'Australia/Perth': { country: 'Australia', extra: 'awst' },
+  'Pacific/Auckland': { country: 'New Zealand', extra: 'wellington nzst' },
+  'Pacific/Fiji': { country: 'Fiji', extra: 'suva' },
+};
 
 export function isValidTimeZone(tz: string): boolean {
   try {
@@ -60,6 +127,19 @@ export function isNightInTimeZone(
   return h < 5.5 || h >= 19.0;
 }
 
+export function getUtcOffsetLabel(timeZone: string, now: Date = new Date()): string {
+  try {
+    const offsetParts = new Intl.DateTimeFormat('en-US', {
+      timeZone,
+      timeZoneName: 'shortOffset',
+    }).formatToParts(now);
+    const raw = offsetParts.find((p) => p.type === 'timeZoneName')?.value ?? '';
+    return raw ? raw.replace('GMT', 'UTC') : 'UTC';
+  } catch {
+    return '';
+  }
+}
+
 export function formatTimeZoneSummary(
   timeZone: string = DEFAULT_TIMEZONE,
   now: Date = new Date()
@@ -70,19 +150,13 @@ export function formatTimeZoneSummary(
   }
 
   let shortName = '';
-  let offset = '';
+  const offset = getUtcOffsetLabel(safeTz, now);
   try {
     const shortParts = new Intl.DateTimeFormat('en-US', {
       timeZone: safeTz,
       timeZoneName: 'short',
     }).formatToParts(now);
     shortName = shortParts.find((p) => p.type === 'timeZoneName')?.value ?? '';
-
-    const offsetParts = new Intl.DateTimeFormat('en-US', {
-      timeZone: safeTz,
-      timeZoneName: 'shortOffset',
-    }).formatToParts(now);
-    offset = (offsetParts.find((p) => p.type === 'timeZoneName')?.value ?? '').replace('GMT', 'UTC');
   } catch {
     // Fallback to IANA name only
   }
@@ -99,11 +173,6 @@ let cachedAllZones: TimeZoneOption[] | null = null;
 function getAllTimeZoneOptions(): TimeZoneOption[] {
   if (cachedAllZones) return cachedAllZones;
 
-  const curatedByIana = new Map<string, TimeZoneOption>();
-  for (const item of CURATED_ALIASES) {
-    curatedByIana.set(item.iana, item);
-  }
-
   let supported: string[] = [];
   try {
     const intlWithZones = Intl as typeof Intl & {
@@ -116,22 +185,35 @@ function getAllTimeZoneOptions(): TimeZoneOption[] {
     supported = [];
   }
 
-  const list: TimeZoneOption[] = [...CURATED_ALIASES];
-  for (const iana of supported) {
-    if (curatedByIana.has(iana)) continue;
-    const readable = iana.replace(/_/g, ' ');
-    const parts = readable.split('/');
-    const city = parts[parts.length - 1] ?? readable;
-    const region = parts[0] ?? '';
-    list.push({
-      iana,
-      label: `${city} · ${region}`,
-      keywords: `${readable.toLowerCase()} ${city.toLowerCase()} ${region.toLowerCase()}`,
-    });
-  }
+  // Fallback to curated keys only if browser lacks Intl.supportedValuesOf
+  const zoneIds = supported.length > 0 ? supported : Object.keys(COUNTRY_ALIASES);
+  const now = new Date();
 
-  cachedAllZones = list;
-  return list;
+  cachedAllZones = zoneIds.map((iana) => {
+    const readable = iana.replace(/_/g, ' ');
+    const segments = readable.split('/');
+    const city = segments[segments.length - 1] ?? readable;
+    const region = segments[0] ?? '';
+    const alias = COUNTRY_ALIASES[iana];
+    const countryOrRegion = alias?.country ?? region;
+    const label = city === countryOrRegion ? city : `${city} · ${countryOrRegion}`;
+    const offset = getUtcOffsetLabel(iana, now);
+    const keywords = [
+      city,
+      countryOrRegion,
+      region,
+      readable,
+      iana,
+      offset,
+      alias?.extra ?? '',
+    ]
+      .join(' ')
+      .toLowerCase();
+
+    return { iana, label, offset, keywords };
+  });
+
+  return cachedAllZones;
 }
 
 export function searchTimeZones(query: string, limit = 3): TimeZoneOption[] {
@@ -139,27 +221,30 @@ export function searchTimeZones(query: string, limit = 3): TimeZoneOption[] {
   if (!q) return [];
 
   const all = getAllTimeZoneOptions();
-  const startsWithMatches: TimeZoneOption[] = [];
-  const includesMatches: TimeZoneOption[] = [];
+  const exactPrefix: TimeZoneOption[] = [];
+  const curatedMatch: TimeZoneOption[] = [];
+  const otherMatch: TimeZoneOption[] = [];
 
   for (const opt of all) {
     const labelLow = opt.label.toLowerCase();
-    const ianaLow = opt.iana.toLowerCase();
-    if (labelLow.startsWith(q) || opt.keywords.startsWith(q)) {
-      startsWithMatches.push(opt);
-    } else if (labelLow.includes(q) || ianaLow.includes(q) || opt.keywords.includes(q)) {
-      includesMatches.push(opt);
+    const alias = COUNTRY_ALIASES[opt.iana];
+    const countryLow = alias?.country.toLowerCase() ?? '';
+
+    if (labelLow.startsWith(q) || countryLow.startsWith(q)) {
+      exactPrefix.push(opt);
+    } else if (alias && opt.keywords.includes(q)) {
+      curatedMatch.push(opt);
+    } else if (opt.keywords.includes(q)) {
+      otherMatch.push(opt);
     }
-    if (startsWithMatches.length >= limit) break;
   }
 
-  return [...startsWithMatches, ...includesMatches].slice(0, limit);
+  return [...exactPrefix, ...curatedMatch, ...otherMatch].slice(0, limit);
 }
 
-// Lightweight client-side store so Hero, BrandMark, RightDotRail, and CursorTrail stay in sync
+// Lightweight in-memory client store (always resets to India on page refresh)
 const listeners = new Set<() => void>();
 let currentTimeZone = DEFAULT_TIMEZONE;
-let initialized = false;
 
 export function syncHeroModeAttribute(tz: string): void {
   if (typeof document === 'undefined') return;
@@ -167,35 +252,12 @@ export function syncHeroModeAttribute(tz: string): void {
 }
 
 export function getActiveTimeZone(): string {
-  if (typeof window !== 'undefined' && !initialized) {
-    initialized = true;
-    try {
-      const saved = window.localStorage.getItem(TIMEZONE_STORAGE_KEY);
-      if (saved && isValidTimeZone(saved)) {
-        currentTimeZone = saved;
-      }
-    } catch {
-      // Ignore storage access errors in private browsing
-    }
-  }
   return currentTimeZone;
 }
 
 export function setActiveTimeZone(nextTz: string): void {
   const safeTz = isValidTimeZone(nextTz) ? nextTz : DEFAULT_TIMEZONE;
   currentTimeZone = safeTz;
-  initialized = true;
-  if (typeof window !== 'undefined') {
-    try {
-      if (safeTz === DEFAULT_TIMEZONE) {
-        window.localStorage.removeItem(TIMEZONE_STORAGE_KEY);
-      } else {
-        window.localStorage.setItem(TIMEZONE_STORAGE_KEY, safeTz);
-      }
-    } catch {
-      // Ignore storage errors
-    }
-  }
   syncHeroModeAttribute(safeTz);
   listeners.forEach((cb) => cb());
 }

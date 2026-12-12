@@ -366,9 +366,12 @@ function CelestialLensZone({ kind, body, state, onActiveChange }: CelestialLensZ
                       key={opt.iana}
                       type="button"
                       onClick={() => handleSelectZone(opt.iana)}
-                      className="w-full text-left px-2 py-1 rounded-md text-[11px] font-mono font-semibold text-obsidian-bg hover:bg-obsidian-bg hover:text-ivory transition-colors truncate"
+                      className="w-full flex items-center justify-between gap-2 text-left px-2 py-1 rounded-md text-[10px] font-mono font-semibold text-obsidian-bg hover:bg-obsidian-bg hover:text-ivory transition-colors"
                     >
-                      {opt.label}
+                      <span className="truncate">{opt.label}</span>
+                      {opt.offset && (
+                        <span className="text-[9px] opacity-75 shrink-0">{opt.offset}</span>
+                      )}
                     </button>
                   ))
                 ) : (

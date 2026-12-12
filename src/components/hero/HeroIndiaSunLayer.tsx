@@ -131,20 +131,6 @@ export function useIndiaCelestial() {
 export function HeroCelestialSky({ state }: { state: IndiaCelestialState | null }) {
   return (
     <div aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden">
-      <svg
-        viewBox="0 0 1000 600"
-        preserveAspectRatio="none"
-        className="absolute inset-0 w-full h-full opacity-25"
-        fill="none"
-      >
-        <path
-          d="M 120 384 A 380 276 0 0 1 880 384"
-          stroke="#FF6A00"
-          strokeWidth="0.9"
-          strokeDasharray="3 9"
-          strokeOpacity="0.42"
-        />
-      </svg>
 
       {state?.sun.visible && (
         <>
@@ -183,10 +169,10 @@ export function HeroCelestialSky({ state }: { state: IndiaCelestialState | null 
               left: `${state.moon.xPercent.toFixed(2)}%`,
               top: `${state.moon.yPercent.toFixed(2)}%`,
               opacity: state.moon.opacity,
-              width: '240px',
-              height: '240px',
+              width: '170px',
+              height: '170px',
               background:
-                'radial-gradient(circle, rgba(243, 232, 213, 0.22) 0%, rgba(185, 195, 220, 0.08) 42%, transparent 74%)',
+                'radial-gradient(circle, rgba(234, 239, 245, 0.14) 0%, rgba(201, 211, 223, 0.05) 36%, transparent 66%)',
             }}
           />
           <div
@@ -196,9 +182,9 @@ export function HeroCelestialSky({ state }: { state: IndiaCelestialState | null 
               top: `${state.moon.yPercent.toFixed(2)}%`,
               opacity: state.moon.opacity,
               background:
-                'radial-gradient(circle at 36% 36%, #FFFDF8 0%, #F3E8D5 48%, #C4BEB4 82%, #7D7A75 100%)',
+                'radial-gradient(circle at 38% 36%, #F7FAFD 0%, #EAEFF5 42%, #E2E6EB 70%, #C9D3DF 88%, #8FA0B5 100%)',
               boxShadow:
-                '0 0 22px rgba(243, 232, 213, 0.48), 0 0 48px rgba(243, 232, 213, 0.2)',
+                '0 0 14px rgba(234, 239, 245, 0.28), 0 0 30px rgba(201, 211, 223, 0.12)',
             }}
           />
         </>
@@ -268,7 +254,7 @@ function CelestialLensZone({ kind, body, state, onActiveChange }: CelestialLensZ
       <div
         aria-hidden={!isInside}
         className={`pointer-events-none absolute inset-0 rounded-2xl p-3.5 flex flex-col justify-end select-none ${
-          isMoon ? 'bg-ivory text-obsidian-bg' : 'bg-accent text-obsidian-bg'
+          isMoon ? 'bg-[#EAEFF5] text-obsidian-bg' : 'bg-accent text-obsidian-bg'
         }`}
         style={{
           clipPath: `circle(${isInside ? 115 : 0}px at ${maskPos.x}px ${maskPos.y}px)`,

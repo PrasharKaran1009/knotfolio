@@ -12,14 +12,39 @@ interface CloudPuff {
   hue: 'sharp-orange' | 'amber' | 'ember';
 }
 
+interface HeroCloudsLayerProps {
+  /** True when Sun is visible (day, dawn, dusk) */
+  sunVisible?: boolean;
+  /** Live Sun horizontal position (0..100%) */
+  sunXPercent?: number;
+  /** True when Moon is visible (night, dawn, dusk) */
+  moonVisible?: boolean;
+  /** Live Moon horizontal position (0..100%) */
+  moonXPercent?: number;
+}
+
 /**
- * Modular Sky Layer: Flowing sharp-orange & burnt-amber obsidian clouds drifting
- * smoothly across the sky over the volcanic mountain range.
+ * Modular Sky Layer: Flowing obsidian clouds drifting smoothly across the sky over
+ * the volcanic mountain range.
+ * - Day: Sharp Orange / Amber clouds.
+ * - Night: Milky Alabaster / Lunar Mist clouds.
+ * - Dawn & Dusk (dual sky): Each cloud dynamically morphs between Moonlit Pearl on the
+ *   Moon side and Electric Orange as it drifts toward the Sun side.
  * Lightweight 2D canvas (DPR <= 1.5), pauses automatically offscreen via IntersectionObserver,
  * and respects prefers-reduced-motion.
  */
-export default function HeroCloudsLayer() {
+export default function HeroCloudsLayer({
+  sunVisible = true,
+  sunXPercent = 50,
+  moonVisible = false,
+  moonXPercent = 50,
+}: HeroCloudsLayerProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const skyRef = useRef({ sunVisible, sunXPercent, moonVisible, moonXPercent });
+
+  useEffect(() => {
+    skyRef.current = { sunVisible, sunXPercent, moonVisible, moonXPercent };
+  }, [sunVisible, sunXPercent, moonVisible, moonXPercent]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -57,14 +82,40 @@ export default function HeroCloudsLayer() {
     resize();
     window.addEventListener('resize', resize, { passive: true });
 
-    const colorStops = {
-      'sharp-orange': ['rgba(255, 110, 12, ', 'rgba(220, 74, 0, '],
-      amber: ['rgba(255, 140, 32, ', 'rgba(180, 62, 8, '],
-      ember: ['rgba(205, 68, 0, ', 'rgba(95, 28, 4, '],
+    const dayRgb: Record<CloudPuff['hue'], [[number, number, number], [number, number, number]]> = {
+      'sharp-orange': [[255, 110, 12], [220, 74, 0]],
+      amber: [[255, 140, 32], [180, 62, 8]],
+      ember: [[205, 68, 0], [95, 28, 4]],
     };
+
+    // Night palette: Milky Alabaster (#E2E6EB), Lunar Mist (#C9D3DF), Atmospheric Haze (#8FA0B5)
+    const nightRgb: Record<CloudPuff['hue'], [[number, number, number], [number, number, number]]> = {
+      'sharp-orange': [[226, 230, 235], [201, 211, 223]],
+      amber: [[201, 211, 223], [143, 160, 181]],
+      ember: [[143, 160, 181], [72, 84, 102]],
+    };
+
+    const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+    const smoothstep = (x: number) => {
+      const c = Math.max(0, Math.min(1, x));
+      return c * c * (3 - 2 * c);
+    };
+
+    const mixRgb = (
+      a: [number, number, number],
+      b: [number, number, number],
+      t: number
+    ): string =>
+      `${Math.round(lerp(a[0], b[0], t))}, ${Math.round(lerp(a[1], b[1], t))}, ${Math.round(lerp(a[2], b[2], t))}`;
 
     const renderFrame = (ms: number) => {
       const t = ms * 0.001;
+      const { sunVisible: sVis, sunXPercent: sX, moonVisible: mVis, moonXPercent: mX } =
+        skyRef.current;
+      const dualSky = sVis && mVis;
+      const sunNorm = sX / 100;
+      const moonNorm = mX / 100;
+
       ctx.clearRect(0, 0, w, h);
 
       for (let i = 0; i < clouds.length; i++) {
@@ -76,14 +127,31 @@ export default function HeroCloudsLayer() {
         const rx = c.rx * w;
         const ry = c.ry * h;
 
+        // 0 = pure Day Orange (Sun side), 1 = pure Night Moonlit Pearl (Moon side)
+        let moonWeight = 0;
+        if (dualSky) {
+          const xNorm = cx / Math.max(1, w);
+          const dSun = Math.abs(xNorm - sunNorm);
+          const dMoon = Math.abs(xNorm - moonNorm);
+          moonWeight = smoothstep(dSun / (dSun + dMoon + 0.0001));
+        } else if (!sVis && mVis) {
+          moonWeight = 1;
+        }
+
+        const effectiveAlpha = c.alpha * lerp(1, 0.72, moonWeight);
+
         ctx.save();
         ctx.translate(cx, cy);
         ctx.scale(1, ry / rx);
 
-        const [inner, mid] = colorStops[c.hue];
+        const [dInner, dMid] = dayRgb[c.hue];
+        const [nInner, nMid] = nightRgb[c.hue];
+        const innerRgb = mixRgb(dInner, nInner, moonWeight);
+        const midRgb = mixRgb(dMid, nMid, moonWeight);
+
         const grad = ctx.createRadialGradient(0, rx * 0.12, rx * 0.05, 0, 0, rx);
-        grad.addColorStop(0, `${inner}${c.alpha.toFixed(3)})`);
-        grad.addColorStop(0.42, `${mid}${(c.alpha * 0.48).toFixed(3)})`);
+        grad.addColorStop(0, `rgba(${innerRgb}, ${effectiveAlpha.toFixed(3)})`);
+        grad.addColorStop(0.42, `rgba(${midRgb}, ${(effectiveAlpha * 0.48).toFixed(3)})`);
         grad.addColorStop(1, 'rgba(8, 8, 8, 0)');
 
         ctx.fillStyle = grad;
@@ -91,11 +159,16 @@ export default function HeroCloudsLayer() {
         ctx.arc(0, 0, rx, 0, Math.PI * 2);
         ctx.fill();
 
-        // Crisp illuminated underside ridge on each cloud bank
+        // Crisp illuminated underside ridge morphing cleanly between Solar Orange & Moonlit Pearl
+        const rimInner = mixRgb([255, 152, 48], [234, 239, 245], moonWeight);
+        const rimMid = mixRgb([255, 106, 0], [201, 211, 223], moonWeight);
         const rimGrad = ctx.createRadialGradient(0, rx * 0.24, rx * 0.02, 0, rx * 0.24, rx * 0.68);
-        rimGrad.addColorStop(0, `rgba(255, 152, 48, ${(c.alpha * 0.62).toFixed(3)})`);
-        rimGrad.addColorStop(0.5, `rgba(255, 106, 0, ${(c.alpha * 0.2).toFixed(3)})`);
-        rimGrad.addColorStop(1, 'rgba(255, 106, 0, 0)');
+        rimGrad.addColorStop(
+          0,
+          `rgba(${rimInner}, ${(effectiveAlpha * lerp(0.62, 0.56, moonWeight)).toFixed(3)})`
+        );
+        rimGrad.addColorStop(0.5, `rgba(${rimMid}, ${(effectiveAlpha * 0.2).toFixed(3)})`);
+        rimGrad.addColorStop(1, `rgba(${rimMid}, 0)`);
         ctx.fillStyle = rimGrad;
         ctx.beginPath();
         ctx.arc(0, rx * 0.22, rx * 0.68, 0, Math.PI * 2);

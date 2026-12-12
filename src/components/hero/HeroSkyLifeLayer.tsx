@@ -49,13 +49,23 @@ export default function HeroSkyLifeLayer({ showBirds, showStars }: HeroSkyLifeLa
     let w = 0;
     let h = 0;
 
-    // Deterministic upper-sky starfield
-    const stars: Star[] = Array.from({ length: 44 }, (_, i) => ({
-      x: ((i * 73 + 19) % 100) / 100,
-      y: ((i * 41 + 7) % 72) / 100,
-      r: i % 5 === 0 ? 1.5 : i % 2 === 0 ? 1.0 : 0.75,
-      phase: i * 0.9,
-      speed: 0.9 + (i % 4) * 0.45,
+    // Organic, non-linear seeded PRNG (Mulberry32) so stars scatter naturally with zero grid/line patterns
+    let seed = 0x5f3759df;
+    const nextRand = () => {
+      seed |= 0;
+      seed = (seed + 0x6d2b79f5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+
+    const stars: Star[] = Array.from({ length: 68 }, () => ({
+      x: 0.02 + nextRand() * 0.96,
+      // Weight slightly higher in the upper sky while keeping random depth down to the ridge
+      y: 0.03 + Math.pow(nextRand(), 1.18) * 0.72,
+      r: nextRand() > 0.86 ? 1.55 : nextRand() > 0.5 ? 1.0 : 0.65,
+      phase: nextRand() * Math.PI * 2,
+      speed: 0.65 + nextRand() * 1.6,
     }));
 
     const birds: Bird[] = [];
@@ -105,7 +115,7 @@ export default function HeroSkyLifeLayer({ showBirds, showStars }: HeroSkyLifeLa
           const twinkle = prefersReducedMotion
             ? 0.6
             : 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
-          ctx.fillStyle = `rgba(243, 232, 213, ${twinkle.toFixed(3)})`;
+          ctx.fillStyle = `rgba(234, 239, 245, ${twinkle.toFixed(3)})`;
           ctx.beginPath();
           ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
           ctx.fill();

@@ -104,8 +104,8 @@ export default function HeroWaterLayer({
       // Blend live solar/lunar X slightly toward center valley reflection
       const reflectX = w * (0.5 * 0.45 + (xPercent / 100) * 0.55);
 
-      const coreRgb = lunar ? '243, 232, 213' : '255, 168, 82';
-      const midRgb = lunar ? '190, 200, 220' : '255, 106, 0';
+      const coreRgb = lunar ? '234, 239, 245' : '255, 168, 82';
+      const midRgb = lunar ? '201, 211, 223' : '255, 106, 0';
 
       // 1. Authentic broken organic sun/moon ray reflection glints on flowing dark water
       for (const g of glints) {

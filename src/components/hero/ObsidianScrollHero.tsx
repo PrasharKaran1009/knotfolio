@@ -10,6 +10,7 @@ import HeroCloudsLayer from './HeroCloudsLayer';
 import HeroSkyLifeLayer from './HeroSkyLifeLayer';
 import HeroMountainsLayer from './HeroMountainsLayer';
 import HeroWaterLayer from './HeroWaterLayer';
+import HeroMountainMistLayer from './HeroMountainMistLayer';
 import HeroIntroReveal from './HeroIntroReveal';
 
 /**
@@ -22,6 +23,7 @@ import HeroIntroReveal from './HeroIntroReveal';
  */
 export default function ObsidianScrollHero() {
   const { state: celestialState, setFastTick } = useIndiaCelestial();
+  const isNight = Boolean(celestialState && !celestialState.sun.visible);
 
   const scrollToTarget = (id: string) => {
     const el = document.getElementById(id);
@@ -41,12 +43,17 @@ export default function ObsidianScrollHero() {
         <HeroCelestialSky state={celestialState} />
       </div>
 
-      {/* PLANE 0B (Sky): Flowing Sharp-Orange Clouds drifting over the volcanic peaks */}
+      {/* PLANE 0B (Sky): Flowing Clouds — Orange on Sun side, Moonlit Pearl on Moon side (morphs at Dawn/Dusk) */}
       <div
         aria-hidden="true"
         className="absolute inset-x-0 top-0 h-[68vh] pointer-events-none z-[6]"
       >
-        <HeroCloudsLayer />
+        <HeroCloudsLayer
+          sunVisible={celestialState ? celestialState.sun.visible : true}
+          sunXPercent={celestialState?.sun.xPercent ?? 50}
+          moonVisible={celestialState ? celestialState.moon.visible : false}
+          moonXPercent={celestialState?.moon.xPercent ?? 50}
+        />
       </div>
 
       {/* PLANE 0C (Sky Life): Random distant birds by day & twinkling stars at night/twilight */}
@@ -87,19 +94,32 @@ export default function ObsidianScrollHero() {
         />
       </div>
 
-      {/* CENTERED HERO COPY (Upside-Down Circular Orange Mask Reveal on Hover) */}
-      <HeroIntroReveal onExploreClick={() => scrollToTarget('thirdeye')} />
+      {/* PLANE 2B (Mountain Mist & Smoke): Low-lying valley mist subtly kissing bottom violet (below text z-40) */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 h-[34vh] pointer-events-none z-[25]"
+      >
+        <HeroMountainMistLayer
+          sunVisible={celestialState ? celestialState.sun.visible : true}
+          sunXPercent={celestialState?.sun.xPercent ?? 50}
+          moonVisible={celestialState ? celestialState.moon.visible : false}
+          moonXPercent={celestialState?.moon.xPercent ?? 50}
+        />
+      </div>
+
+      {/* CENTERED HERO COPY (Upside-Down Circular Mask Reveal on Hover) -> links to Section 01 */}
+      <HeroIntroReveal isNight={isNight} onExploreClick={() => scrollToTarget('crown')} />
 
       {/* FOREGROUND SUN/MOON CIRCULAR MASK REVEAL LENS (z-[46]) */}
       <HeroCelestialLens state={celestialState} onActiveChange={setFastTick} />
 
-      {/* SEAMLESS BOTTOM REFLECTION BLEED INTO SECTION 01 (VIOLET #B85CFF) */}
+      {/* SUBTLE BOTTOM REFLECTION KISS INTO SECTION 01 (VIOLET #B85CFF) */}
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-44 pointer-events-none z-30"
+        className="absolute inset-x-0 bottom-0 h-24 pointer-events-none z-30"
         style={{
           background:
-            'radial-gradient(ellipse 72% 95% at 50% 100%, rgba(184, 92, 255, 0.16) 0%, rgba(184, 92, 255, 0.05) 48%, transparent 78%)',
+            'radial-gradient(ellipse 68% 95% at 50% 100%, rgba(184, 92, 255, 0.10) 0%, rgba(184, 92, 255, 0.03) 48%, transparent 78%)',
         }}
       />
     </section>

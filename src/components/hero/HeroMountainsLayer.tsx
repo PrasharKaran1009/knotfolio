@@ -15,17 +15,17 @@ export default function HeroMountainsLayer({ isNight = false }: HeroMountainsLay
       <img
         src="/assets/obsidian/Isolated Mountain Lake Dock Scene.svg"
         alt=""
-        className="w-full h-full object-cover object-center select-none transition-[filter] duration-700"
+        className="w-full h-full object-cover object-[4%_60%] sm:object-center select-none transition-[filter] duration-700"
         style={{
           filter: isNight ? 'brightness(0.86) contrast(1.03)' : 'brightness(0.95)',
         }}
         draggable={false}
       />
 
-      {/* Targeted subtle lantern glare softener over the bottom-left dock posts (stronger at night) */}
+      {/* Targeted subtle lantern glare softener over the dock posts (wider on phone where dock fills lower frame) */}
       <div
         aria-hidden="true"
-        className="absolute left-0 bottom-[6%] w-[30%] h-[26%] pointer-events-none transition-opacity duration-700"
+        className="absolute left-0 bottom-[6%] w-[82%] sm:w-[30%] h-[24%] sm:h-[26%] pointer-events-none transition-opacity duration-700"
         style={{
           opacity: isNight ? 0.52 : 0.22,
           background:

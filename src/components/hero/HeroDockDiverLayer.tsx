@@ -50,16 +50,18 @@ export default function HeroDockDiverLayer({
     const puffs: SmokePuff[] = [];
 
     const spawnPuff = (seedProgress = 0): SmokePuff => {
+      const isNarrow = w < 360;
       const originX = w * (0.08 + Math.random() * 0.68);
       const originY = h * (0.48 + Math.random() * 0.36);
       const life = 4.2 + Math.random() * 3.8;
+      const scale = isNarrow ? 0.72 : 1;
       return {
         x: originX + seedProgress * 26,
         y: originY - seedProgress * 12,
-        vx: 5.5 + Math.random() * 6.5,
-        vy: -2.2 - Math.random() * 3.0,
-        radius: 14 + Math.random() * 14,
-        maxRadius: 44 + Math.random() * 36,
+        vx: (5.5 + Math.random() * 6.5) * scale,
+        vy: (-2.2 - Math.random() * 3.0) * scale,
+        radius: (14 + Math.random() * 14) * scale,
+        maxRadius: (44 + Math.random() * 36) * scale,
         age: seedProgress * life,
         life,
         peakAlpha: 0.14 + Math.random() * 0.10,
@@ -180,12 +182,12 @@ export default function HeroDockDiverLayer({
       {/* Continuous Flowing & Dissipating Bridge Mist/Smoke */}
       <canvas
         ref={canvasRef}
-        className="absolute left-0 bottom-0 w-[62%] sm:w-[40%] h-[32vh] block"
+        className="absolute left-0 bottom-0 w-[92%] sm:w-[40%] h-[28vh] sm:h-[32vh] block"
         style={{
           maskImage:
-            'radial-gradient(ellipse 88% 85% at 40% 62%, black 20%, rgba(0,0,0,0.65) 55%, transparent 92%)',
+            'radial-gradient(ellipse 88% 85% at 45% 62%, black 20%, rgba(0,0,0,0.65) 55%, transparent 92%)',
           WebkitMaskImage:
-            'radial-gradient(ellipse 88% 85% at 40% 62%, black 20%, rgba(0,0,0,0.65) 55%, transparent 92%)',
+            'radial-gradient(ellipse 88% 85% at 45% 62%, black 20%, rgba(0,0,0,0.65) 55%, transparent 92%)',
         }}
       />
     </div>

@@ -75,12 +75,34 @@ body {
   animation: scroll-cue-bob 2.2s ease-in-out infinite;
 }
 
+@keyframes float-hum-note {
+  0% {
+    transform: translate3d(0, 4px, 0) scale(0.7);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.82;
+  }
+  75% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(10px, -26px, 0) scale(1.05);
+    opacity: 0;
+  }
+}
+
+.animate-hum-note {
+  animation: float-hum-note 3.4s ease-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .animate-scroll-bob {
+  .animate-scroll-bob,
+  .animate-hum-note {
     animation: none !important;
   }
 }

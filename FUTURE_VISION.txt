@@ -1,0 +1,187 @@
+================================================================================
+KNOTFOLIO — FUTURE VISION & ARCHITECTURE MANUAL (PAGE 00 TO PAGE 07)
+================================================================================
+
+1. CORE CONCEPT & STORY
+--------------------------------------------------------------------------------
+Knotfolio evolves from a 7-section scroll portfolio into a continuous vertical
+expedition following ONE small chibi-style 2D diver travelling through two worlds:
+  - World A (Pages 00 - 04): Mountain Lake -> Surface -> Midwater -> Deepwater -> Wormhole
+  - World B (Pages 05 - 07): Reality Distortion -> Outer Space -> Rocky Planet -> Volcanic World
+
+The diver stays the single connecting thread throughout the journey: waiting on
+a yellow diving platform, jumping into the lake, swimming curiously, getting pulled
+into deep darkness, panicking at the wormhole, tumbling through reality distortion,
+floating unconscious in space, waking up, approaching a barren planet with two
+distant towers, and landing beside an erupting supervolcano.
+
+
+2. LOCKED VISUAL & PERFORMANCE RULES
+--------------------------------------------------------------------------------
+- Palette (Strict 60-30-10):
+  * 60% Background : Obsidian Black (#080808)
+  * 30% Ink        : Warm Ivory (#F3E8D5) & Slate (#9CA3AF / #A6A6A6)
+  * 10% Accent     : One active accent per page (never multiple competing accents)
+    - Page 00 (Hero)        : Electric Orange (#FF6A00) by day / Moonlit Pearl (#EAEFF5) at night
+    - Page 01 (Intro)       : Violet (#B85CFF)
+    - Page 02 (Foundations) : Indigo (#625BFF)
+    - Page 03 (Experience)  : Cyan (#27B9FF)
+    - Page 04 (Projects)    : Green (#31D879)
+    - Page 05 (Project Docs): Yellow (#FFD52A)
+    - Page 06 (Achievements): Orange (#FF8C24)
+    - Page 07 (Contact)     : Red (#FF3030)
+- Diver Color Rule:
+  * Suit & helmet are pale ivory / cool obsidian-grey (#F3E8D5 / #D0D0D0 / #181818)
+  * Only the visor glint & thruster flame take the active page's 10% accent color.
+- Performance Budget:
+  * Pure 2D frontend (No Three.js, no GLB 3D models, no heavy video loops).
+  * <= 500 KB per scene, < 1.5 MB total added payload, 60fps on midrange phones.
+  * Animate only compositor-safe properties (transform, opacity).
+  * Zero SVG <feGaussianBlur> filters on animated elements (use radial gradients).
+  * Lazy-load per-page scenes and pause offscreen canvases via IntersectionObserver.
+  * Respect `prefers-reduced-motion` and provide a lightweight fallback mode.
+
+
+3. PAGE-BY-PAGE CHOREOGRAPHY & CONTENT MAPPING
+--------------------------------------------------------------------------------
+[Page 00] The Entrance — Mountain Lake (Existing Hero + Diving Platform)
+  - Accent      : Solar (#FF6A00) / Lunar (#EAEFF5) + subtle yellow platform edge
+  - Environment : Existing sky-masked mountains, live IST/global Sun & Moon arc,
+                  drifting clouds, stars/birds, water reflections & mist.
+                  Added: small yellow wooden diving platform above the shoreline.
+  - Diver State : Idle on the platform (gentle leg swing, subtle head look).
+  - Transition  : Scroll-responsive jump -> splash ripple -> brief water-only
+                  transition frame (no diver, no platform) -> underwater entry.
+  - Navigation  : "Explore My Work ->" smooth-scrolls into dive; optional "Skip to
+                  Projects" jumps straight to Page 04; RightDotRail always works.
+
+[Page 01] Surface Water — Intro & Resume (Violet #B85CFF)
+  - Environment : Brightest underwater layer. Strong angled sun rays, gentle
+                  surface caustics, suspended micro-particles, shallow fish.
+  - Diver State : Swim / Explore (follows cursor subtly, looks toward elements,
+                  occasional micro thruster corrections, stays clear of text).
+  - Content     : Identity, engineering tenets, Resume PDF download, inline PDF
+                  preview toggle, copy email.
+
+[Page 02] Midwater — Foundations & Education (Indigo #625BFF)
+  - Environment : Dimmer water. Weak sun rays, darker submerged rock/kelp forms,
+                  midwater fish species, deeper particle drift.
+  - Diver State : Hover / Inspect (stabilizes, inspects suit/gear, thrusters idle).
+  - Visual Link : Diver gear mirrors foundations (tank = fundamentals, suit =
+                  discipline, helmet = problem-solving, thrusters = execution).
+  - Content     : BPIT B.Tech ECE record, skills breakdown, CS fundamentals
+                  (DSA, DBMS, OS, CN).
+
+[Page 03] Deepwater — Experience (Cyan #27B9FF)
+  - Environment : Sunlight is GONE. Near-black abyss, subtle downward particle &
+                  creature drift, bioluminescent deepwater silhouettes.
+                  At the very bottom: a tiny, unexplained distant light beacon.
+  - Diver State : Curious / Downward Look (rotates helmet toward the mysterious
+                  light at the bottom; slight downward drift physics).
+  - Content     : Appy Pie LLP — AI Research Intern (responsibilities, stack,
+                  measurable outcomes).
+
+[Page 04] The Wormhole — Project Showcase (Green #31D879)
+  - Environment : The distant light is revealed as an enormous spiralling green
+                  wormhole pulling water, particles, and silhouettes inward.
+  - Diver State : Panic & Resistance (turns upward, thrusters fire downward at
+                  increasing power, struggles against the pull while user reads).
+  - Content     : 4 Flagship Projects (3D-Eval-Engine, Prompt Shield, Emagine,
+                  KSquare) + optional concise narration toggle.
+  - Exit        : Reality Distortion Transition (2-3s, skippable) — rings stretch
+                  into a tunnel, diver tumbles, accent shifts Green -> Yellow.
+
+[Page 05] Emergence — Project Documentation (Yellow #FFD52A)
+  - Environment : Quiet, distraction-free outer space. Sparse stars, a few
+                  drifting water droplets, and the wormhole shrinking/receding at
+                  the top of the viewport.
+  - Diver State : Unconscious weightless drift (slow rotation, zero thrusters,
+                  ultra-low damping 0.995). Wakes up on "Continue" or section end.
+  - Content     : Tabbed technical docs (architecture, data flow, stack,
+                  decisions, challenges, results, repo/demo links).
+
+[Page 06] Planet Approach — Achievements (Orange #FF8C24)
+  - Environment : Deep space + barren rocky planet silhouette with orange rim
+                  light & tiny distant civilization structures growing slowly.
+  - Diver State : Idle / Look (hovering calmly, watching the approaching planet).
+  - Content     : 5x Hackathon podiums, LOGICX Hardware Design 3rd place,
+                  LeetCode & open-source milestones.
+
+[Page 07] Volcanic World — Contact (Red #FF3030)
+  - Environment : Rocky volcanic ground, two tall ruined towers on opposite
+                  sides, erupting supervolcano silhouette, glowing magma cracks,
+                  rising smoke & ash canvas particles.
+  - Diver State : Land & Stand (controlled thruster descent, gravity enabled,
+                  lands cleanly near foreground while volcano glows behind).
+  - Content     : Availability status, copyable email/phone, GitHub, LinkedIn,
+                  LeetCode, and direct mailto composer.
+
+
+4. RECOMMENDED FOLDER ORGANIZATION (7 SCENE FOLDERS + SHARED RIG)
+--------------------------------------------------------------------------------
+src/components/journey/
+  diver/
+    DiverCharacter.tsx        # Reusable chibi diver SVG/GSAP (or Rive) rig
+    useDiverEngine.ts         # Plain JS rAF physics (x, y, vx, vy, drag/throw)
+    JourneyContext.tsx        # Shared active page, locked state, lite mode
+  shared/
+    MarineLifeLayer.tsx       # Parameterized 5-species fish/creature spawner
+    SunRaysLayer.tsx          # Parameterized angled underwater light rays
+    WormholeVortex.tsx        # Reusable vortex (beacon / full / receding)
+  scenes/
+    page-00-entrance/         # Yellow diving platform + scroll jump + splash
+    page-01-surface/          # Violet surface water + strong rays + shallow fish
+    page-02-midwater/         # Indigo midwater + weak rays + kelp/rocks
+    page-03-deepwater/        # Cyan abyss + bioluminescent silhouettes + beacon
+    page-04-wormhole/         # Green vortex + pull particles + distortion seq
+    page-05-space/            # Yellow calm space + receding wormhole + droplets
+    page-06-planet/           # Orange rim-lit rocky planet + distant structures
+    page-07-volcano/          # Red supervolcano + twin towers + ash/smoke
+
+
+5. REUSABLE PARAMETERIZED COMPONENTS SPEC
+--------------------------------------------------------------------------------
+1) MarineLifeLayer (5 distinct species, reusable across Pages 01 - 04):
+   - Species 1: "minnow"  (small darting schooling fish)
+   - Species 2: "koi"     (graceful curved body with flowing tail)
+   - Species 3: "ray"     (wide manta/stingray glider for mid/deep water)
+   - Species 4: "jelly"   (pulsing translucent jellyfish with trailing tentacles)
+   - Species 5: "abyssal" (elongated deep-sea silhouette with faint bioluminescent lure)
+   - Props: species[], count, sizeRange [min, max], opacityRange, speed,
+            accentColor, downwardDrift (for Page 03/04 pull).
+
+2) SunRaysLayer (reusable across Pages 01 & 02):
+   - Props: color, intensity (strong on Page 01, subtle on Page 02), rayCount,
+            angleDeg, swaySpeed. Pure CSS/radial-gradient beams (zero blur filter).
+
+3) WormholeVortex (reusable across Pages 03, 04 & 05):
+   - Mode "beacon"   : Tiny distant pulsing glow at bottom of Page 03.
+   - Mode "full"     : Large rotating concentric rings + pull distortion on Page 04.
+   - Mode "receding" : Shrinking/fading portal at top of Page 05 space scene.
+   - Props: mode, color, spinSpeed, size, pullStrength.
+
+4) DiverCharacter (Hero Component — 11 States + Dynamic Thruster System):
+   - States: idle | swim | thrust | look | panic | grabbed | thrown |
+             tumble | unconscious | wake | land
+   - Built with layered SVG + GSAP (already installed, ~0 KB extra runtime,
+     instant dynamic accent tinting, fake-3D visor shift, pointer drag & throw)
+     behind a clean interface so a .riv file can optionally drop in later.
+   - Articulated Layers:
+     * Back Pack   : Oxygen tank + twin articulated thruster nozzles.
+     * Thrusters   : Dual layered radial-gradient flames (ivory-hot inner core
+                     + outer plasma cone tinted dynamically to the active page's
+                     10% accent color, plus micro bubble/spark wake).
+     * Torso/Limbs : Compact rounded ivory/charcoal suit, hinged arms & fins.
+     * Helmet      : Oversized chibi dome (~38% height) with fake-3D visor shift.
+   - Thruster Flame Behavior & Color Per Page:
+     * Page 00 (Hero)        : OFF (idle) / micro pulse on jump
+                               (#FF6A00 Solar Day / #EAEFF5 Lunar Night)
+     * Page 01 (Surface)     : Low micro-corrections (Violet #B85CFF)
+     * Page 02 (Midwater)    : Mostly idle, brief hover stabilizer (Indigo #625BFF)
+     * Page 03 (Deepwater)   : Gentle downward curiosity burn (Cyan #27B9FF)
+     * Page 04 (Wormhole)    : MAX panic overdrive flaring downward (Green #31D879)
+     * Transition (Tunnel)   : Erratic sputter while tumbling (Green -> Yellow)
+     * Page 05 (Space)       : OFF while unconscious -> reignites on wake (Yellow #FFD52A)
+     * Page 06 (Planet)      : Calm cruising bursts (Orange #FF8C24)
+     * Page 07 (Volcano)     : Controlled retro-braking flare -> OFF on touch-down (Red #FF3030)
+================================================================================

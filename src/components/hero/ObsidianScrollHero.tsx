@@ -11,6 +11,7 @@ import HeroSkyLifeLayer from './HeroSkyLifeLayer';
 import HeroMountainsLayer from './HeroMountainsLayer';
 import HeroWaterLayer from './HeroWaterLayer';
 import HeroMountainMistLayer from './HeroMountainMistLayer';
+import HeroDockDiverLayer from './HeroDockDiverLayer';
 import HeroIntroReveal from './HeroIntroReveal';
 
 /**
@@ -23,6 +24,7 @@ import HeroIntroReveal from './HeroIntroReveal';
  */
 export default function ObsidianScrollHero() {
   const { state: celestialState, setFastTick } = useIndiaCelestial();
+  const isNight = Boolean(celestialState && !celestialState.sun.visible);
 
   const scrollToTarget = (id: string) => {
     const el = document.getElementById(id);
@@ -75,7 +77,7 @@ export default function ObsidianScrollHero() {
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none z-10"
       >
-        <HeroMountainsLayer />
+        <HeroMountainsLayer isNight={isNight} />
       </div>
 
       {/* PLANE 2 (Water Basin): Strictly below shoreline — live sun/moon reflection + interactive hover ripples */}
@@ -111,6 +113,9 @@ export default function ObsidianScrollHero() {
           />
         </div>
       )}
+
+      {/* PLANE 3 (Dock Atmosphere): Flowing/dissipating Day/Night bridge mist */}
+      <HeroDockDiverLayer isNight={isNight} />
 
       {/* CENTERED HERO COPY (Upside-Down Circular Mask Reveal on Hover) -> links to Section 01 */}
       <HeroIntroReveal onExploreClick={() => scrollToTarget('crown')} />

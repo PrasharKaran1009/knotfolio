@@ -47,10 +47,26 @@ export default function GlobalJourneyDiver() {
   const activeIdRef = useRef<ChakraId | null>(activeId);
   const prevActiveIdRef = useRef<ChakraId | null>(null);
   const phaseRef = useRef<JourneyPhase>(phase);
+  const interactionRef = useRef<'free' | 'grabbed' | 'thrown'>(interaction);
 
   useEffect(() => {
     phaseRef.current = phase;
   }, [phase]);
+
+  useEffect(() => {
+    interactionRef.current = interaction;
+  }, [interaction]);
+
+  // Mount-only: guarantee every full page refresh starts cleanly at the Page 00 Homepage
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    if (window.location.hash) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+  }, []);
 
   const sRef = useRef({
     x: 260,
@@ -100,10 +116,10 @@ export default function GlobalJourneyDiver() {
       if (prev === 'heart' || phaseRef.current === 'suction' || prev === null) {
         s.x = vw * 0.5;
         s.y = vh * 0.12;
-        s.vx = -1.6;
-        s.vy = 1.15;
+        s.vx = -0.75;
+        s.vy = 0.5;
         s.angle = -92; // true horizontal lying-down posture in zero-G
-        s.angVel = 0.18;
+        s.angVel = 0.1;
       }
       setPhase('unconscious');
       setThrustPower(0);
@@ -113,7 +129,7 @@ export default function GlobalJourneyDiver() {
       if (prev === 'solar' || prev === null) {
         s.x = Math.min(s.x, vw * 0.24);
         s.y = vh * 0.44;
-        s.vx = 0.65;
+        s.vx = 0.35;
         s.vy = 0;
       }
       if (phaseRef.current === 'unconscious') {
@@ -199,7 +215,7 @@ export default function GlobalJourneyDiver() {
       // Standard thruster dive-down animation for Pages 01->02, 02->03, 03->04, 06->07
       s.scrollDir = 1;
       s.scrollBoostEndMs = performance.now() + 520;
-      s.vy += 3.2;
+      s.vy += 1.8;
       setScrollThrustDir(1);
       setThrustPower(0.84);
       scrollToNext();
@@ -219,9 +235,9 @@ export default function GlobalJourneyDiver() {
         s.isActive = true;
         s.x = computePlungeScreenX();
         s.y = Math.min(130, vh * 0.15);
-        s.vx = 0.6;
-        s.vy = prefersReducedMotion ? 0 : 6.4;
-        s.angle = prefersReducedMotion ? 0 : 30;
+        s.vx = 0.35;
+        s.vy = prefersReducedMotion ? 0 : 3.2;
+        s.angle = prefersReducedMotion ? 0 : 24;
         s.angVel = 0;
         s.scale = 1;
         setVisible(true);
@@ -251,7 +267,7 @@ export default function GlobalJourneyDiver() {
         const dir: 1 | -1 = deltaY > 0 ? 1 : -1;
         s.scrollDir = dir;
         s.scrollBoostEndMs = performance.now() + 260;
-        s.vy += Math.max(-2.2, Math.min(2.2, deltaY * 0.025));
+        s.vy += Math.max(-1.2, Math.min(1.2, deltaY * 0.012));
         setScrollThrustDir(dir);
         setThrustPower(0.78);
       }
@@ -313,10 +329,10 @@ export default function GlobalJourneyDiver() {
               // Immediately spit straight out of the connected top-center mouth on Page 05!
               s.x = vw * 0.5;
               s.y = vh * 0.12;
-              s.vx = -1.6;
-              s.vy = 1.15;
+              s.vx = -0.75;
+              s.vy = 0.5;
               s.angle = -92;
-              s.angVel = 0.18;
+              s.angVel = 0.1;
               setPhase('unconscious');
               setThrustPower(0);
             }
@@ -433,17 +449,16 @@ export default function GlobalJourneyDiver() {
               }
             }
           } else if (isPlanet) {
-            // PAGE 06 PLANET APPROACH: Horizontal space cruise slowly advancing toward the distant rocky planet on the right
+            // PAGE 06 PLANET APPROACH: Gentle slow horizontal space cruise toward the distant rocky planet
             const targetPlanetX = vw * 0.72;
-            const targetPlanetY = vh * 0.50 + Math.sin(t * 0.7) * 18;
+            const targetPlanetY = vh * 0.50 + Math.sin(t * 0.55) * 14;
             const dx = targetPlanetX - s.x;
             const dy = targetPlanetY - s.y;
 
-            // Steady slow horizontal cruise toward planet (respects user drag, gently resumes heading toward planet)
-            s.vx += Math.max(-0.04, Math.min(0.055, dx * 0.00045));
-            s.vy += Math.max(-0.035, Math.min(0.035, dy * 0.0008));
-            s.vx *= 0.965;
-            s.vy *= 0.965;
+            s.vx += Math.max(-0.022, Math.min(0.026, dx * 0.00024));
+            s.vy += Math.max(-0.018, Math.min(0.018, dy * 0.00045));
+            s.vx *= 0.968;
+            s.vy *= 0.968;
             s.x = Math.max(58, Math.min(vw - 88, s.x + s.vx));
             s.y = Math.max(78, Math.min(vh - 96, s.y + s.vy));
             s.scale = 1;
@@ -452,21 +467,20 @@ export default function GlobalJourneyDiver() {
               s.facing = 1;
               setFacing(1);
             }
-            // True horizontal Superman/cruising flight posture (~82° forward)
-            targetAngle = 82 + Math.sin(t * 0.9) * 5;
-            const cruiseThrust = 0.48 + Math.sin(t * 2.1) * 0.12;
+            targetAngle = 82 + Math.sin(t * 0.75) * 4;
+            const cruiseThrust = 0.44 + Math.sin(t * 1.8) * 0.1;
             setThrustPower((prev) => (Math.abs(prev - cruiseThrust) > 0.06 ? cruiseThrust : prev));
           } else {
-            // Pages 01-03 (Water)
-            const wanderX = Math.sin(t * 0.42) * 0.085 + Math.cos(t * 0.23) * 0.035;
-            const wanderY = Math.cos(t * 0.52) * 0.045 + (isDeepwater ? 0.025 : 0);
+            // Pages 01-03 (Water) — calm, unhurried underwater gliding with full freedom
+            const wanderX = Math.sin(t * 0.32) * 0.036 + Math.cos(t * 0.18) * 0.016;
+            const wanderY = Math.cos(t * 0.38) * 0.022 + (isDeepwater ? 0.014 : 0);
 
             s.vx += wanderX;
             s.vy += wanderY;
             s.vx *= 0.968;
             s.vy *= 0.968;
 
-            const maxSpd = 15;
+            const maxSpd = 7.5;
             const spd = Math.hypot(s.vx, s.vy);
             if (spd > maxSpd) {
               s.vx = (s.vx / spd) * maxSpd;
@@ -477,34 +491,34 @@ export default function GlobalJourneyDiver() {
             s.y += s.vy;
             s.scale = 1;
 
-            const padX = 58;
-            const padTop = 76;
-            const padBottom = 86;
+            const padX = 52;
+            const padTop = 64;
+            const padBottom = 72;
             if (s.x < padX) {
               s.x = padX;
-              s.vx = Math.abs(s.vx) * 0.58 + 0.35;
+              s.vx = Math.abs(s.vx) * 0.55 + 0.18;
             } else if (s.x > vw - padX) {
               s.x = vw - padX;
-              s.vx = -Math.abs(s.vx) * 0.58 - 0.35;
+              s.vx = -Math.abs(s.vx) * 0.55 - 0.18;
             }
             if (s.y < padTop) {
               s.y = padTop;
-              s.vy = Math.abs(s.vy) * 0.55 + 0.25;
+              s.vy = Math.abs(s.vy) * 0.52 + 0.14;
             } else if (s.y > vh - padBottom) {
               s.y = vh - padBottom;
-              s.vy = -Math.abs(s.vy) * 0.55 - 0.25;
+              s.vy = -Math.abs(s.vy) * 0.52 - 0.14;
             }
 
             if (isScrollBoosting) {
               targetAngle = s.scrollDir === 1 ? s.facing * 42 : -s.facing * 26;
             } else {
               const curiousDeepTilt = isDeepwater ? s.facing * 12 : 0;
-              const bankFromVx = Math.max(-85, Math.min(85, s.vx * 11.5));
-              const pitchFromVy = Math.max(-35, Math.min(40, s.vy * 5.0 * s.facing));
+              const bankFromVx = Math.max(-85, Math.min(85, s.vx * 16));
+              const pitchFromVy = Math.max(-35, Math.min(40, s.vy * 6.5 * s.facing));
               targetAngle = Math.max(-88, Math.min(88, curiousDeepTilt + bankFromVx + pitchFromVy));
             }
 
-            if (Math.abs(s.vx) > 0.45) {
+            if (Math.abs(s.vx) > 0.3) {
               const nextFacing: 1 | -1 = s.vx > 0 ? 1 : -1;
               if (nextFacing !== s.facing) {
                 s.facing = nextFacing;
@@ -513,11 +527,11 @@ export default function GlobalJourneyDiver() {
             }
 
             if (!isScrollBoosting) {
-              const nextThrust = spd > 4.2 ? Math.min(0.84, (spd - 4.0) * 0.14) : 0;
+              const nextThrust = spd > 3.2 ? Math.min(0.75, (spd - 3.0) * 0.16) : 0;
               setThrustPower((prev) => (Math.abs(prev - nextThrust) > 0.06 ? nextThrust : prev));
             }
 
-            if (spd < 0.75 && interaction === 'thrown') {
+            if (spd < 0.65 && interactionRef.current === 'thrown') {
               setInteraction('free');
             }
           }
@@ -546,17 +560,8 @@ export default function GlobalJourneyDiver() {
       setLookX(Math.max(-1, Math.min(1, relX)));
     };
 
-    // Guarantee every full page refresh starts cleanly at the Page 00 Homepage
-    if ('scrollRestoration' in window.history) {
-      window.history.scrollRestoration = 'manual';
-    }
-    if (window.location.hash) {
-      window.history.replaceState(null, '', window.location.pathname + window.location.search);
-    }
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
-
     syncSize();
-    sRef.current.lastScrollY = 0;
+    sRef.current.lastScrollY = window.scrollY;
     onScroll();
     rafId = window.requestAnimationFrame(tick);
 
@@ -572,7 +577,7 @@ export default function GlobalJourneyDiver() {
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('knotfolio:advance-section', onAdvanceSection);
     };
-  }, [interaction]);
+  }, []);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (phaseRef.current === 'suction') return;
@@ -593,8 +598,8 @@ export default function GlobalJourneyDiver() {
     const dy = e.clientY - sRef.current.lastPy;
     sRef.current.x += dx;
     sRef.current.y += dy;
-    sRef.current.vx = dx * 0.85;
-    sRef.current.vy = dy * 0.85;
+    sRef.current.vx = dx * 0.45;
+    sRef.current.vy = dy * 0.45;
     sRef.current.lastPx = e.clientX;
     sRef.current.lastPy = e.clientY;
     if (Math.abs(dx) > 1.2) {

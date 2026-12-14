@@ -4,6 +4,7 @@ import { loadPortfolioContent } from '@/lib/content';
 import BrandMark from '@/components/BrandMark';
 import RightDotRail from '@/components/RightDotRail';
 import ObsidianScrollHero from '@/components/hero/ObsidianScrollHero';
+import GlobalJourneyDiver from '@/components/journey/GlobalJourneyDiver';
 import ChakraSectionShell from '@/components/sections/ChakraSectionShell';
 
 export default function HomePage() {
@@ -17,6 +18,9 @@ export default function HomePage() {
       {/* Persistent Right-Edge Vertical 7-Dot Rail (Desktop) & Bottom Bar (Mobile) */}
       <RightDotRail />
 
+      {/* Single Persistent Viewport Diver across Pages 01 -> 07 (never disappears between sections) */}
+      <GlobalJourneyDiver />
+
       {/* Single Full-Viewport Surface Hero (100svh) */}
       <ObsidianScrollHero />
 
@@ -26,6 +30,8 @@ export default function HomePage() {
           key={chakra.id}
           chakra={chakra}
           nextColor={CHAKRAS[idx + 1]?.color}
+          nextId={CHAKRAS[idx + 1]?.id}
+          nextLabel={CHAKRAS[idx + 1]?.sectionTitle}
           content={content}
         />
       ))}

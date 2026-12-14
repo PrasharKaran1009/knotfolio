@@ -47,6 +47,7 @@ html {
   padding: 0;
   background-color: var(--color-background);
   scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
 }
 
 body {
@@ -58,6 +59,25 @@ body {
   color: var(--color-text-primary);
   font-family: var(--font-primary);
   overflow-x: clip;
+}
+
+/* Subtle thin scrollbar for dense desktop sections locked to 100svh */
+.section-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(243, 232, 213, 0.16) transparent;
+}
+
+.section-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.section-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.section-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(243, 232, 213, 0.16);
+  border-radius: 9999px;
 }
 
 /* Pure Compositor-Thread Animations (CPU/iGPU Safe) */
@@ -96,13 +116,85 @@ body {
   animation: float-hum-note 3.4s ease-out infinite;
 }
 
+@keyframes ray-sway {
+  0%,
+  100% {
+    transform: translate3d(-1.5%, 0, 0) skewX(-1deg);
+  }
+  50% {
+    transform: translate3d(1.5%, 0, 0) skewX(1deg);
+  }
+}
+
+.animate-ray-sway {
+  animation: ray-sway 11s ease-in-out infinite;
+}
+
+@keyframes flora-sway {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+.animate-flora-sway {
+  animation: flora-sway 6.5s ease-in-out infinite;
+}
+
+@keyframes panic-pop {
+  0% {
+    transform: translate3d(0, 4px, 0) scale(0.6);
+    opacity: 0;
+  }
+  20% {
+    transform: translate3d(-2px, -6px, 0) scale(1.15);
+    opacity: 0.95;
+  }
+  55% {
+    transform: translate3d(2px, -14px, 0) scale(1.0);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(0, -24px, 0) scale(0.8);
+    opacity: 0;
+  }
+}
+
+.animate-panic-pop {
+  animation: panic-pop 1.35s ease-out infinite;
+}
+
+@keyframes planet-approach {
+  0% {
+    transform: translate3d(0, -50%, 0) scale(0.82);
+  }
+  50% {
+    transform: translate3d(-10px, -50%, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0) scale(0.82);
+  }
+}
+
+.animate-planet-approach {
+  animation: planet-approach 22s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+    scroll-snap-type: none;
   }
 
   .animate-scroll-bob,
-  .animate-hum-note {
+  .animate-hum-note,
+  .animate-ray-sway,
+  .animate-flora-sway,
+  .animate-panic-pop,
+  .animate-planet-approach {
     animation: none !important;
   }
 }

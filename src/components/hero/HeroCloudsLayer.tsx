@@ -178,9 +178,14 @@ export default function HeroCloudsLayer({
       }
     };
 
+    let lastRenderMs = 0;
+
     const loop = (ms: number) => {
       if (!isVisible) return;
-      renderFrame(ms);
+      if (ms - lastRenderMs >= 32) {
+        lastRenderMs = ms;
+        renderFrame(ms);
+      }
       rafId = window.requestAnimationFrame(loop);
     };
 

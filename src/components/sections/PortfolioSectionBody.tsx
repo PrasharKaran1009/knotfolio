@@ -46,13 +46,13 @@ function IntroResumeBody({ color, glowColor, content }: SectionBodyProps) {
   const [showPdf, setShowPdf] = useState(false);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* Identity + Resume Fast-Action Card */}
       <div
-        className="p-6 sm:p-8 rounded-[20px] border bg-obsidian-surface shadow-[0_12px_40px_rgba(0,0,0,0.35)]"
+        className="p-5 sm:p-6 rounded-[20px] border bg-obsidian-surface shadow-[0_12px_40px_rgba(0,0,0,0.35)]"
         style={{ borderColor: `${color}40`, boxShadow: `0 0 42px -24px ${glowColor}` }}
       >
-        <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono text-ink-secondary mb-5">
+        <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-ink-secondary mb-3.5">
           <span
             className="px-3 py-1 rounded-full border bg-obsidian-elevated font-semibold"
             style={{ borderColor: `${color}55`, color }}
@@ -157,19 +157,19 @@ function IntroResumeBody({ color, glowColor, content }: SectionBodyProps) {
       </div>
 
       {/* 3 Core Engineering Tenets */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
         {PROFILE.principles.map((tenet) => (
           <div
             key={tenet.number}
-            className="p-6 rounded-[20px] border border-obsidian-border bg-obsidian-surface hover:bg-obsidian-elevated/80 transition-colors"
+            className="p-4 sm:p-5 rounded-[18px] border border-obsidian-border bg-obsidian-surface hover:bg-obsidian-elevated/80 transition-colors"
           >
-            <span className="block text-xs font-mono font-bold mb-3" style={{ color }}>
+            <span className="block text-xs font-mono font-bold mb-2" style={{ color }}>
               {tenet.number}
             </span>
-            <h3 className="text-lg font-display font-semibold text-ivory mb-2">
+            <h3 className="text-base font-display font-semibold text-ivory mb-1.5">
               {tenet.title}
             </h3>
-            <p className="text-sm font-sans text-ink-secondary leading-relaxed">
+            <p className="text-xs sm:text-sm font-sans text-ink-secondary leading-relaxed">
               {tenet.description}
             </p>
           </div>
@@ -186,20 +186,20 @@ function ProjectShowcaseBody({ color, glowColor, content }: SectionBodyProps) {
   const { projects: PROJECTS } = content;
   const openProjectDocs = (slug: string) => {
     window.dispatchEvent(new CustomEvent('knotfolio:select-doc', { detail: slug }));
-    const el = document.getElementById('throat');
+    const el = document.getElementById('solar');
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
       {PROJECTS.map((project, idx) => (
         <article
           key={project.slug}
-          className="p-6 sm:p-7 rounded-[20px] border border-obsidian-border bg-obsidian-surface hover:border-ivory/25 transition-all flex flex-col justify-between shadow-[0_12px_40px_rgba(0,0,0,0.35)]"
+          className="p-4 sm:p-5 rounded-[18px] border border-obsidian-border bg-obsidian-surface hover:border-ivory/25 transition-all flex flex-col justify-between shadow-[0_12px_40px_rgba(0,0,0,0.35)]"
           style={{ boxShadow: `0 12px 36px -22px ${glowColor}` }}
         >
           <div>
-            <div className="flex items-center justify-between gap-2 mb-3">
+            <div className="flex items-center justify-between gap-2 mb-2">
               <span
                 className="text-[11px] font-mono uppercase tracking-widest px-2.5 py-0.5 rounded-lg border"
                 style={{ borderColor: `${color}55`, color }}
@@ -209,26 +209,26 @@ function ProjectShowcaseBody({ color, glowColor, content }: SectionBodyProps) {
               <span className="text-xs font-mono text-ink-muted">{project.year}</span>
             </div>
 
-            <h3 className="text-2xl font-display font-bold text-ivory">{project.title}</h3>
-            <p className="text-xs sm:text-sm font-mono text-ink-secondary mt-1">
+            <h3 className="text-xl font-display font-bold text-ivory">{project.title}</h3>
+            <p className="text-xs font-mono text-ink-secondary mt-0.5">
               {project.subtitle}
             </p>
 
-            <p className="text-sm font-sans text-ink-soft leading-relaxed mt-4">
+            <p className="text-xs sm:text-sm font-sans text-ink-soft leading-relaxed mt-2.5">
               {project.summary}
             </p>
 
             {/* Key Metrics */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 my-5">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 my-3">
               {project.metrics.map((m) => (
                 <div
                   key={m.label}
-                  className="p-3 rounded-xl border border-obsidian-border bg-obsidian-elevated/70"
+                  className="p-2.5 rounded-xl border border-obsidian-border bg-obsidian-elevated/70"
                 >
                   <span className="block text-[9px] font-mono uppercase tracking-wider text-ink-muted truncate">
                     {m.label}
                   </span>
-                  <span className="block text-xs sm:text-sm font-display font-semibold text-ivory mt-0.5 truncate">
+                  <span className="block text-xs font-display font-semibold text-ivory mt-0.5 truncate">
                     {m.value}
                   </span>
                 </div>
@@ -236,11 +236,11 @@ function ProjectShowcaseBody({ color, glowColor, content }: SectionBodyProps) {
             </div>
 
             {/* Tech Tags */}
-            <div className="flex flex-wrap gap-1.5 mb-6">
+            <div className="flex flex-wrap gap-1.5 mb-3.5">
               {project.technologies.map((tech) => (
                 <span
                   key={tech}
-                  className="px-2.5 py-1 rounded-lg border border-obsidian-border bg-obsidian-bg text-[11px] font-mono text-ink-soft"
+                  className="px-2 py-0.5 rounded-lg border border-obsidian-border bg-obsidian-bg text-[10px] font-mono text-ink-soft"
                 >
                   {tech}
                 </span>
@@ -249,7 +249,7 @@ function ProjectShowcaseBody({ color, glowColor, content }: SectionBodyProps) {
           </div>
 
           {/* Card Footer Actions */}
-          <div className="flex flex-wrap items-center justify-between gap-2.5 pt-4 border-t border-obsidian-border/80">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-obsidian-border/80">
             <div className="flex flex-wrap items-center gap-2">
               {project.liveUrl && (
                 <a
@@ -671,10 +671,10 @@ function FoundationsBody({ color, glowColor, content }: SectionBodyProps) {
       : SKILLS.filter((s) => s.category === activeCategory);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* Education Card */}
       <div
-        className="p-6 sm:p-7 rounded-[20px] border bg-obsidian-surface flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        className="p-5 rounded-[18px] border bg-obsidian-surface flex flex-col sm:flex-row sm:items-center justify-between gap-3"
         style={{ borderColor: `${color}45`, boxShadow: `0 0 42px -24px ${glowColor}` }}
       >
         <div className="flex items-start gap-4">
@@ -1034,15 +1034,15 @@ export default function PortfolioSectionBody({
     case 'crown':
       return <IntroResumeBody color={color} glowColor={glowColor} content={content} />;
     case 'thirdeye':
-      return <ProjectShowcaseBody color={color} glowColor={glowColor} content={content} />;
-    case 'throat':
-      return <ProjectDocsBody color={color} glowColor={glowColor} content={content} />;
-    case 'heart':
-      return <ExperienceBody color={color} glowColor={glowColor} content={content} />;
-    case 'solar':
-      return <AchievementsBody color={color} glowColor={glowColor} content={content} />;
-    case 'sacral':
       return <FoundationsBody color={color} glowColor={glowColor} content={content} />;
+    case 'throat':
+      return <ExperienceBody color={color} glowColor={glowColor} content={content} />;
+    case 'heart':
+      return <ProjectShowcaseBody color={color} glowColor={glowColor} content={content} />;
+    case 'solar':
+      return <ProjectDocsBody color={color} glowColor={glowColor} content={content} />;
+    case 'sacral':
+      return <AchievementsBody color={color} glowColor={glowColor} content={content} />;
     case 'root':
       return <ContactBody color={color} glowColor={glowColor} content={content} />;
   }

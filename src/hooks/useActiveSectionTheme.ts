@@ -31,34 +31,60 @@ export function useActiveSectionTheme(): {
     );
     if (sections.length === 0) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+    let rafId = 0;
 
-        if (visible.length > 0) {
-          setActiveId(visible[0].target.id as ChakraId);
-        }
-      },
-      {
-        rootMargin: '-28% 0px -45% 0px',
-        threshold: [0.15, 0.35, 0.6],
+    const computeActive = () => {
+      rafId = 0;
+      const vh = window.innerHeight || 800;
+
+      // Still on Page 00 (Hero)
+      if (window.scrollY < vh * 0.55) {
+        setActiveId((prev) => (prev !== null ? null : prev));
+        return;
       }
-    );
 
-    sections.forEach((sec) => observer.observe(sec));
+      const probeY = vh * 0.48;
+      let matched: ChakraId | null = null;
 
-    const handleScrollTop = () => {
-      if (window.scrollY < window.innerHeight * 0.65) {
-        setActiveId(null);
+      for (const sec of sections) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= probeY && rect.bottom >= probeY) {
+          matched = sec.id as ChakraId;
+          break;
+        }
+      }
+
+      if (!matched) {
+        // Fallback: pick section whose center is closest to probeY
+        let bestDist = Infinity;
+        for (const sec of sections) {
+          const rect = sec.getBoundingClientRect();
+          const center = (rect.top + rect.bottom) * 0.5;
+          const dist = Math.abs(center - probeY);
+          if (dist < bestDist) {
+            bestDist = dist;
+            matched = sec.id as ChakraId;
+          }
+        }
+      }
+
+      setActiveId((prev) => (prev !== matched ? matched : prev));
+    };
+
+    const scheduleCheck = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(computeActive);
       }
     };
-    window.addEventListener('scroll', handleScrollTop, { passive: true });
+
+    computeActive();
+    window.addEventListener('scroll', scheduleCheck, { passive: true });
+    window.addEventListener('resize', scheduleCheck, { passive: true });
 
     return () => {
-      observer.disconnect();
-      window.removeEventListener('scroll', handleScrollTop);
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', scheduleCheck);
+      window.removeEventListener('resize', scheduleCheck);
     };
   }, []);
 

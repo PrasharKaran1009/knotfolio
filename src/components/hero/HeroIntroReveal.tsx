@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowDown } from 'lucide-react';
 
 interface HeroIntroRevealProps {
   onExploreClick: () => void;
@@ -60,7 +60,7 @@ export default function HeroIntroReveal({ onExploreClick }: HeroIntroRevealProps
               className="inline-flex items-center justify-center gap-2.5 min-w-[196px] sm:min-w-[216px] px-6 py-3 sm:px-7 sm:py-3.5 rounded-full bg-[var(--hero-accent)] hover:bg-[var(--hero-accent-hover)] text-obsidian-bg font-sans font-semibold text-[14px] sm:text-[15px] transition-all duration-300 hover:scale-[1.03] shadow-[0_0_26px_var(--hero-btn-glow)] focus:outline-none focus-visible:ring-2 focus-visible:ring-ivory"
             >
               <span>Explore My Work</span>
-              <ArrowRight className="w-4 h-4 stroke-[2.4]" />
+              <ArrowDown className="w-4 h-4 stroke-[2.4]" />
             </button>
           </div>
         </div>
@@ -87,7 +87,7 @@ export default function HeroIntroReveal({ onExploreClick }: HeroIntroRevealProps
           <div className="mt-auto pt-6 sm:pt-8">
             <span className="inline-flex items-center justify-center gap-2.5 min-w-[196px] sm:min-w-[216px] px-6 py-3 sm:px-7 sm:py-3.5 rounded-full bg-obsidian-bg text-[var(--hero-accent)] font-sans font-semibold text-[14px] sm:text-[15px] transition-colors duration-700">
               <span>Come Take a Look</span>
-              <ArrowRight className="w-4 h-4 stroke-[2.4]" />
+              <ArrowDown className="w-4 h-4 stroke-[2.4]" />
             </span>
           </div>
         </div>

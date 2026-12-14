@@ -1,26 +1,26 @@
 # Knotfolio — Karan Prashar (Knot)
 
 > **Engineering Systems with Purpose.**  
-> Dark-cinematic personal engineering portfolio built around a **60–30–10 Obsidian Black (`#080808`) · Warm Ivory (`#F3E8D5`) · Dynamic 10% Accent** visual system.
+> Dark-cinematic personal engineering portfolio built around a **60–30–10 Obsidian Black (`#080808`) · Warm Ivory (`#F3E8D5`) · Dynamic 10% Accent** visual system and a continuous **Page 00 → Page 07** interactive expedition.
 
 ---
 
 ## Overview
 
-**Knotfolio** is a fast, static-first **Next.js 15 App Router** portfolio designed to feel unmistakably crafted while staying effortless for recruiters and hiring managers to scan:
+**Knotfolio** is a fast, static-first **Next.js 15 App Router** portfolio designed to feel unmistakably crafted while staying effortless for recruiters and hiring managers to scan on both desktop and mobile:
 
-1. **The Surface (`100svh` Obsidian Hero — Live Day / Night & Dual-Sky Dawn/Dusk)**:
-   - Sky-masked monochrome volcanic mountain horizon (`44.8 KB` WebP) with a **live India Standard Time (`Asia/Kolkata`, UTC+05:30) 24-hour Sun & Moon arc** (including simultaneous Dawn `05:30–06:45` & Dusk `17:45–19:00` overlap) rising and setting behind the peaks.
-   - **Automatic Page 1 Day/Night Theme**: Electric Orange (`#FF6A00`) by day (`05:30–19:00` IST) and **Moonlit Pearl (`#EAEFF5`)** at night (`19:00–05:30` IST) — automatically syncing the top-left `(K)` mark, right-side dot rail, cursor glow, hero accent, CTA button, and circular hover reveal lens.
-   - **Circular Cursor Mask Reveal Lenses**: Hovering over the centered hero headline reveals Knot's alter-ego copy inside a circular portal (`#FF6A00` by day / `#EAEFF5` at night); approaching or tapping the live Sun or Moon opens a matching circular reveal showing live ticking time, day, date, phase, and timezone.
-   - **Living Atmosphere**: Drifting sky clouds and lower-mountain mist/smoke that **morph spatially during Dawn & Dusk** (Moonlit Pearl on the Moon side → Electric Orange as they drift toward the Sun side) and subtly kiss Section 01 Violet at the bottom edge, paired with daytime distant flapping birds, an organic randomized night starfield, sun/moon-tracked water reflections, and interactive hover water ripples.
-2. **Seamless 7-Section Vertical Descent (`01 → 07`) & Modular `content/` Punchcards**:
-   - Zero hard borders between sections—each section's bottom ambient glow seamlessly reflects the **next section's 10% accent color**, while the top-left **`(K)`** badge, **right-side 7-dot rail** (mobile bottom bar on phones), and **smooth trailing cursor glow** morph color in real time as you scroll.
-   - All portfolio data lives in modular JSON files under `content/` (`profile.json`, `skills.json`, `achievements.json`, `projects/*.json`, `experience/*.json`) — drop in a new JSON file and push to update the site automatically.
+1. **Page 00 — The Surface (`100svh` Obsidian Mountain Lake Hero)**:
+   - Monochrome volcanic mountain lake & wooden dock horizon (`Isolated Mountain Lake Dock Scene.svg`) with a **live 24-hour Sun & Moon arc** defaulting to India Standard Time (`Asia/Kolkata`, UTC+05:30) and searchable across all browser-supported global IANA timezones (`Intl.supportedValuesOf('timeZone')`, resetting to IST on refresh).
+   - **Zero-Flash Day/Night Theme**: Electric Orange (`#FF6A00`) by day (`05:30–19:00`) and **Moonlit Pearl (`#EAEFF5`)** at night (`19:00–05:30`), synced pre-paint across the `(K)` mark, right-side dot rail, cursor trail, clouds, mist, dock smoke, water reflections, and circular hover reveal lenses.
+   - **Dock Diver & Plunge Handoff**: A 2.5D chibi explorer sits humming on the dock edge and leaps off in a parabolic arc with a splash ripple as you scroll into Page 01.
+2. **Pages 01 → 07 — Continuous Interactive Expedition & Modular `content/` Punchcards**:
+   - One persistent interactive chibi diver (`GlobalJourneyDiver`) connects every section without disappearing — drag or toss it aside anywhere, or use each page's downward-arrow button to trigger its scripted depth transition.
+   - Zero hard borders between sections: mirrored top/bottom ambient glows blend each section's 10% accent seamlessly into the next, while the `(K)` emblem, 7-dot navigation rail, and trailing cursor glow morph in real time.
+   - All portfolio data lives in modular JSON files under `content/` (`profile.json`, `skills.json`, `achievements.json`, `projects/*.json`, `experience/*.json`) — drop in a new JSON file and push to update the portfolio automatically.
 
 ---
 
-## Page-Wise Color System (`60–30–10`)
+## Expedition Progression & Page-Wise Color System (`60–30–10`)
 
 ### Global Base (`90%` across every page)
 | Role | Name | Hex | Usage |
@@ -30,19 +30,17 @@
 | **30% Primary Ink** | Warm Ivory | `#F3E8D5` | Primary headings & readable body copy |
 | **Secondary Ink** | Slate / Muted Grey | `#9CA3AF` / `#A6A6A6` | Subtitles, metadata & captions |
 
-### Page-Wise `10%` Accent Palette
-| Page / Section | Anchor | Theme / Mode | Accent Hexes | Content |
-| :--- | :--- | :--- | :--- | :--- |
-| **Page 1 · Hero (Day)** | `#hero-stage` | `05:30–19:00` IST | Electric Orange `#FF6A00` · Glow `#FF8A32` · Deep `#C94D0B` | Live Solar sky, orange clouds & mist, hover reveal lens, CTA → `#crown` |
-| **Page 1 · Hero (Night)** | `#hero-stage` | `19:00–05:30` IST | Moonlit Pearl `#EAEFF5` · Milky Alabaster `#E2E6EB` · Lunar Mist `#C9D3DF` · Haze `#8FA0B5` | Live Lunar sky, organic starfield, silvery clouds/mist/water, Moonlit Pearl UI & hover lens |
-| **Page 1 · Dawn / Dusk** | `#hero-stage` | `05:30–06:45` & `17:45–19:00` IST | Spatial blend `#EAEFF5` ↔ `#FF6A00` | Dual-sky clouds & mountain mist morph dynamically between Moon side and Sun side |
-| **01 · Intro & Resume** | `#crown` | Violet | `#B85CFF` | Identity, 3 engineering tenets, Download PDF, inline `/resume.pdf` preview, Copy Email |
-| **02 · Project Showcase** | `#thirdeye` | Indigo | `#625BFF` | 4 flagship cards (`3D-Eval-Engine`, `Prompt Shield`, `Emagine`, `KSquare`) with metrics & links |
-| **03 · Project Docs** | `#throat` | Cyan | `#27B9FF` | Tabbed architecture deep-dives synced with Section 02 |
-| **04 · Experience** | `#heart` | Green | `#31D879` | Appy Pie LLP AI Research Intern outcomes, metrics & stack |
-| **05 · Achievements** | `#solar` | Yellow | `#FFD52A` | 5× Hackathon podium finishes, LOGICX Hardware Design 3rd place, LeetCode & open source |
-| **06 · Foundations** | `#sacral` | Orange | `#FF8C24` | BPIT B.Tech ECE record + category-filtered skills & CS fundamentals inspector |
-| **07 · Contact** | `#root` | Red | `#FF3030` | Availability status, copyable email/phone, GitHub/LinkedIn/LeetCode & `mailto:` composer |
+### Page-Wise `10%` Accent Palette & Diver Choreography
+| Page / Section | Anchor | World & Environment | Accent Hex | Diver Behaviour | Content |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **00 · Surface Hero** | `#hero-stage` | Mountain Lake & Wooden Dock (Live Solar/Lunar sky, clouds, mist, birds/stars, water ripples) | `#FF6A00` (Day) · `#EAEFF5` (Night) | Sits humming on dock → parabolic leap & splash into Page 01 | Hero intro, circular alter-ego reveal lens, global timezone search |
+| **01 · Intro & Resume** | `#crown` | Surface Water (Angled sun rays, ripples, shaded shallow fish, glowing side flora) | Violet `#B85CFF` | Free swim & horizontal glide, cursor look, drag & throw | Identity, 3 engineering tenets, Download PDF, inline `/resume.pdf` preview, Copy Email |
+| **02 · Foundations** | `#thirdeye` | Midwater (Dimmer sun rays, jellyfish, koi, rays, denser side flora) | Indigo `#625BFF` | Calm midwater hover & inspection, thruster descent on scroll | BPIT B.Tech ECE record + category-filtered skills & CS fundamentals inspector |
+| **03 · Experience** | `#throat` | Deepwater Abyss (Zero sunlight, squid, octopus, anglerfish drifting toward distant green glow) | Cyan `#27B9FF` | Curious downward tilt drifting gently toward the green portal glow | Appy Pie LLP AI Research Intern outcomes, metrics & stack |
+| **04 · Project Showcase** | `#heart` | The Wormhole (Connected bottom-center vortex pulling debris & marine life inward) | Green `#31D879` | Panics in place (`!`/`!!`, 100% Green thrusters) wherever placed → cinematic suction into vortex | 4 flagship cards (`3D-Eval-Engine`, `Prompt Shield`, `Emagine`, `KSquare`) with metrics & links |
+| **05 · Project Docs** | `#solar` | Outer Space Emergence (Connected top-center exit mouth, stars, tumbling asteroids, zero-G droplets) | Yellow `#FFD52A` | Ejected supine/horizontal (`-92°`), unconscious zero-G drift → wakes with `?`/`??` + Yellow thrusters | Tabbed architecture deep-dives synced with Section 04 |
+| **06 · Achievements** | `#sacral` | Planet Approach (Starfield + complete distant rocky sphere with Orange rim-light & twin towers) | Orange `#FF8C24` | Horizontal space cruise (`~82°`) steadily approaching the distant planet | 5× Hackathon podium finishes, LOGICX Hardware Design 3rd place, LeetCode & open source |
+| **07 · Contact** | `#root` | Volcanic World (Supervolcano, twin ruined towers, magma fissures, rising smoke & embers) | Red `#FF3030` | Controlled Red retro-thruster descent → lands & stands firmly on the rocky surface | Availability status, copyable email/phone, GitHub/LinkedIn/LeetCode & `mailto:` composer |
 
 ---
 
@@ -50,10 +48,10 @@
 
 - **Framework**: Next.js `15.5.29` (App Router, Static Site Generation)
 - **UI**: React `19.3`, TypeScript `5.9` (`strict: true`), Tailwind CSS `3.4`
+- **Animation & Canvas**: GSAP `3.12.5` (layered SVG diver choreography), Native 2D Canvas (~30fps throttled, DPR ≤ 1.5, auto-paused offscreen via `IntersectionObserver`), pure CSS `@keyframes` (`prefers-reduced-motion` guarded), `lucide-react` (`optimizePackageImports`)
 - **Typography**: `Manrope` (`400–800`) + `JetBrains Mono` (`400–700`) via offline-safe runtime stylesheet
-- **Animation & Canvas**: Native 2D Canvas (auto-paused offscreen via `IntersectionObserver`, DPR ≤ 1.5), CSS `@keyframes` (`prefers-reduced-motion` guarded), `lucide-react` (`optimizePackageImports`)
-- **Linting & Testing**: ESLint 9 flat config (`eslint.config.mjs`) + Node.js built-in test runner (`node --test`, zero extra test dependencies)
-- **Total `public/` Payload**: `179.8 KB` (`public/resume.pdf` `135 KB` + `public/assets/obsidian/mountains_new.webp` `44.8 KB`)
+- **Linting & Testing**: ESLint 9 flat config (`eslint.config.mjs`) + Node.js built-in test runner (`node --test`)
+- **Total `public/` Payload**: `~824 KB` (`public/resume.pdf` `138 KB` + `public/assets/obsidian/Isolated Mountain Lake Dock Scene.svg` `686 KB`)
 - **Backend / Database / Secrets**: None required (100% static-first frontend)
 
 ---
@@ -67,9 +65,9 @@
 ├── public/
 │   ├── resume.pdf                  # Official CV served inline & downloadable in Section 01
 │   └── assets/obsidian/
-│       └── mountains_new.webp      # Sky-masked volcanic mountain horizon (44.8 KB)
+│       └── Isolated Mountain Lake Dock Scene.svg
 ├── src/
-│   ├── app/                        # Next.js App Router (layout, page, error, not-found, legacy redirect)
+│   ├── app/                        # Next.js App Router (layout with pre-paint theme & scroll reset, page, error, not-found)
 │   ├── components/
 │   │   ├── BrandMark.tsx           # Fixed top-left (K) scroll-to-top synced to active accent
 │   │   ├── CursorOrangeTrail.tsx   # Idle-sleeping theme-synced smooth cursor trail canvas
@@ -77,10 +75,13 @@
 │   │   ├── hero/                   # ObsidianScrollHero, HeroIntroReveal, HeroIndiaSunLayer,
 │   │   │                           # HeroCloudsLayer, HeroSkyLifeLayer, HeroMountainsLayer,
 │   │   │                           # HeroWaterLayer, HeroMountainMistLayer
-│   │   └── sections/               # ChakraSectionShell + PortfolioSectionBody (01 -> 07)
+│   │   ├── journey/                # GlobalJourneyDiver + Page01..Page07 scene atmospheres
+│   │   ├── reusable/               # DiverCharacter (12 states), MarineLifeLayer (8 shaded species),
+│   │   │                           # SunRaysLayer, GlowingFloraLayer, WaterRipplesLayer, WormholeVortex
+│   │   └── sections/               # ChakraSectionShell, SectionNextButton, PortfolioSectionBody (01 -> 07)
 │   ├── config/site.ts              # Centralized site metadata & NEXT_PUBLIC_SITE_URL resolver
 │   ├── hooks/                      # useActiveSectionTheme, useIndiaNight, useClipboard
-│   ├── lib/content.ts              # Build-time loader for content/ JSON punchcards
+│   ├── lib/                        # content.ts (JSON punchcards) & timezone.ts (global IANA search)
 │   └── types/                      # chakra.ts (7-section registry) & portfolio.ts (content schemas)
 ├── tests/portfolio.test.mjs        # Automated integrity, asset budget & reduced-motion tests
 ├── eslint.config.mjs               # ESLint 9 flat config (next/core-web-vitals + typescript)
@@ -118,9 +119,9 @@ npm run start         # Preview production build locally
 
 ## Deploying to Vercel
 
-Knotfolio is a **100% static-first frontend** with zero backend services or databases—**Vercel alone is all you need** (no Render or separate backend server required):
+Knotfolio is a **100% static-first frontend** with zero backend services or databases—**Vercel alone is all you need**:
 
 1. Push your latest commit to GitHub.
 2. Import the repository in [Vercel](https://vercel.com/new) (Framework Preset: **Next.js**, default `npm run build`).
 3. *(Optional)* Add environment variable `NEXT_PUBLIC_SITE_URL` = `https://<your-project>.vercel.app` for canonical OpenGraph metadata.
-4. Click **Deploy** — Vercel serves all static pages, `mountains_new.webp`, `/resume.pdf`, and HTTP security headers from `next.config.ts` globally on its edge network.
+4. Click **Deploy** — Vercel serves all static pages, `/resume.pdf`, and HTTP security headers from `next.config.ts` globally on its edge network.

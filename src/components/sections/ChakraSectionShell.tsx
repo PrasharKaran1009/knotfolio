@@ -68,7 +68,7 @@ export default function ChakraSectionShell({
         />
       )}
 
-      <div className="relative z-10 w-full max-w-[1200px] mx-auto flex flex-col lg:max-h-full">
+      <div className="section-content-layer relative z-10 w-full max-w-[1200px] mx-auto flex flex-col lg:max-h-full transition-opacity duration-300">
         {/* Clean Numbered Section Pill */}
         <div className="flex flex-wrap items-center gap-3 mb-2.5 shrink-0">
           <span

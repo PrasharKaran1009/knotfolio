@@ -3,6 +3,7 @@ import { CHAKRAS } from '@/types/chakra';
 import { loadPortfolioContent } from '@/lib/content';
 import BrandMark from '@/components/BrandMark';
 import RightDotRail from '@/components/RightDotRail';
+import SceneryModeToggle from '@/components/SceneryModeToggle';
 import ObsidianScrollHero from '@/components/hero/ObsidianScrollHero';
 import GlobalJourneyDiver from '@/components/journey/GlobalJourneyDiver';
 import ChakraSectionShell from '@/components/sections/ChakraSectionShell';
@@ -14,6 +15,9 @@ export default function HomePage() {
     <div className="relative w-full bg-obsidian-bg text-ivory">
       {/* Persistent Top-Left (K) Brand Emblem — smooth-scrolls to top */}
       <BrandMark />
+
+      {/* Persistent Top-Right Scenery Mode Toggle (Pages 01 -> 07) */}
+      <SceneryModeToggle />
 
       {/* Persistent Right-Edge Vertical 7-Dot Rail (Desktop) & Bottom Bar (Mobile) */}
       <RightDotRail />

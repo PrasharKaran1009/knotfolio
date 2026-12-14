@@ -80,6 +80,13 @@ body {
   border-radius: 9999px;
 }
 
+/* Scenery Mode toggle: smoothly hides Page 01-07 cards so full background art & diver are unobstructed */
+html[data-scenery-mode="on"] .section-content-layer {
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
 /* Pure Compositor-Thread Animations (CPU/iGPU Safe) */
 @keyframes scroll-cue-bob {
   0%,

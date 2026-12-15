@@ -21,35 +21,35 @@ function publicAssetExists(urlPath) {
   return fileExistsAndNonEmpty(path.join('public', clean));
 }
 
-test('Canonical chakra registry exports 7 reappointed sections (Crown -> Root) with valid anchors and assets', async () => {
-  const chakraModule = await import('../src/types/chakra.ts');
-  const { CHAKRAS, getChakraById, isValidChakraId } = chakraModule;
+test('Centralized depth-page registry exports 7 sections (01 -> 07) with valid anchors and accents', async () => {
+  const themeModule = await import('../src/config/theme.ts');
+  const { DEPTH_PAGES, getDepthPageById, isValidDepthPageId } = themeModule;
 
-  assert.equal(CHAKRAS.length, 7, 'Expected exactly 7 chakras');
+  assert.equal(DEPTH_PAGES.length, 7, 'Expected exactly 7 depth pages');
   assert.deepEqual(
-    CHAKRAS.map((c) => c.id),
-    ['crown', 'thirdeye', 'throat', 'heart', 'solar', 'sacral', 'root'],
-    'Expected top-to-bottom Crown -> Root scroll order'
+    DEPTH_PAGES.map((p) => p.id),
+    ['intro', 'foundations', 'experience', 'projects', 'docs', 'achievements', 'contact'],
+    'Expected top-to-bottom Page 01 -> Page 07 scroll order'
   );
 
-  for (let i = 0; i < CHAKRAS.length; i++) {
-    const chakra = CHAKRAS[i];
-    assert.equal(chakra.index, `0${i + 1}`);
-    assert.equal(chakra.route, `/section/${chakra.id}`);
-    assert.equal(chakra.anchor, `#${chakra.id}`);
-    assert.match(chakra.color, /^#[0-9A-Fa-f]{6}$/);
-    assert.equal(getChakraById(chakra.id)?.id, chakra.id);
-    assert.equal(isValidChakraId(chakra.id), true);
+  for (let i = 0; i < DEPTH_PAGES.length; i++) {
+    const page = DEPTH_PAGES[i];
+    assert.equal(page.index, `0${i + 1}`);
+    assert.equal(page.route, `/section/${page.id}`);
+    assert.equal(page.anchor, `#${page.id}`);
+    assert.match(page.color, /^#[0-9A-Fa-f]{6}$/);
+    assert.equal(getDepthPageById(page.id)?.id, page.id);
+    assert.equal(isValidDepthPageId(page.id), true);
   }
 
-  assert.equal(getChakraById('nonexistent-chakra'), undefined);
-  assert.equal(isValidChakraId('nonexistent-chakra'), false);
+  assert.equal(getDepthPageById('nonexistent-page'), undefined);
+  assert.equal(isValidDepthPageId('nonexistent-page'), false);
 });
 
 test('Obsidian modular hero assets exist on disk and stay under 3 MB total public budget', () => {
-  const mSrc = readText('src/components/hero/HeroMountainsLayer.tsx');
+  const mSrc = readText('src/components/page000/HeroMountainsLayer.tsx');
   const matches = [...mSrc.matchAll(/(\/assets\/[^'"`]+)/g)].map((m) => m[1]);
-  assert.ok(matches.length >= 1, 'Expected mountains_new.webp reference');
+  assert.ok(matches.length >= 1, 'Expected hero dock scene asset reference');
   for (const assetPath of matches) {
     assert.ok(publicAssetExists(assetPath), `Missing obsidian hero asset: ${assetPath}`);
   }
@@ -118,18 +118,18 @@ test('Site configuration resolves NEXT_PUBLIC_SITE_URL safely', async () => {
   }
 });
 
-test('Single-page architecture wires BrandMark, RightDotRail, ObsidianScrollHero, and 7 ChakraSectionShells', () => {
+test('Single-page architecture wires BrandMark, RightDotRail, ObsidianScrollHero, and 7 DepthSectionShells', () => {
   const pageSrc = readText('src/app/page.tsx');
   assert.ok(pageSrc.includes('BrandMark'));
   assert.ok(pageSrc.includes('RightDotRail'));
   assert.ok(pageSrc.includes('ObsidianScrollHero'));
-  assert.ok(pageSrc.includes('ChakraSectionShell'));
+  assert.ok(pageSrc.includes('DepthSectionShell'));
 
-  const waterSrc = readText('src/components/hero/HeroWaterLayer.tsx');
+  const waterSrc = readText('src/components/page000/HeroWaterLayer.tsx');
   assert.ok(waterSrc.includes('IntersectionObserver'), 'HeroWaterLayer must pause offscreen');
   assert.ok(waterSrc.includes('prefers-reduced-motion'), 'HeroWaterLayer must honor reduced motion');
 
-  const railSrc = readText('src/components/RightDotRail.tsx');
+  const railSrc = readText('src/components/shared/RightDotRail.tsx');
   assert.ok(railSrc.includes('aria-current='), 'RightDotRail buttons must expose aria-current');
 });
 

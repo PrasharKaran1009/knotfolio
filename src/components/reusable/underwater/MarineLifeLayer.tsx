@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
+import { hexToRgbString } from '@/config/theme';
 
 export type MarineSpecies =
   | 'minnow'
@@ -53,13 +54,6 @@ interface Bubble {
   vy: number;
   phase: number;
   alpha: number;
-}
-
-function hexToRgbString(hex: string): string {
-  const clean = hex.replace('#', '');
-  const n = parseInt(clean, 16);
-  if (Number.isNaN(n)) return '184, 92, 255';
-  return `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`;
 }
 
 /**

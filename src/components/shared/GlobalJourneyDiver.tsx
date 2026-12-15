@@ -4,18 +4,18 @@ import React, { useEffect, useRef, useState } from 'react';
 import { DiverCharacter } from '@/components/reusable';
 import type { DiverState } from '@/components/reusable';
 import { useActiveSectionTheme } from '@/hooks/useActiveSectionTheme';
-import type { ChakraId } from '@/types/chakra';
+import { DOCK_SCENE } from '@/config/theme';
+import type { DepthPageId } from '@/config/theme';
 
-// Matches HeroMountainsLayer's exact 1671x941 dock plunge X coordinate for seamless Page 00 <-> 01 handoff
-const SCENE_W = 1671;
-const SCENE_H = 941;
-const PLUNGE_SCENE_X = 344 + 162;
+const SCENE_W = DOCK_SCENE.width;
+const SCENE_H = DOCK_SCENE.height;
+const PLUNGE_SCENE_X = DOCK_SCENE.plungeX;
 
 type JourneyPhase = 'normal' | 'suction' | 'unconscious' | 'waking' | 'landed';
 
 interface AdvanceDetail {
-  fromId: ChakraId;
-  toId: ChakraId;
+  fromId: DepthPageId;
+  toId: DepthPageId;
 }
 
 /**
@@ -44,8 +44,8 @@ export default function GlobalJourneyDiver() {
   const [thrustPower, setThrustPower] = useState(0);
   const [diverSize, setDiverSize] = useState(90);
 
-  const activeIdRef = useRef<ChakraId | null>(activeId);
-  const prevActiveIdRef = useRef<ChakraId | null>(null);
+  const activeIdRef = useRef<DepthPageId | null>(activeId);
+  const prevActiveIdRef = useRef<DepthPageId | null>(null);
   const phaseRef = useRef<JourneyPhase>(phase);
   const interactionRef = useRef<'free' | 'grabbed' | 'thrown'>(interaction);
 
@@ -87,9 +87,9 @@ export default function GlobalJourneyDiver() {
     scrollDir: 0 as -1 | 0 | 1,
     facing: 1 as 1 | -1,
     suctionStartMs: 0,
-    suctionTargetId: null as ChakraId | null,
+    suctionTargetId: null as DepthPageId | null,
     wakeStartMs: 0,
-    wakeTargetId: null as ChakraId | null,
+    wakeTargetId: null as DepthPageId | null,
   });
 
   // React to section transitions cleanly
@@ -102,7 +102,7 @@ export default function GlobalJourneyDiver() {
     const vw = window.innerWidth || 1280;
     const vh = window.innerHeight || 800;
 
-    if (activeId === 'heart') {
+    if (activeId === 'projects') {
       // Lock panic anchor to wherever the diver currently is (never force to center!)
       s.anchorX = Math.max(72, Math.min(vw - 72, s.x));
       s.anchorY = Math.max(vh * 0.22, Math.min(vh * 0.72, s.y));
@@ -110,10 +110,10 @@ export default function GlobalJourneyDiver() {
       if (phaseRef.current !== 'suction') {
         setPhase('normal');
       }
-    } else if (activeId === 'solar') {
+    } else if (activeId === 'docs') {
       // Page 05 Emergence: spit straight out of the top-center connected wormhole mouth, lying HORIZONTALLY
       s.scale = 1;
-      if (prev === 'heart' || phaseRef.current === 'suction' || prev === null) {
+      if (prev === 'projects' || phaseRef.current === 'suction' || prev === null) {
         s.x = vw * 0.5;
         s.y = vh * 0.12;
         s.vx = -0.75;
@@ -123,10 +123,10 @@ export default function GlobalJourneyDiver() {
       }
       setPhase('unconscious');
       setThrustPower(0);
-    } else if (activeId === 'sacral') {
+    } else if (activeId === 'achievements') {
       s.scale = 1;
       // Start toward left-mid space and travel HORIZONTALLY toward the distant rocky planet on the right
-      if (prev === 'solar' || prev === null) {
+      if (prev === 'docs' || prev === null) {
         s.x = Math.min(s.x, vw * 0.24);
         s.y = vh * 0.44;
         s.vx = 0.35;
@@ -140,7 +140,7 @@ export default function GlobalJourneyDiver() {
       } else if (phaseRef.current !== 'waking') {
         setPhase('normal');
       }
-    } else if (activeId === 'root') {
+    } else if (activeId === 'contact') {
       s.scale = 1;
       // Prepare for controlled descent & standing on volcanic planet
       s.vx *= 0.2;
@@ -190,7 +190,7 @@ export default function GlobalJourneyDiver() {
         return;
       }
 
-      if (detail.fromId === 'heart' && detail.toId === 'solar') {
+      if (detail.fromId === 'projects' && detail.toId === 'docs') {
         // Cinematic Wormhole Suction into bottom vortex -> then transition to Page 05 Space!
         s.dragging = false;
         s.suctionStartMs = performance.now();
@@ -201,7 +201,7 @@ export default function GlobalJourneyDiver() {
         return;
       }
 
-      if (detail.fromId === 'solar' && detail.toId === 'sacral') {
+      if (detail.fromId === 'docs' && detail.toId === 'achievements') {
         // Wake up with `?` / `??` confusion cues, right body, ignite Yellow thrusters -> scroll to Page 06
         s.dragging = false;
         s.wakeStartMs = performance.now();
@@ -261,8 +261,8 @@ export default function GlobalJourneyDiver() {
         phaseRef.current !== 'suction' &&
         phaseRef.current !== 'unconscious' &&
         phaseRef.current !== 'waking' &&
-        activeIdRef.current !== 'heart' &&
-        activeIdRef.current !== 'root'
+        activeIdRef.current !== 'projects' &&
+        activeIdRef.current !== 'contact'
       ) {
         const dir: 1 | -1 = deltaY > 0 ? 1 : -1;
         s.scrollDir = dir;
@@ -283,11 +283,11 @@ export default function GlobalJourneyDiver() {
       if (wrap && s.isActive) {
         const sec = activeIdRef.current;
         const curPhase = phaseRef.current;
-        const isWormhole = sec === 'heart';
-        const isDeepwater = sec === 'throat';
-        const isSpace = sec === 'solar';
-        const isPlanet = sec === 'sacral';
-        const isVolcano = sec === 'root';
+        const isWormhole = sec === 'projects';
+        const isDeepwater = sec === 'experience';
+        const isSpace = sec === 'docs';
+        const isPlanet = sec === 'achievements';
+        const isVolcano = sec === 'contact';
         const isScrollBoosting = !prefersReducedMotion && ms < s.scrollBoostEndMs;
 
         if (!isScrollBoosting && s.scrollDir !== 0) {
@@ -471,11 +471,19 @@ export default function GlobalJourneyDiver() {
             const cruiseThrust = 0.44 + Math.sin(t * 1.8) * 0.1;
             setThrustPower((prev) => (Math.abs(prev - cruiseThrust) > 0.06 ? cruiseThrust : prev));
           } else {
-            // Pages 01-03 (Water) — calm, unhurried underwater gliding with full freedom
+            // Pages 01-03 (Water) — calm, unhurried gliding with gentle margin bias so it avoids blocking card buttons
             const wanderX = Math.sin(t * 0.32) * 0.036 + Math.cos(t * 0.18) * 0.016;
             const wanderY = Math.cos(t * 0.38) * 0.022 + (isDeepwater ? 0.014 : 0);
+            const inCardCore =
+              vw >= 1024 &&
+              s.x > vw * 0.22 &&
+              s.x < vw * 0.78 &&
+              s.y > vh * 0.24 &&
+              s.y < vh * 0.78 &&
+              interactionRef.current !== 'thrown';
+            const marginNudgeX = inCardCore ? (s.x < vw * 0.5 ? -0.028 : 0.028) : 0;
 
-            s.vx += wanderX;
+            s.vx += wanderX + marginNudgeX;
             s.vy += wanderY;
             s.vx *= 0.968;
             s.vy *= 0.968;
@@ -589,7 +597,7 @@ export default function GlobalJourneyDiver() {
     sRef.current.vx = 0;
     sRef.current.vy = 0;
     setInteraction('grabbed');
-    setThrustPower(activeIdRef.current === 'heart' ? 0.9 : 0);
+    setThrustPower(activeIdRef.current === 'projects' ? 0.9 : 0);
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -619,7 +627,7 @@ export default function GlobalJourneyDiver() {
     sRef.current.dragging = false;
 
     // On Page 04, remember EXACTLY where the user placed the diver so it stays panicking right there!
-    if (activeIdRef.current === 'heart') {
+    if (activeIdRef.current === 'projects') {
       const vw = window.innerWidth || 1280;
       const vh = window.innerHeight || 800;
       sRef.current.anchorX = Math.max(64, Math.min(vw - 64, sRef.current.x));
@@ -629,7 +637,7 @@ export default function GlobalJourneyDiver() {
     }
 
     // On Page 07, releasing lets planetary gravity gently land it back onto the surface
-    if (activeIdRef.current === 'root') {
+    if (activeIdRef.current === 'contact') {
       setPhase('normal');
       setInteraction('free');
       return;
@@ -639,9 +647,9 @@ export default function GlobalJourneyDiver() {
     setInteraction(spd > 2.0 ? 'thrown' : 'free');
   };
 
-  const isWormholePanic = activeId === 'heart' && phase !== 'suction' && interaction !== 'grabbed';
+  const isWormholePanic = activeId === 'projects' && phase !== 'suction' && interaction !== 'grabbed';
   const isWakingUp = phase === 'waking';
-  const isLanded = activeId === 'root' && phase === 'landed' && interaction !== 'grabbed';
+  const isLanded = activeId === 'contact' && phase === 'landed' && interaction !== 'grabbed';
 
   const activeState: DiverState =
     interaction === 'grabbed'
@@ -652,7 +660,7 @@ export default function GlobalJourneyDiver() {
           ? 'panic'
           : isWakingUp
             ? 'wake'
-            : activeId === 'solar' && phase === 'unconscious'
+            : activeId === 'docs' && phase === 'unconscious'
               ? 'unconscious'
               : isLanded
                 ? 'land'
@@ -660,14 +668,14 @@ export default function GlobalJourneyDiver() {
                   ? 'thrown'
                   : scrollThrustDir !== 0
                     ? 'thrust'
-                    : activeId === 'thirdeye' || activeId === 'throat' || activeId === 'sacral'
+                    : activeId === 'foundations' || activeId === 'experience' || activeId === 'achievements'
                       ? 'look'
                       : 'swim';
 
   const effectiveThrust =
     isWormholePanic
       ? 1
-      : isLanded || (activeId === 'solar' && phase === 'unconscious')
+      : isLanded || (activeId === 'docs' && phase === 'unconscious')
         ? 0
         : isWakingUp
           ? 0.88

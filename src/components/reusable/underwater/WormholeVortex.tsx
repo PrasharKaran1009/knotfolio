@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
+import { hexToRgbString } from '@/config/theme';
 
 export interface WormholeVortexProps {
   /** 'full' = enormous active wormhole on Page 04; 'receding' = shrinking portal at top of Page 05 */
@@ -18,13 +19,6 @@ interface SwallowedMote {
   size: number;
   isFishStreak: boolean;
   alpha: number;
-}
-
-function hexToRgb(hex: string): [number, number, number] {
-  const clean = hex.replace('#', '');
-  const n = parseInt(clean, 16);
-  if (Number.isNaN(n)) return [49, 216, 121];
-  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
 
 /**
@@ -46,8 +40,7 @@ export default function WormholeVortex({
     if (!ctx) return;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const [r, g, b] = hexToRgb(color);
-    const rgb = `${r}, ${g}, ${b}`;
+    const rgb = hexToRgbString(color, '49, 216, 121');
 
     let rafId = 0;
     let isVisible = false;

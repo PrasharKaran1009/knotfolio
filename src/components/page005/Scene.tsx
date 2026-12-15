@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
+import { hexToRgbString } from '@/config/theme';
 import { WormholeVortex } from '@/components/reusable';
 
 interface Page05SpaceSceneProps {
@@ -56,6 +57,7 @@ export default function Page05SpaceScene({ color }: Page05SpaceSceneProps) {
     if (!ctx) return;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const rgb = hexToRgbString(color, '255, 213, 42');
     let rafId = 0;
     let isVisible = false;
     let w = 0;
@@ -153,7 +155,7 @@ export default function Page05SpaceScene({ color }: Page05SpaceSceneProps) {
         const twinkle = 0.65 + 0.35 * Math.sin(t * s.speed + s.phase);
         const alpha = s.baseAlpha * twinkle;
         ctx.fillStyle = s.tinted
-          ? `rgba(255, 213, 42, ${alpha.toFixed(3)})`
+          ? `rgba(${rgb}, ${alpha.toFixed(3)})`
           : `rgba(243, 232, 213, ${alpha.toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
@@ -171,7 +173,7 @@ export default function Page05SpaceScene({ color }: Page05SpaceSceneProps) {
           }
         }
         ctx.strokeStyle = `rgba(243, 232, 213, ${d.alpha.toFixed(3)})`;
-        ctx.fillStyle = `rgba(255, 213, 42, ${(d.alpha * 0.25).toFixed(3)})`;
+        ctx.fillStyle = `rgba(${rgb}, ${(d.alpha * 0.25).toFixed(3)})`;
         ctx.lineWidth = 0.85;
         ctx.beginPath();
         ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
@@ -196,12 +198,12 @@ export default function Page05SpaceScene({ color }: Page05SpaceSceneProps) {
         ctx.rotate(a.rot);
 
         const grad = ctx.createLinearGradient(-a.r, -a.r, a.r, a.r);
-        grad.addColorStop(0, `rgba(255, 213, 42, ${(a.alpha * 0.42).toFixed(3)})`);
+        grad.addColorStop(0, `rgba(${rgb}, ${(a.alpha * 0.42).toFixed(3)})`);
         grad.addColorStop(0.42, `rgba(34, 34, 38, ${(a.alpha * 1.4).toFixed(3)})`);
         grad.addColorStop(1, 'rgba(10, 10, 12, 0.72)');
 
         ctx.fillStyle = grad;
-        ctx.strokeStyle = `rgba(255, 213, 42, ${(a.alpha * 0.65).toFixed(3)})`;
+        ctx.strokeStyle = `rgba(${rgb}, ${(a.alpha * 0.65).toFixed(3)})`;
         ctx.lineWidth = 0.9;
         ctx.beginPath();
         const len = a.verts.length;
@@ -261,7 +263,7 @@ export default function Page05SpaceScene({ color }: Page05SpaceSceneProps) {
       observer.disconnect();
       window.removeEventListener('resize', resize);
     };
-  }, []);
+  }, [color]);
 
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden">

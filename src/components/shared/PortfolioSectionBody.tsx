@@ -28,19 +28,20 @@ import {
   ArrowDownRight,
 } from 'lucide-react';
 import type { PortfolioContent, SkillNode } from '@/types/portfolio';
-import { ChakraId } from '@/types/chakra';
+import type { DepthPageId } from '@/config/theme';
 import { useClipboard } from '@/hooks/useClipboard';
 
 interface SectionBodyProps {
   color: string;
+  textAccent: string;
   glowColor: string;
   content: PortfolioContent;
 }
 
 /* -------------------------------------------------------------------------- */
-/* 01. INTRODUCTION & RESUME (#crown · Violet #B85CFF)                        */
+/* 01. INTRODUCTION & RESUME (#intro · Violet #B85CFF)                        */
 /* -------------------------------------------------------------------------- */
-function IntroResumeBody({ color, glowColor, content }: SectionBodyProps) {
+function IntroResumeBody({ color, textAccent, glowColor, content }: SectionBodyProps) {
   const { profile: PROFILE } = content;
   const { copy, status } = useClipboard();
   const [showPdf, setShowPdf] = useState(false);
@@ -49,13 +50,13 @@ function IntroResumeBody({ color, glowColor, content }: SectionBodyProps) {
     <div className="space-y-4">
       {/* Identity + Resume Fast-Action Card */}
       <div
-        className="p-5 sm:p-6 rounded-[20px] border bg-obsidian-surface shadow-[0_12px_40px_rgba(0,0,0,0.35)]"
+        className="p-5 sm:p-6 rounded-[20px] border bg-[#0c0c10]/76 backdrop-blur-md shadow-[0_12px_40px_rgba(0,0,0,0.35)]"
         style={{ borderColor: `${color}40`, boxShadow: `0 0 42px -24px ${glowColor}` }}
       >
         <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-ink-secondary mb-3.5">
           <span
             className="px-3 py-1 rounded-full border bg-obsidian-elevated font-semibold"
-            style={{ borderColor: `${color}55`, color }}
+            style={{ borderColor: `${color}55`, color: textAccent }}
           >
             {PROFILE.name} · aka {PROFILE.alias}
           </span>
@@ -115,7 +116,7 @@ function IntroResumeBody({ color, glowColor, content }: SectionBodyProps) {
               </>
             ) : status === 'error' ? (
               <>
-                <AlertCircle className="w-3.5 h-3.5 text-chakra-root" />
+                <AlertCircle className="w-3.5 h-3.5 text-depth-contact" />
                 <span>Copy Blocked</span>
               </>
             ) : (
@@ -161,7 +162,7 @@ function IntroResumeBody({ color, glowColor, content }: SectionBodyProps) {
         {PROFILE.principles.map((tenet) => (
           <div
             key={tenet.number}
-            className="p-4 sm:p-5 rounded-[18px] border border-obsidian-border bg-obsidian-surface hover:bg-obsidian-elevated/80 transition-colors"
+            className="p-4 sm:p-5 rounded-[18px] border border-obsidian-border bg-[#0c0c10]/76 backdrop-blur-md hover:bg-obsidian-elevated/80 transition-colors"
           >
             <span className="block text-xs font-mono font-bold mb-2" style={{ color }}>
               {tenet.number}
@@ -180,13 +181,13 @@ function IntroResumeBody({ color, glowColor, content }: SectionBodyProps) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* 02. PROJECT SHOWCASE (#thirdeye · Indigo #625BFF)                          */
+/* 04. PROJECT SHOWCASE (#projects · Green #31D879)                           */
 /* -------------------------------------------------------------------------- */
-function ProjectShowcaseBody({ color, glowColor, content }: SectionBodyProps) {
+function ProjectShowcaseBody({ color, textAccent, glowColor, content }: SectionBodyProps) {
   const { projects: PROJECTS } = content;
   const openProjectDocs = (slug: string) => {
     window.dispatchEvent(new CustomEvent('knotfolio:select-doc', { detail: slug }));
-    const el = document.getElementById('solar');
+    const el = document.getElementById('docs');
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
@@ -195,14 +196,14 @@ function ProjectShowcaseBody({ color, glowColor, content }: SectionBodyProps) {
       {PROJECTS.map((project, idx) => (
         <article
           key={project.slug}
-          className="p-4 sm:p-5 rounded-[18px] border border-obsidian-border bg-obsidian-surface hover:border-ivory/25 transition-all flex flex-col justify-between shadow-[0_12px_40px_rgba(0,0,0,0.35)]"
+          className="p-4 sm:p-5 rounded-[18px] border border-obsidian-border bg-[#0c0c10]/76 backdrop-blur-md hover:border-ivory/25 transition-all flex flex-col justify-between shadow-[0_12px_40px_rgba(0,0,0,0.35)]"
           style={{ boxShadow: `0 12px 36px -22px ${glowColor}` }}
         >
           <div>
             <div className="flex items-center justify-between gap-2 mb-2">
               <span
                 className="text-[11px] font-mono uppercase tracking-widest px-2.5 py-0.5 rounded-lg border"
-                style={{ borderColor: `${color}55`, color }}
+                style={{ borderColor: `${color}55`, color: textAccent }}
               >
                 0{idx + 1} · {project.category}
               </span>
@@ -291,9 +292,9 @@ function ProjectShowcaseBody({ color, glowColor, content }: SectionBodyProps) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* 03. PROJECT DOCUMENTATION (#throat · Cyan #27B9FF)                         */
+/* 05. PROJECT DOCUMENTATION (#docs · Yellow #FFD52A)                         */
 /* -------------------------------------------------------------------------- */
-function ProjectDocsBody({ color, glowColor, content }: SectionBodyProps) {
+function ProjectDocsBody({ color, textAccent, glowColor, content }: SectionBodyProps) {
   const { projects: PROJECTS } = content;
   const [activeSlug, setActiveSlug] = useState(PROJECTS[0]?.slug ?? '');
 
@@ -325,7 +326,7 @@ function ProjectDocsBody({ color, glowColor, content }: SectionBodyProps) {
               className={`px-4 py-2 rounded-full text-xs font-mono transition-all border ${
                 isSelected
                   ? 'text-obsidian-bg font-semibold'
-                  : 'border-obsidian-border bg-obsidian-surface text-ink-secondary hover:text-ivory hover:border-ivory/30'
+                  : 'border-obsidian-border bg-[#0c0c10]/76 backdrop-blur-md text-ink-secondary hover:text-ivory hover:border-ivory/30'
               }`}
               style={
                 isSelected
@@ -345,12 +346,12 @@ function ProjectDocsBody({ color, glowColor, content }: SectionBodyProps) {
 
       {/* Active Architecture Deep-Dive Panel */}
       <article
-        className="p-6 sm:p-8 rounded-[20px] border bg-obsidian-surface shadow-[0_12px_40px_rgba(0,0,0,0.35)]"
+        className="p-6 sm:p-8 rounded-[20px] border bg-[#0c0c10]/76 backdrop-blur-md shadow-[0_12px_40px_rgba(0,0,0,0.35)]"
         style={{ borderColor: `${color}45` }}
       >
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-6 border-b border-obsidian-border">
           <div>
-            <span className="text-xs font-mono uppercase tracking-widest" style={{ color }}>
+            <span className="text-xs font-mono uppercase tracking-widest" style={{ color: textAccent }}>
               {active.category} · {active.year}
             </span>
             <h3 className="text-2xl sm:text-3xl font-display font-bold text-ivory mt-1">
@@ -422,23 +423,23 @@ function ProjectDocsBody({ color, glowColor, content }: SectionBodyProps) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* 04. EXPERIENCE (#heart · Green #31D879)                                    */
+/* 03. EXPERIENCE (#experience · Cyan #27B9FF)                                */
 /* -------------------------------------------------------------------------- */
-function ExperienceBody({ color, glowColor, content }: SectionBodyProps) {
+function ExperienceBody({ color, textAccent, glowColor, content }: SectionBodyProps) {
   const { experiences: EXPERIENCES } = content;
   return (
     <div className="space-y-6">
       {EXPERIENCES.map((exp) => (
         <article
           key={exp.id}
-          className="p-6 sm:p-8 rounded-[20px] border bg-obsidian-surface shadow-[0_12px_40px_rgba(0,0,0,0.35)]"
+          className="p-6 sm:p-8 rounded-[20px] border bg-[#0c0c10]/76 backdrop-blur-md shadow-[0_12px_40px_rgba(0,0,0,0.35)]"
           style={{ borderColor: `${color}40`, boxShadow: `0 0 42px -24px ${glowColor}` }}
         >
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-3 pb-5 border-b border-obsidian-border">
             <div>
               <div
                 className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider mb-1.5"
-                style={{ color }}
+                style={{ color: textAccent }}
               >
                 <Briefcase className="w-3.5 h-3.5" />
                 <span>{exp.company}</span>
@@ -505,9 +506,9 @@ function ExperienceBody({ color, glowColor, content }: SectionBodyProps) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* 05. ACHIEVEMENTS (#solar · Yellow #FFD52A)                                 */
+/* 06. ACHIEVEMENTS (#achievements · Orange #FF8C24)                          */
 /* -------------------------------------------------------------------------- */
-function AchievementsBody({ color, glowColor, content }: SectionBodyProps) {
+function AchievementsBody({ color, textAccent, glowColor, content }: SectionBodyProps) {
   const { achievements: ACHIEVEMENTS, profile: PROFILE } = content;
   const hackathons = ACHIEVEMENTS.filter((a) => a.category === 'Hackathon');
   const hardware = ACHIEVEMENTS.filter((a) => a.category === 'Hardware');
@@ -518,7 +519,7 @@ function AchievementsBody({ color, glowColor, content }: SectionBodyProps) {
     <div className="space-y-6">
       {/* Podium Summary Banner */}
       <div
-        className="p-6 sm:p-7 rounded-[20px] border bg-obsidian-surface flex flex-col md:flex-row md:items-center justify-between gap-5"
+        className="p-6 sm:p-7 rounded-[20px] border bg-[#0c0c10]/76 backdrop-blur-md flex flex-col md:flex-row md:items-center justify-between gap-5"
         style={{ borderColor: `${color}45`, boxShadow: `0 0 42px -24px ${glowColor}` }}
       >
         <div>
@@ -559,7 +560,7 @@ function AchievementsBody({ color, glowColor, content }: SectionBodyProps) {
         {hackathons.map((item) => (
           <div
             key={item.id}
-            className="p-5 rounded-[20px] border border-obsidian-border bg-obsidian-surface flex flex-col justify-between"
+            className="p-5 rounded-[20px] border border-obsidian-border bg-[#0c0c10]/76 backdrop-blur-md flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between gap-2 mb-3">
@@ -587,12 +588,12 @@ function AchievementsBody({ color, glowColor, content }: SectionBodyProps) {
         {hardware.map((item) => (
           <div
             key={item.id}
-            className="p-6 rounded-[20px] border border-obsidian-border bg-obsidian-surface"
+            className="p-6 rounded-[20px] border border-obsidian-border bg-[#0c0c10]/76 backdrop-blur-md"
           >
             <div className="flex items-center justify-between gap-2 mb-3">
               <span
                 className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono border"
-                style={{ borderColor: `${color}55`, color }}
+                style={{ borderColor: `${color}55`, color: textAccent }}
               >
                 <Cpu className="w-3.5 h-3.5" />
                 {item.placement}
@@ -607,7 +608,7 @@ function AchievementsBody({ color, glowColor, content }: SectionBodyProps) {
           </div>
         ))}
 
-        <div className="p-6 rounded-[20px] border border-obsidian-border bg-obsidian-surface flex flex-col justify-between">
+        <div className="p-6 rounded-[20px] border border-obsidian-border bg-[#0c0c10]/76 backdrop-blur-md flex flex-col justify-between">
           <div>
             <div
               className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest mb-2"
@@ -649,7 +650,7 @@ function AchievementsBody({ color, glowColor, content }: SectionBodyProps) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* 06. FOUNDATIONS & EDUCATION (#sacral · Orange #FF8C24)                     */
+/* 02. FOUNDATIONS & EDUCATION (#foundations · Indigo #625BFF)                */
 /* -------------------------------------------------------------------------- */
 const SKILL_CATEGORIES: Array<'All' | SkillNode['category']> = [
   'All',
@@ -660,7 +661,7 @@ const SKILL_CATEGORIES: Array<'All' | SkillNode['category']> = [
   'CS Fundamentals',
 ];
 
-function FoundationsBody({ color, glowColor, content }: SectionBodyProps) {
+function FoundationsBody({ color, textAccent, glowColor, content }: SectionBodyProps) {
   const { skills: SKILLS, profile: PROFILE } = content;
   const [activeCategory, setActiveCategory] = useState<'All' | SkillNode['category']>('All');
   const [selectedSkill, setSelectedSkill] = useState<SkillNode>(SKILLS[0]);
@@ -674,7 +675,7 @@ function FoundationsBody({ color, glowColor, content }: SectionBodyProps) {
     <div className="space-y-4">
       {/* Education Card */}
       <div
-        className="p-5 rounded-[18px] border bg-obsidian-surface flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+        className="p-5 rounded-[18px] border bg-[#0c0c10]/76 backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-3"
         style={{ borderColor: `${color}45`, boxShadow: `0 0 42px -24px ${glowColor}` }}
       >
         <div className="flex items-start gap-4">
@@ -701,7 +702,7 @@ function FoundationsBody({ color, glowColor, content }: SectionBodyProps) {
           <span className="text-ivory">{PROFILE.education.period}</span>
           <span
             className="px-3 py-0.5 rounded-full border text-xs font-semibold"
-            style={{ borderColor: `${color}55`, color }}
+            style={{ borderColor: `${color}55`, color: textAccent }}
           >
             CGPA {PROFILE.education.cgpa}
           </span>
@@ -721,7 +722,7 @@ function FoundationsBody({ color, glowColor, content }: SectionBodyProps) {
                 className={`px-3.5 py-1.5 rounded-full text-xs font-mono transition-all border ${
                   active
                     ? 'text-obsidian-bg font-semibold'
-                    : 'border-obsidian-border bg-obsidian-surface text-ink-secondary hover:text-ivory'
+                    : 'border-obsidian-border bg-[#0c0c10]/76 backdrop-blur-md text-ink-secondary hover:text-ivory'
                 }`}
                 style={active ? { backgroundColor: color, borderColor: color } : undefined}
               >
@@ -732,7 +733,7 @@ function FoundationsBody({ color, glowColor, content }: SectionBodyProps) {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          <div className="lg:col-span-7 p-6 rounded-[20px] border border-obsidian-border bg-obsidian-surface">
+          <div className="lg:col-span-7 p-6 rounded-[20px] border border-obsidian-border bg-[#0c0c10]/76 backdrop-blur-md">
             <div className="flex flex-wrap gap-2">
               {filtered.map((skill) => {
                 const isSelected = selectedSkill.name === skill.name;
@@ -764,12 +765,12 @@ function FoundationsBody({ color, glowColor, content }: SectionBodyProps) {
           </div>
 
           <aside
-            className="lg:col-span-5 p-6 rounded-[20px] border bg-obsidian-surface"
+            className="lg:col-span-5 p-6 rounded-[20px] border bg-[#0c0c10]/76 backdrop-blur-md"
             style={{ borderColor: `${color}45` }}
           >
             <span
               className="inline-block text-[10px] font-mono uppercase tracking-widest px-2.5 py-0.5 rounded-full border mb-3"
-              style={{ borderColor: `${color}55`, color }}
+              style={{ borderColor: `${color}55`, color: textAccent }}
             >
               {selectedSkill.category}
             </span>
@@ -787,7 +788,7 @@ function FoundationsBody({ color, glowColor, content }: SectionBodyProps) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* 07. CONTACT (#root · Red #FF3030)                                          */
+/* 07. CONTACT (#contact · Red #FF3030)                                       */
 /* -------------------------------------------------------------------------- */
 function ContactBody({ color, glowColor, content }: SectionBodyProps) {
   const { profile: PROFILE } = content;
@@ -835,7 +836,7 @@ function ContactBody({ color, glowColor, content }: SectionBodyProps) {
     <div className="space-y-6">
       {/* Availability Banner */}
       <div
-        className="p-6 rounded-[20px] border bg-obsidian-surface"
+        className="p-6 rounded-[20px] border bg-[#0c0c10]/76 backdrop-blur-md"
         style={{ borderColor: `${color}45`, boxShadow: `0 0 42px -24px ${glowColor}` }}
       >
         <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest mb-2" style={{ color }}>
@@ -853,7 +854,7 @@ function ContactBody({ color, glowColor, content }: SectionBodyProps) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Direct Channels */}
         <div className="lg:col-span-5 space-y-4">
-          <div className="p-5 rounded-[20px] border border-obsidian-border bg-obsidian-surface flex flex-wrap items-center justify-between gap-3">
+          <div className="p-5 rounded-[20px] border border-obsidian-border bg-[#0c0c10]/76 backdrop-blur-md flex flex-wrap items-center justify-between gap-3">
             <div className="min-w-0">
               <span className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-ink-muted">
                 <Mail className="w-3.5 h-3.5" style={{ color }} />
@@ -875,7 +876,7 @@ function ContactBody({ color, glowColor, content }: SectionBodyProps) {
             </button>
           </div>
 
-          <div className="p-5 rounded-[20px] border border-obsidian-border bg-obsidian-surface flex flex-wrap items-center justify-between gap-3">
+          <div className="p-5 rounded-[20px] border border-obsidian-border bg-[#0c0c10]/76 backdrop-blur-md flex flex-wrap items-center justify-between gap-3">
             <div className="min-w-0">
               <span className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-ink-muted">
                 <Phone className="w-3.5 h-3.5" style={{ color }} />
@@ -897,7 +898,7 @@ function ContactBody({ color, glowColor, content }: SectionBodyProps) {
             </button>
           </div>
 
-          <div className="p-5 rounded-[20px] border border-obsidian-border bg-obsidian-surface space-y-2.5">
+          <div className="p-5 rounded-[20px] border border-obsidian-border bg-[#0c0c10]/76 backdrop-blur-md space-y-2.5">
             <a
               href={PROFILE.links.github}
               target="_blank"
@@ -940,7 +941,7 @@ function ContactBody({ color, glowColor, content }: SectionBodyProps) {
         {/* Direct Email Draft Composer */}
         <form
           onSubmit={handleComposeMailto}
-          className="lg:col-span-7 p-6 sm:p-7 rounded-[20px] border border-obsidian-border bg-obsidian-surface space-y-4"
+          className="lg:col-span-7 p-6 sm:p-7 rounded-[20px] border border-obsidian-border bg-[#0c0c10]/76 backdrop-blur-md space-y-4"
         >
           <div>
             <h4 className="text-xl font-display font-bold text-ivory">
@@ -1017,33 +1018,36 @@ function ContactBody({ color, glowColor, content }: SectionBodyProps) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Dispatcher for all 7 reappointed Obsidian sections                         */
+/* Dispatcher for all 7 Obsidian depth pages                                  */
 /* -------------------------------------------------------------------------- */
 export default function PortfolioSectionBody({
   sectionId,
   color,
+  textAccent,
   glowColor,
   content,
 }: {
-  sectionId: ChakraId;
+  sectionId: DepthPageId;
   color: string;
+  textAccent: string;
   glowColor: string;
   content: PortfolioContent;
 }) {
+  const props = { color, textAccent, glowColor, content };
   switch (sectionId) {
-    case 'crown':
-      return <IntroResumeBody color={color} glowColor={glowColor} content={content} />;
-    case 'thirdeye':
-      return <FoundationsBody color={color} glowColor={glowColor} content={content} />;
-    case 'throat':
-      return <ExperienceBody color={color} glowColor={glowColor} content={content} />;
-    case 'heart':
-      return <ProjectShowcaseBody color={color} glowColor={glowColor} content={content} />;
-    case 'solar':
-      return <ProjectDocsBody color={color} glowColor={glowColor} content={content} />;
-    case 'sacral':
-      return <AchievementsBody color={color} glowColor={glowColor} content={content} />;
-    case 'root':
-      return <ContactBody color={color} glowColor={glowColor} content={content} />;
+    case 'intro':
+      return <IntroResumeBody {...props} />;
+    case 'foundations':
+      return <FoundationsBody {...props} />;
+    case 'experience':
+      return <ExperienceBody {...props} />;
+    case 'projects':
+      return <ProjectShowcaseBody {...props} />;
+    case 'docs':
+      return <ProjectDocsBody {...props} />;
+    case 'achievements':
+      return <AchievementsBody {...props} />;
+    case 'contact':
+      return <ContactBody {...props} />;
   }
 }

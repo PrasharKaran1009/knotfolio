@@ -2,11 +2,11 @@
 
 import React from 'react';
 import { ArrowDown } from 'lucide-react';
-import type { ChakraId } from '@/types/chakra';
+import type { DepthPageId } from '@/config/theme';
 
 interface SectionNextButtonProps {
-  fromId: ChakraId;
-  toId: ChakraId;
+  fromId: DepthPageId;
+  toId: DepthPageId;
   toLabel: string;
   color: string;
 }

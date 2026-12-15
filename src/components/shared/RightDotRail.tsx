@@ -1,13 +1,13 @@
 'use client';
 
 import React from 'react';
-import { CHAKRAS, ChakraId } from '@/types/chakra';
+import { DEPTH_PAGES, DepthPageId } from '@/config/theme';
 import { useActiveSectionTheme } from '@/hooks/useActiveSectionTheme';
 
 export default function RightDotRail() {
   const { activeId, activeSection, accentColor, accentGlow } = useActiveSectionTheme();
 
-  const scrollToSection = (id: ChakraId) => {
+  const scrollToSection = (id: DepthPageId) => {
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -31,7 +31,7 @@ export default function RightDotRail() {
         />
 
         <div className="relative flex flex-col items-center gap-6">
-          {CHAKRAS.map((section) => {
+          {DEPTH_PAGES.map((section) => {
             const isActive = activeId === section.id;
             return (
               <button
@@ -42,7 +42,7 @@ export default function RightDotRail() {
                 aria-current={isActive ? 'true' : undefined}
                 className="group relative flex items-center justify-center w-6 h-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-ivory rounded-full"
               >
-                {/* Clean Hover Label Pill (no chakra names) */}
+                {/* Clean Hover Label Pill */}
                 <span className="pointer-events-none absolute right-8 px-3 py-1 rounded-full border border-obsidian-border bg-obsidian-surface/95 text-[11px] font-mono text-ivory whitespace-nowrap opacity-0 translate-x-1.5 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition-all duration-200 shadow-lg">
                   <span style={{ color: section.color }}>{section.index}</span>
                   <span className="text-ink-muted mx-1.5">·</span>
@@ -93,7 +93,7 @@ export default function RightDotRail() {
           className="flex items-center gap-1 px-2.5 py-1.5 rounded-full border bg-obsidian-bg/92 backdrop-blur-md shadow-2xl"
           style={{ borderColor: `color-mix(in srgb, ${accentColor} 26%, transparent)` }}
         >
-          {CHAKRAS.map((section) => {
+          {DEPTH_PAGES.map((section) => {
             const isActive = activeId === section.id;
             return (
               <button

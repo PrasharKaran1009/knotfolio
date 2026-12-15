@@ -34,13 +34,13 @@
 | Page / Section | Anchor | World & Environment | Accent Hex | Diver Behaviour | Content |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **00 · Surface Hero** | `#hero-stage` | Mountain Lake & Wooden Dock (Live Solar/Lunar sky, clouds, mist, birds/stars, water ripples) | `#FF6A00` (Day) · `#EAEFF5` (Night) | Sits humming on dock → parabolic leap & splash into Page 01 | Hero intro, circular alter-ego reveal lens, global timezone search |
-| **01 · Intro & Resume** | `#crown` | Surface Water (Angled sun rays, ripples, shaded shallow fish, glowing side flora) | Violet `#B85CFF` | Free swim & horizontal glide, cursor look, drag & throw | Identity, 3 engineering tenets, Download PDF, inline `/resume.pdf` preview, Copy Email |
-| **02 · Foundations** | `#thirdeye` | Midwater (Dimmer sun rays, jellyfish, koi, rays, denser side flora) | Indigo `#625BFF` | Calm midwater hover & inspection, thruster descent on scroll | BPIT B.Tech ECE record + category-filtered skills & CS fundamentals inspector |
-| **03 · Experience** | `#throat` | Deepwater Abyss (Zero sunlight, squid, octopus, anglerfish drifting toward distant green glow) | Cyan `#27B9FF` | Curious downward tilt drifting gently toward the green portal glow | Appy Pie LLP AI Research Intern outcomes, metrics & stack |
-| **04 · Project Showcase** | `#heart` | The Wormhole (Connected bottom-center vortex pulling debris & marine life inward) | Green `#31D879` | Panics in place (`!`/`!!`, 100% Green thrusters) wherever placed → cinematic suction into vortex | 4 flagship cards (`3D-Eval-Engine`, `Prompt Shield`, `Emagine`, `KSquare`) with metrics & links |
-| **05 · Project Docs** | `#solar` | Outer Space Emergence (Connected top-center exit mouth, stars, tumbling asteroids, zero-G droplets) | Yellow `#FFD52A` | Ejected supine/horizontal (`-92°`), unconscious zero-G drift → wakes with `?`/`??` + Yellow thrusters | Tabbed architecture deep-dives synced with Section 04 |
-| **06 · Achievements** | `#sacral` | Planet Approach (Starfield + complete distant rocky sphere with Orange rim-light & twin towers) | Orange `#FF8C24` | Horizontal space cruise (`~82°`) steadily approaching the distant planet | 5× Hackathon podium finishes, LOGICX Hardware Design 3rd place, LeetCode & open source |
-| **07 · Contact** | `#root` | Volcanic World (Supervolcano, twin ruined towers, magma fissures, rising smoke & embers) | Red `#FF3030` | Controlled Red retro-thruster descent → lands & stands firmly on the rocky surface | Availability status, copyable email/phone, GitHub/LinkedIn/LeetCode & `mailto:` composer |
+| **01 · Intro & Resume** | `#intro` | Surface Water (Angled sun rays, ripples, shaded shallow fish, glowing side flora) | Violet `#B85CFF` | Free swim & horizontal glide, cursor look, drag & throw | Identity, 3 engineering tenets, Download PDF, inline `/resume.pdf` preview, Copy Email |
+| **02 · Foundations** | `#foundations` | Midwater (Dimmer sun rays, jellyfish, koi, rays, denser side flora) | Indigo `#625BFF` | Calm midwater hover & inspection, thruster descent on scroll | BPIT B.Tech ECE record + category-filtered skills & CS fundamentals inspector |
+| **03 · Experience** | `#experience` | Deepwater Abyss (Zero sunlight, squid, octopus, anglerfish drifting toward distant green glow) | Cyan `#27B9FF` | Curious downward tilt drifting gently toward the green portal glow | Appy Pie LLP AI Research Intern outcomes, metrics & stack |
+| **04 · Project Showcase** | `#projects` | The Wormhole (Connected bottom-center vortex pulling debris & marine life inward) | Green `#31D879` | Panics in place (`!`/`!!`, 100% Green thrusters) wherever placed → cinematic suction into vortex | 4 flagship cards (`3D-Eval-Engine`, `Prompt Shield`, `Emagine`, `KSquare`) with metrics & links |
+| **05 · Project Docs** | `#docs` | Outer Space Emergence (Connected top-center exit mouth, stars, tumbling asteroids, zero-G droplets) | Yellow `#FFD52A` | Ejected supine/horizontal (`-92°`), unconscious zero-G drift → wakes with `?`/`??` + Yellow thrusters | Tabbed architecture deep-dives synced with Section 04 |
+| **06 · Achievements** | `#achievements` | Planet Approach (Starfield + complete distant rocky sphere with Orange rim-light & twin towers) | Orange `#FF8C24` | Horizontal space cruise (`~82°`) steadily approaching the distant planet | 5× Hackathon podium finishes, LOGICX Hardware Design 3rd place, LeetCode & open source |
+| **07 · Contact** | `#contact` | Volcanic World (Supervolcano, twin ruined towers, magma fissures, rising smoke & embers) | Red `#FF3030` | Controlled Red retro-thruster descent → lands & stands firmly on the rocky surface | Availability status, copyable email/phone, GitHub/LinkedIn/LeetCode & `mailto:` composer |
 
 ---
 
@@ -69,20 +69,23 @@
 ├── src/
 │   ├── app/                        # Next.js App Router (layout with pre-paint theme & scroll reset, page, error, not-found)
 │   ├── components/
-│   │   ├── BrandMark.tsx           # Fixed top-left (K) scroll-to-top synced to active accent
-│   │   ├── CursorOrangeTrail.tsx   # Idle-sleeping theme-synced smooth cursor trail canvas
-│   │   ├── RightDotRail.tsx        # Desktop right-edge 7-dot rail & mobile bottom pill nav
-│   │   ├── hero/                   # ObsidianScrollHero, HeroIntroReveal, HeroIndiaSunLayer,
-│   │   │                           # HeroCloudsLayer, HeroSkyLifeLayer, HeroMountainsLayer,
-│   │   │                           # HeroWaterLayer, HeroMountainMistLayer
-│   │   ├── journey/                # GlobalJourneyDiver + Page01..Page07 scene atmospheres
-│   │   ├── reusable/               # DiverCharacter (12 states), MarineLifeLayer (8 shaded species),
+│   │   ├── page000/                # Page 00 — Mountain Lake Surface Hero & Dock Diver
+│   │   ├── page001/                # Page 01 — Surface Water Scene
+│   │   ├── page002/                # Page 02 — Midwater Scene
+│   │   ├── page003/                # Page 03 — Deepwater Abyss Scene
+│   │   ├── page004/                # Page 04 — The Wormhole Scene
+│   │   ├── page005/                # Page 05 — Outer Space Emergence Scene
+│   │   ├── page006/                # Page 06 — Rocky Planet Approach Scene
+│   │   ├── page007/                # Page 07 — Volcanic World Scene
+│   │   ├── reusable/               # DiverCharacter, LazySceneMount, MarineLifeLayer,
 │   │   │                           # SunRaysLayer, GlowingFloraLayer, WaterRipplesLayer, WormholeVortex
-│   │   └── sections/               # ChakraSectionShell, SectionNextButton, PortfolioSectionBody (01 -> 07)
-│   ├── config/site.ts              # Centralized site metadata & NEXT_PUBLIC_SITE_URL resolver
+│   │   └── shared/                 # BrandMark, SceneryModeToggle, RightDotRail, CursorOrangeTrail,
+│   │                               # GlobalJourneyDiver, DepthSectionShell, SectionNextButton, PortfolioSectionBody
+│   ├── config/                     # site.ts & theme.ts (centralized palette, geometry & DEPTH_PAGES)
+│   ├── context/                    # ActiveThemeContext.tsx (single shared scroll + night-mode provider)
 │   ├── hooks/                      # useActiveSectionTheme, useIndiaNight, useClipboard
 │   ├── lib/                        # content.ts (JSON punchcards) & timezone.ts (global IANA search)
-│   └── types/                      # chakra.ts (7-section registry) & portfolio.ts (content schemas)
+│   └── types/                      # portfolio.ts (content schemas)
 ├── tests/portfolio.test.mjs        # Automated integrity, asset budget & reduced-motion tests
 ├── eslint.config.mjs               # ESLint 9 flat config (next/core-web-vitals + typescript)
 ├── next.config.ts                  # optimizePackageImports & HTTP security headers

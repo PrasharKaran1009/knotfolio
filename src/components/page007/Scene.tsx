@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
+import { hexToRgbString } from '@/config/theme';
 
 interface Page07VolcanoSceneProps {
   /** Section 07 Red accent hex (#FF3030) */
@@ -47,6 +48,7 @@ export default function Page07VolcanoScene({ color }: Page07VolcanoSceneProps) {
     if (!ctx) return;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const rgb = hexToRgbString(color, '255, 48, 48');
     let rafId = 0;
     let isVisible = false;
     let w = 0;
@@ -135,7 +137,7 @@ export default function Page07VolcanoScene({ color }: Page07VolcanoSceneProps) {
         const fade = Math.sin(frac * Math.PI);
         const alpha = p.alpha * fade;
         const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
-        g.addColorStop(0, `rgba(255, 48, 48, ${(alpha * 0.45).toFixed(3)})`);
+        g.addColorStop(0, `rgba(${rgb}, ${(alpha * 0.45).toFixed(3)})`);
         g.addColorStop(0.55, `rgba(28, 22, 22, ${(alpha * 1.1).toFixed(3)})`);
         g.addColorStop(1, 'rgba(8, 8, 8, 0)');
         ctx.fillStyle = g;
@@ -159,7 +161,7 @@ export default function Page07VolcanoScene({ color }: Page07VolcanoSceneProps) {
         const flicker = 0.6 + 0.4 * Math.sin(t * 3.5 + e.phase);
         const a = e.alpha * flicker;
         ctx.fillStyle = e.isEmber
-          ? `rgba(255, 48, 48, ${a.toFixed(3)})`
+          ? `rgba(${rgb}, ${a.toFixed(3)})`
           : `rgba(243, 232, 213, ${(a * 0.45).toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
@@ -200,7 +202,7 @@ export default function Page07VolcanoScene({ color }: Page07VolcanoSceneProps) {
       observer.disconnect();
       window.removeEventListener('resize', resize);
     };
-  }, []);
+  }, [color]);
 
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -211,12 +213,12 @@ export default function Page07VolcanoScene({ color }: Page07VolcanoSceneProps) {
         className="pointer-events-none absolute inset-0 w-full h-full block z-[2]"
       />
 
-      {/* Volcanic Horizon, Supervolcano Silhouette, Two Ruined Monolith Towers & Rocky Landing Ground */}
+      {/* Mobile-Safe Volcanic Horizon, Supervolcano, Two Ruined Monolith Towers & Rocky Landing Ground */}
       <svg
         aria-hidden="true"
-        viewBox="0 0 1440 420"
-        preserveAspectRatio="xMidYMax slice"
-        className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-[46vh] min-h-[260px] z-[1]"
+        viewBox="0 0 1080 420"
+        preserveAspectRatio="xMidYMax meet"
+        className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-[46vh] min-h-[240px] z-[1]"
       >
         <defs>
           <radialGradient id="crater-glow" cx="50%" cy="50%" r="50%">
@@ -232,11 +234,11 @@ export default function Page07VolcanoScene({ color }: Page07VolcanoSceneProps) {
         </defs>
 
         {/* Crater atmospheric red glow behind the peak */}
-        <ellipse cx="1065" cy="148" rx="195" ry="96" fill="url(#crater-glow)" />
+        <ellipse cx="640" cy="152" rx="185" ry="92" fill="url(#crater-glow)" />
 
-        {/* Distant Supervolcano Silhouette (right-background so cards stay clean) */}
+        {/* Distant Supervolcano Silhouette */}
         <path
-          d="M720 390 L988 158 L1035 148 L1095 148 L1140 158 L1420 390 Z"
+          d="M340 390 L572 162 L614 152 L666 152 L708 162 L940 390 Z"
           fill="url(#volcano-body)"
           stroke={color}
           strokeOpacity="0.22"
@@ -244,7 +246,7 @@ export default function Page07VolcanoScene({ color }: Page07VolcanoSceneProps) {
         />
         {/* Glowing lava rivulets down volcano slope */}
         <path
-          d="M1054 152 Q1042 215 1018 265 Q1004 300 980 345"
+          d="M630 156 Q618 215 596 265 Q582 300 562 345"
           stroke={color}
           strokeOpacity="0.52"
           strokeWidth="2.2"
@@ -252,7 +254,7 @@ export default function Page07VolcanoScene({ color }: Page07VolcanoSceneProps) {
           fill="none"
         />
         <path
-          d="M1078 154 Q1098 205 1126 258 Q1142 290 1168 332"
+          d="M652 158 Q670 205 696 258 Q712 290 734 332"
           stroke={color}
           strokeOpacity="0.34"
           strokeWidth="1.5"
@@ -260,36 +262,35 @@ export default function Page07VolcanoScene({ color }: Page07VolcanoSceneProps) {
           fill="none"
         />
 
-        {/* LEFT RUINED CIVILIZATION TOWER */}
+        {/* LEFT RUINED CIVILIZATION TOWER (framed safely inside mobile viewport) */}
         <g opacity="0.82">
           <path
-            d="M168 370 L176 172 L192 162 L212 178 L216 168 L228 182 L236 370 Z"
+            d="M148 370 L156 178 L172 168 L192 184 L196 174 L208 188 L216 370 Z"
             fill="#121011"
             stroke={color}
             strokeOpacity="0.28"
             strokeWidth="1.2"
           />
-          {/* Faint glowing vertical architectural slit */}
-          <line x1="198" y1="198" x2="198" y2="278" stroke={color} strokeOpacity="0.45" strokeWidth="1.6" />
-          <line x1="186" y1="224" x2="210" y2="224" stroke="#F3E8D5" strokeOpacity="0.16" strokeWidth="1" />
+          <line x1="178" y1="204" x2="178" y2="282" stroke={color} strokeOpacity="0.45" strokeWidth="1.6" />
+          <line x1="166" y1="230" x2="190" y2="230" stroke="#F3E8D5" strokeOpacity="0.16" strokeWidth="1" />
         </g>
 
-        {/* RIGHT RUINED CIVILIZATION TOWER */}
+        {/* RIGHT RUINED CIVILIZATION TOWER (framed safely inside mobile viewport) */}
         <g opacity="0.82">
           <path
-            d="M1238 375 L1246 186 L1264 176 L1278 192 L1292 170 L1304 188 L1312 375 Z"
+            d="M864 375 L872 186 L890 176 L904 192 L918 170 L930 188 L938 375 Z"
             fill="#121011"
             stroke={color}
             strokeOpacity="0.28"
             strokeWidth="1.2"
           />
-          <line x1="1276" y1="208" x2="1276" y2="288" stroke={color} strokeOpacity="0.42" strokeWidth="1.6" />
-          <line x1="1262" y1="242" x2="1290" y2="242" stroke="#F3E8D5" strokeOpacity="0.16" strokeWidth="1" />
+          <line x1="902" y1="208" x2="902" y2="288" stroke={color} strokeOpacity="0.42" strokeWidth="1.6" />
+          <line x1="888" y1="242" x2="916" y2="242" stroke="#F3E8D5" strokeOpacity="0.16" strokeWidth="1" />
         </g>
 
         {/* FOREGROUND ROCKY PLANETARY GROUND (where the diver lands & stands) */}
         <path
-          d="M0 368 Q180 348 360 362 Q580 374 780 358 Q1040 346 1260 362 L1440 356 L1440 420 L0 420 Z"
+          d="M-200 368 Q120 348 320 362 Q540 374 740 358 Q960 346 1280 362 L1280 420 L-200 420 Z"
           fill="#0B0A0B"
           stroke={color}
           strokeOpacity="0.25"
@@ -298,7 +299,7 @@ export default function Page07VolcanoScene({ color }: Page07VolcanoSceneProps) {
 
         {/* Subtle glowing magma ground fissures */}
         <path
-          d="M270 388 L322 378 L368 386 L418 379"
+          d="M230 388 L282 378 L328 386 L378 379"
           stroke={color}
           strokeOpacity="0.4"
           strokeWidth="1.4"
@@ -306,7 +307,7 @@ export default function Page07VolcanoScene({ color }: Page07VolcanoSceneProps) {
           fill="none"
         />
         <path
-          d="M845 384 L912 374 L964 385"
+          d="M665 384 L732 374 L784 385"
           stroke={color}
           strokeOpacity="0.38"
           strokeWidth="1.4"

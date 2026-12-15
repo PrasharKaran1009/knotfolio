@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { SITE_CONFIG, getSiteUrl } from '@/config/site';
-import CursorOrangeTrail from '@/components/CursorOrangeTrail';
+import { ActiveThemeProvider } from '@/context/ActiveThemeContext';
+import CursorOrangeTrail from '@/components/shared/CursorOrangeTrail';
 
 export const metadata: Metadata = {
   metadataBase: getSiteUrl(),
@@ -44,8 +45,10 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-obsidian-bg text-ivory min-h-screen relative antialiased selection:bg-accent/30 selection:text-ivory font-sans">
-        <CursorOrangeTrail />
-        <main className="relative z-10">{children}</main>
+        <ActiveThemeProvider>
+          <CursorOrangeTrail />
+          <main className="relative z-10">{children}</main>
+        </ActiveThemeProvider>
       </body>
     </html>
   );

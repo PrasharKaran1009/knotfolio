@@ -1,21 +1,21 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import { DOCK_SCENE, PALETTE } from '@/config/theme';
 import { DiverCharacter } from '@/components/reusable';
 import type { DiverState } from '@/components/reusable';
 
 interface HeroMountainsLayerProps {
   /** True at night -> subtly softens bright dock lantern glare & matches diver exposure */
   isNight?: boolean;
-  /** Active Page 00 accent hex (#FF6A00 Solar Day / #EAEFF5 Lunar Night) */
+  /** Active Page 00 accent hex */
   accentColor?: string;
 }
 
-// Natural dimensions of Isolated Mountain Lake Dock Scene.svg & far dock deck anchor
-const SCENE_W = 1671;
-const SCENE_H = 941;
-const DOCK_SEAT_X = 344;
-const DOCK_SEAT_Y = 748;
+const SCENE_W = DOCK_SCENE.width;
+const SCENE_H = DOCK_SCENE.height;
+const DOCK_SEAT_X = DOCK_SCENE.seatX;
+const DOCK_SEAT_Y = DOCK_SCENE.seatY;
 
 /**
  * Modular Plane 1 (Far Horizon): Isolated Mountain Lake Dock Scene
@@ -24,7 +24,7 @@ const DOCK_SEAT_Y = 748;
  */
 export default function HeroMountainsLayer({
   isNight = false,
-  accentColor = '#FF6A00',
+  accentColor = PALETTE.heroDay,
 }: HeroMountainsLayerProps) {
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const [diverPos, setDiverPos] = useState<{

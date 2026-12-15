@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { PALETTE } from '@/config/theme';
 import {
   useIndiaCelestial,
   HeroCelestialSky,
@@ -24,7 +25,7 @@ import HeroIntroReveal from './HeroIntroReveal';
 export default function ObsidianScrollHero() {
   const { state: celestialState, setFastTick } = useIndiaCelestial();
   const isNight = Boolean(celestialState && !celestialState.sun.visible);
-  const heroAccent = isNight ? '#EAEFF5' : '#FF6A00';
+  const heroAccent = isNight ? PALETTE.heroNight : PALETTE.heroDay;
 
   const scrollToTarget = (id: string) => {
     const el = document.getElementById(id);
@@ -114,8 +115,8 @@ export default function ObsidianScrollHero() {
         </div>
       )}
 
-      {/* CENTERED HERO COPY (Upside-Down Circular Mask Reveal on Hover) -> links to Section 01 */}
-      <HeroIntroReveal onExploreClick={() => scrollToTarget('crown')} />
+      {/* CENTERED HERO COPY (Upside-Down Circular Mask Reveal on Hover) -> links to Page 01 */}
+      <HeroIntroReveal onExploreClick={() => scrollToTarget('intro')} />
 
       {/* FOREGROUND SUN/MOON CIRCULAR MASK REVEAL LENS (z-[46]) */}
       <HeroCelestialLens state={celestialState} onActiveChange={setFastTick} />
